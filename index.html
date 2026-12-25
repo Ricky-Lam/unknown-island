@@ -1,0 +1,3253 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="未知小島" />
+<meta name="theme-color" content="#2b5ea7" />
+<!-- iPhone Safari has no element fullscreen API: the only true
+     fullscreen route is Add to Home Screen, which opens the game
+     standalone (no Safari bars) via these tags + the manifest. -->
+<link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzJiNWVhNyIsImRlc2NyaXB0aW9uIjoi6aSK5oiQ5Z6L6ZaL5pS+5LiW55WM6YGK5oiyIiwiZGlzcGxheSI6ImZ1bGxzY3JlZW4iLCJkaXNwbGF5X292ZXJyaWRlIjpbImZ1bGxzY3JlZW4iLCJzdGFuZGFsb25lIl0sImljb25zIjpbeyJwdXJwb3NlIjoiYW55IG1hc2thYmxlIiwic2l6ZXMiOiIxOTJ4MTkyIiwic3JjIjoiaWNvbi0xOTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6ImFueSBtYXNrYWJsZSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifV0sImxhbmciOiJ6aC1IYW50IiwibmFtZSI6IuacquefpeWwj+WztiIsIm9yaWVudGF0aW9uIjoibGFuZHNjYXBlIiwic2NvcGUiOiIuLi8iLCJzaG9ydF9uYW1lIjoi5pyq55+l5bCP5bO2Iiwic3RhcnRfdXJsIjoiLi4vIiwidGhlbWVfY29sb3IiOiIjMmI1ZWE3In0=" />
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADiklEQVR4nO3dsaodRQCA4b16UwhBuyBpAra3tcoTiC+g1a1EEII2qS3EMk0kINgINsEXEBvfwNZWsAkSsBACKUTwCf4zi7NOzsXva7OcnXvyM8XMntmLq+un23/vrTt3Tl/w5/PnhrF4GEOvveoBcL7EQRIHSRwkcZDEQRIHSRwkcZDEQbo85FPOZD34pgxjwSdsO/7Y4V3MHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBOmZv5Uy8eOOr0xe8fm/2Frdffjq8ZsEOziGbL0NmDpI4SOIgiYMkDpI4SOIgiYMkDpI4SIuWz+eXe4dL49u2/f3bh5N3GQ/j3ngY2zYYxvxPKA5ZoR9+iJmDJA6SOEjiIImDJA6SOEjiIImDJA7S5ZpDZObNPzi+rTr6Z8HJPmuOKDJzkMRBEgdJHCRxkMRBEgdJHCRxkMRBujjkvbLzy70/PnwxP4yhr794fPqCTz7/bMEwht57dHvBXRyMz78nDpI4SOIgiYMkDpI4SOIgiYMkDpI4SBf3H/50+oo9T8EPV+m/v/719AUPfv7m9AVv3701HMbvz/46fcHVDy9PX/DHR29O3mKPJ+9+PPkJazZfzBwkcZDEQRIHSRwkcZDEQRIHSRwkcZAuh6vje86pGa6ODw1Xxw9Ztx5ac5fhXsFwfX3PLznml9jNHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMbvlV1zBvtw3XrP0+dDv7w/uOCQVfwz2QqYZ+YgiYMkDpI4SOIgiYMkDpI4SOIgiYM0fq/smuXzoRv09PmarYAFzBwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRqf7LPHB9+9c/qC4dE/w7Nsvnz27XAY8zsja3Y9xuO8O/j34Re+bdu2zf7PmjlI4iCJgyQOkjhI4iCJgyQOkjhI4iBdXF0/fdVj2LZ9J73/fwzPtN/ztoKh4c6JmYMkDpI4SOIgiYMkDpI4SOIgiYMkDtJ4+XzPSu2ZnP6zwCHfxvzi95ov3MxBEgdJHCRxkMRBEgdJHCRxkMRBEgfpmPfKHvIw9Pww5i34Q7abs9tg5iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQO0nhv5Ux+mrDmLJtDflVwJu9xnv/GzBwkcZDEQRIHSRwkcZDEQRIHSRwkcZCO+WnC0JqzbObvsmaRfs36+vwwzBwkcZDEQRIHSRwkcZDEQRIHSRwkcZD+AQJUwCkWMcEkAAAAAElFTkSuQmCC" />
+<link rel="icon" href="data:," />
+<title>養成型開放世界遊戲</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  html {
+    /* No touch-action / overscroll lock on the root: those stop
+       Safari collapsing its toolbar. The stage locks its own. */
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+  body {
+    margin: 0; background: #2b5ea7; color: #21312a;
+    min-height: 100dvh;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  /* Safari only collapses its toolbar when the page can actually
+     scroll. The stage is fixed edge to edge, so this spacer gives
+     the document just enough extra height (the large-viewport
+     height, i.e. toolbar already hidden) for a programmatic scroll
+     on the start / fullscreen tap to collapse the Safari bars and
+     hand the game the whole screen. Fine pointers keep an exact
+     viewport height: no scrollbar on desktop. */
+  #scrollSpacer { height: 100dvh; background: #2b5ea7; }
+  @media (pointer: coarse) {
+    body.chrome-collapse #scrollSpacer { height: calc(100vh + 140px); height: calc(100lvh + 2px); }
+  }
+  body.standalone #scrollSpacer { height: 100dvh; }
+  /* Already true fullscreen from the home screen: nothing to toggle. */
+  body.standalone #fsBtn { display: none; }
+  /* No accidental zoom: touch-action is not inherited, so it must be set
+     on every element a finger can land on — two thumbs (joystick + action)
+     otherwise read as a pinch, and rapid taps as double-tap zoom.
+     Only the scrollable panel / sheets keep vertical panning (pan-y still
+     excludes pinch-zoom and double-tap zoom). */
+  #stage, #stage * { touch-action: none; }
+  #panel, #panel *, .sheet, .sheet * { touch-action: pan-y; overscroll-behavior: contain; }
+  html:fullscreen, html:-webkit-full-screen,
+  body:fullscreen, body:-webkit-full-screen { background: #2b5ea7; }
+  button { font-family: inherit; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #ffb703; outline-offset: 2px; }
+  /* The canvas is pinned to the stage box itself, so it can never be
+     smaller than the stage and leave an unpainted strip at an edge. */
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
+  #padStatus {
+    display: none; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+    font-weight: 900; font-size: 12.5px; color: #22633e;
+  }
+  #padStatus.show { display: flex; }
+  #padStatus svg { width: 19px; height: 19px; }
+  #padStatus .dot { width: 8px; height: 8px; border-radius: 50%; background: #2e7d4f; flex: 0 0 8px; }
+  body.craft-nav #panel {
+    border-color: #e08a1e;
+    box-shadow: 0 0 0 3px rgba(255,183,3,.45), 0 6px 18px rgba(30,60,50,.22);
+  }
+  body.craft-nav .recipe.selected {
+    border-color: #e08a1e; background: #fff3d6; box-shadow: 0 0 0 3px rgba(255,183,3,.4);
+  }
+
+  /* ---------- HUD ---------- */
+  .hud { position: fixed; z-index: 5; pointer-events: none; }
+  .hud button { pointer-events: auto; }
+  /* Top bar sits above the craft panel / tabs / toast so the map,
+     sound and fullscreen buttons are never covered by another layer. */
+  #hudTop { z-index: 12; top: max(10px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; align-items: flex-start; gap: 10px; }
+  #topRight { flex: 0 0 auto; }
+  #fsBtn {
+    position: relative; z-index: 2; flex: 0 0 auto;
+    width: 48px; height: 48px; pointer-events: auto; touch-action: none;
+  }
+  .card {
+    background: rgba(255,252,240,.94);
+    border: 3px solid rgba(62,44,20,.85);
+    border-radius: 4px; box-shadow: 4px 4px 0 rgba(20,40,30,.35);
+  }
+  #playerCard { padding: 9px 13px 10px; min-width: 190px; }
+  #playerCard .row1 { display: flex; align-items: center; gap: 8px; }
+  #lvlBadge {
+    background: #2e7d4f; color: #fff; font-weight: 900; font-size: 13px;
+    border: 2px solid #173d28; border-radius: 3px; padding: 1px 9px;
+    letter-spacing: .02em; white-space: nowrap;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -3px 0 rgba(0,0,0,.25);
+  }
+  #zoneName { font-weight: 900; font-size: 16px; letter-spacing: .04em; }
+  .bar { height: 10px; border: 2px solid rgba(62,44,20,.7); border-radius: 2px; background: rgba(60,50,30,.22); margin-top: 6px; overflow: hidden; position: relative; }
+  .bar > i { display: block; height: 100%; transition: width .35s ease; }
+  #xpFill { background: linear-gradient(90deg,#57b368,#2e7d4f); width: 0%; }
+  #enFill { background: linear-gradient(90deg,#ffc93c,#ff8a3d); width: 100%; }
+  .barLabel { font-size: 11px; font-weight: 700; color: #6b5a3e; margin-top: 5px; display: flex; justify-content: space-between; }
+  .barLabel + .bar { margin-top: 2px; }
+
+
+  #topRight { margin-left: auto; display: flex; flex-direction: row; align-items: flex-start; gap: 8px; }
+  #padStatus { margin-top: 4px; }
+  #minimapWrap { padding: 6px; line-height: 0; }
+  #minimap { width: 148px; height: 94px; border-radius: 2px; image-rendering: pixelated; }
+  .iconBtn {
+    width: 44px; height: 44px; border-radius: 4px; border: 3px solid rgba(62,44,20,.85);
+    background: rgba(255,252,240,.94); display: grid; place-items: center; color: #5a4020;
+    box-shadow: 3px 3px 0 rgba(20,40,30,.35);
+  }
+  .iconBtn svg { width: 21px; height: 21px; }
+
+  /* inventory strip */
+  #invBar {
+    left: 12px; bottom: calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display: flex; gap: 7px; flex-wrap: wrap; max-width: min(560px, 92vw);
+  }
+  .chip {
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    width: 52px; height: 52px; padding: 3px; border-radius: 3px;
+    background: rgba(28,28,28,.72); border: 3px solid #101010;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.4), 3px 3px 0 rgba(10,25,20,.35);
+    color: #fff; font-weight: 900; font-size: 16px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,.55);
+  }
+  .chip svg { width: 22px; height: 22px; }
+  .chip small { display: none; }
+  .chip.bump { animation: bump .35s ease; }
+  @keyframes bump { 40% { transform: scale(1.16); } }
+  #eatBtn {
+    width: auto; min-width: 76px; padding: 3px 12px;
+    background: rgba(46,125,79,.88); color: #fff; font-size: 15px;
+  }
+  #eatBtn:disabled { opacity: .45; cursor: default; }
+
+  /* ---------- Side panel ---------- */
+  #panel {
+    position: fixed; z-index: 9; top: 118px; right: 12px; width: 292px;
+    max-height: calc(100dvh - 210px); overflow-y: auto; padding: 14px 14px 10px;
+    scrollbar-width: thin;
+  }
+  #panel h2 { margin: 2px 0 4px; font-size: 17px; font-weight: 900; letter-spacing: .05em; display:flex; align-items:center; gap:7px; }
+  #panel h2 svg { width: 20px; height: 20px; color: #b06a1e; }
+  .recipe {
+    display: flex; gap: 10px; align-items: center; width: 100%; text-align: left;
+    background: #fffdf6; border: 3px solid #c9b78c; border-radius: 4px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.8), inset 0 -3px 0 rgba(120,90,40,.18);
+    padding: 9px 11px; margin-bottom: 8px; min-height: 58px; transition: border-color .15s, transform .1s;
+  }
+  .recipe:not(:disabled):hover { border-color: #d9a441; }
+  .recipe:not(:disabled):active { transform: scale(.985); }
+  .recipe:disabled { opacity: .55; cursor: default; }
+  .recipe .ric {
+    flex: 0 0 40px; height: 40px; border-radius: 3px; display: grid; place-items: center;
+    background: rgba(28,28,28,.78); border: 2px solid #101010;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); color: #ffe9b8;
+  }
+  .recipe .ric svg { width: 24px; height: 24px; }
+  .recipe .rbody { flex: 1; min-width: 0; }
+  .recipe .rname { font-weight: 900; font-size: 15px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .recipe .rcost { font-size: 12.5px; font-weight: 900; margin-top: 3px; display: flex; gap: 9px; flex-wrap: wrap; }
+  .recipe .rcost .lack { color: #c0392b; }
+  .recipe .rcost .ok { color: #2e7d4f; }
+  .tag { font-size: 10.5px; font-weight: 900; padding: 1px 7px; border-radius: 2px; background: #2e7d4f; color: #fff; }
+  .recipe.boatRecipe { border-color: #9cc8e2; background: #f2f9fd; }
+  /* ---------- Controls ---------- */
+  #toast {
+    position: fixed; z-index: 8; left: 50%; top: 21%; transform: translate(-50%,-8px);
+    background: rgba(255,252,240,.96); border: 2px solid #d9a441; color: #4a3410;
+    font-weight: 900; font-size: 16px; padding: 10px 20px; border-radius: 4px;
+    box-shadow: 5px 5px 0 rgba(20,40,30,.35); opacity: 0; pointer-events: none;
+    transition: opacity .2s, transform .2s; text-align: center; max-width: 92vw; line-height: 1.45;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%,0); }
+
+  #joyBase {
+    position: fixed; z-index: 7; left: 22px;
+    bottom: calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width: 118px; height: 118px; border-radius: 50%;
+    background: rgba(255,252,240,.28); border: 2px solid rgba(255,252,240,.65);
+    display: none; touch-action: none;
+  }
+  #joyKnob {
+    position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(255,252,240,.92); border: 2px solid rgba(90,64,32,.35);
+    transform: translate(-50%,-50%); box-shadow: 0 4px 12px rgba(0,0,0,.25); pointer-events: none;
+  }
+  #actionBtn {
+    position: fixed; z-index: 7; right: 22px;
+    bottom: calc(92px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width: 92px; height: 92px; border-radius: 8px; border: 3px solid #4a2c08;
+    background: linear-gradient(180deg, #ffc93c 0%, #f59e1e 55%, #e07b1e 100%);
+    color: #fff; font-weight: 900; font-size: 18px; letter-spacing: .06em;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.5), inset 0 -5px 0 rgba(0,0,0,.22), 4px 4px 0 rgba(40,25,5,.4);
+    display: none; touch-action: none;
+    text-shadow: 0 1px 3px rgba(0,0,0,.3);
+  }
+  #actionBtn:active { transform: scale(.94); }
+  #actionBtn:disabled { filter: grayscale(.7); opacity: .6; }
+  body.touch #joyBase, body.touch #actionBtn { display: block; }
+  body.touch #invBar { bottom: calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); left: 50%; transform: translateX(-50%); justify-content: center; width: max-content; max-width: 96vw; }
+
+  #mobileTabs {
+    position: fixed; z-index: 7; right: 12px; top: 196px; display: none; flex-direction: column; gap: 8px;
+  }
+  #mobileTabs button {
+    min-height: 44px; padding: 8px 16px; border-radius: 4px; font-weight: 900; font-size: 14px;
+    background: rgba(255,252,240,.94); border: 3px solid rgba(62,44,20,.85); color: #4a3410;
+    box-shadow: 3px 3px 0 rgba(20,40,30,.35);
+  }
+  #mobileTabs button.on { background: #2e7d4f; color: #fff; border-color: #2e7d4f; }
+
+  /* ---------- Overlays ---------- */
+  .overlay {
+    position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 18px;
+    background: linear-gradient(180deg, rgba(18,64,84,.34), rgba(18,64,84,.55));
+  }
+  .overlay[hidden] { display: none; }
+  .sheet {
+    width: min(560px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto;
+    background: #fffbf0; border: 4px solid #4a3410; border-radius: 6px;
+    padding: 26px 28px 24px;
+    box-shadow: inset 0 0 0 3px #d9c48f, 8px 8px 0 rgba(10,40,50,.45); text-align: center;
+  }
+  .sheet h1 { margin: 6px 0 18px; font-size: clamp(30px, 7vw, 42px); font-weight: 900; letter-spacing: .06em; color: #1d4630; }
+  .bigBtn {
+    border: 3px solid #173d28; border-radius: 4px; padding: 15px 44px; min-height: 56px;
+    background: linear-gradient(180deg,#4cb96b 0%,#37955c 55%,#2e7d4f 100%); color: #fff;
+    font-size: 19px; font-weight: 900; letter-spacing: .1em;
+    text-shadow: 2px 2px 0 rgba(0,0,0,.35);
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.45), inset 0 -5px 0 rgba(0,0,0,.25), 4px 4px 0 rgba(10,40,25,.4);
+  }
+  .bigBtn:active { transform: scale(.97); }
+  .ghostBtn {
+    border: 3px solid #8a7550; background: #f3e7c8; color: #5a4630; border-radius: 4px;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.6), inset 0 -4px 0 rgba(120,90,40,.25);
+    padding: 13px 26px; min-height: 52px; font-size: 15px; font-weight: 900; margin-left: 8px;
+  }
+  /* Add-to-Home-Screen route to true fullscreen on iPhone Safari,
+     shown only there (and only until installed). */
+  #a2hsHint {
+    margin: 16px auto 0; max-width: 430px; padding: 11px 14px;
+    background: #eef6e4; border: 3px solid #7fae56; border-radius: 4px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.8);
+    font-size: 14.5px; font-weight: 700; line-height: 1.65; color: #2c4a22;
+  }
+  #a2hsHint[hidden] { display: none; }
+  #a2hsHint b { font-weight: 900; }
+  #a2hsHint .shareIco {
+    display: inline-grid; place-items: center; vertical-align: -5px;
+    width: 24px; height: 24px; margin: 0 2px;
+    background: #fff; border: 2px solid #2c4a22; border-radius: 5px; color: #1565a0;
+  }
+  #a2hsHint .shareIco svg { width: 15px; height: 15px; }
+  #installBtn {
+    margin-top: 9px; border: 3px solid #173d28; border-radius: 4px;
+    padding: 9px 26px; min-height: 46px; background: #2e7d4f; color: #fff;
+    font-size: 15px; font-weight: 900; letter-spacing: .06em;
+  }
+  #installBtn[hidden] { display: none; }
+  .fsSteps { text-align: left; margin: 4px auto 18px; max-width: 400px; font-size: 16px; font-weight: 700; line-height: 1.9; color: #4a3410; }
+  .fsSteps .shareIco {
+    display: inline-grid; place-items: center; vertical-align: -5px;
+    width: 26px; height: 26px; margin: 0 2px;
+    background: #fff; border: 2px solid #4a3410; border-radius: 5px; color: #1565a0;
+  }
+  .fsSteps .shareIco svg { width: 16px; height: 16px; }
+
+  /* ---------- Big map ---------- */
+  #minimapWrap { cursor: pointer; font: inherit; appearance: none; -webkit-appearance: none; }
+  #mapOverlay { z-index: 30; padding: 14px; background: rgba(14,42,60,.62); }
+  #mapOverlay, #mapOverlay * { touch-action: none; }
+  .mapSheet {
+    width: min(980px, 100%); height: min(720px, 100%);
+    display: flex; flex-direction: column; gap: 10px;
+    background: #fffbf0; border: 4px solid #4a3410; border-radius: 6px;
+    padding: 14px 16px 12px;
+    box-shadow: inset 0 0 0 3px #d9c48f, 8px 8px 0 rgba(10,40,50,.45);
+  }
+  .mapHead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .mapHead h2 {
+    margin: 0; font-size: 22px; font-weight: 900; letter-spacing: .08em; color: #1d4630;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .mapHead h2 svg { width: 24px; height: 24px; color: #b06a1e; }
+  .mapChip {
+    background: rgba(28,28,28,.78); color: #ffe9b8; border: 2px solid #101010; border-radius: 3px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.3);
+    font-weight: 900; font-size: 13px; padding: 5px 11px; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .mapTools { margin-left: auto; display: flex; gap: 8px; }
+  .mapTools button {
+    width: 44px; height: 44px; border-radius: 4px; border: 3px solid rgba(62,44,20,.85);
+    background: #fffdf6; color: #5a4020; font-size: 21px; font-weight: 900; line-height: 1;
+    display: grid; place-items: center; box-shadow: 3px 3px 0 rgba(20,40,30,.3);
+  }
+  .mapTools button:active { transform: scale(.94); }
+  .mapTools button svg { width: 21px; height: 21px; }
+  #mapWrap {
+    position: relative; flex: 1; min-height: 0; overflow: hidden;
+    background: #2b5ea7; border: 3px solid #4a3410; border-radius: 4px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.25);
+  }
+  #bigMap { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+  #bigMap.dragging { cursor: grabbing; }
+  .mapFoot {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    font-size: 12.5px; font-weight: 700; color: #6b5a3e;
+  }
+  .mapFoot .legend { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .mapFoot .sw { width: 12px; height: 12px; border: 2px solid rgba(40,30,10,.65); border-radius: 2px; flex: 0 0 12px; }
+  #mapSize { margin-left: auto; font-weight: 900; color: #4a3410; white-space: nowrap; }
+  @media (max-width: 900px) {
+    #mapBtn { display: none; }
+    #mapOverlay { padding: 10px; }
+    .mapSheet { padding: 10px 11px 9px; gap: 8px; }
+    .mapHead h2 { font-size: 18px; }
+    .mapChip { font-size: 11.5px; padding: 4px 8px; }
+    .mapTools button { width: 40px; height: 40px; }
+    .mapFoot { font-size: 11px; gap: 9px; }
+  }
+  @media (orientation: landscape) and (max-height: 540px) {
+    #mapBtn { display: grid; }
+    #mobileTabs { flex-direction: row; }
+    #mapOverlay { padding: 8px; }
+    .mapSheet { padding: 9px 12px 8px; gap: 7px; }
+    .mapHead h2 { font-size: 17px; }
+    .mapTools button { width: 38px; height: 38px; }
+    .mapFoot { font-size: 11px; }
+  }
+  body.force-landscape #mapBtn { display: grid; }
+  body.force-landscape #mobileTabs { flex-direction: row; }
+  body.force-landscape #mapOverlay { padding: 8px; }
+  body.force-landscape .mapSheet { padding: 9px 12px 8px; gap: 7px; }
+  body.force-landscape .mapHead h2 { font-size: 17px; }
+  body.force-landscape .mapTools button { width: 38px; height: 38px; }
+  body.force-landscape .mapFoot { font-size: 11px; }
+
+  @media (max-width: 900px) {
+    #panel {
+      top: auto; right: 10px; left: 10px; width: auto;
+      bottom: calc(64px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      max-height: 52dvh; display: none;
+    }
+    #panel.open { display: block; }
+    #mobileTabs { display: flex; }
+    #topRight { flex-direction: column; align-items: flex-end; }
+    #minimap { width: 104px; height: 66px; }
+    #playerCard { min-width: 158px; padding: 8px 11px; }
+    #zoneName { font-size: 14px; }
+    .chip { width: 48px; height: 48px; font-size: 14px; }
+    .chip small { display: none; }
+    .sheet { padding: 16px 16px 18px; }
+    .sheet h1 { font-size: 31px; margin: 3px 0 2px; }
+    .bigBtn { padding: 13px 38px; min-height: 52px; }
+  }
+  /* ---------- Landscape (wide but short: phones rotated) ---------- */
+  @media (orientation: landscape) and (max-height: 540px) {
+    #hudTop {
+      top: max(8px, env(safe-area-inset-top));
+      left: max(10px, env(safe-area-inset-left));
+      right: max(10px, env(safe-area-inset-right));
+      gap: 8px;
+    }
+    #playerCard { min-width: 164px; padding: 7px 11px 8px; border-radius: 4px; }
+    #zoneName { font-size: 13.5px; }
+    #lvlBadge { font-size: 12px; padding: 1px 8px; }
+    .barLabel { font-size: 10.5px; margin-top: 3px; }
+    .bar { height: 7px; margin-top: 2px; }
+    #topRight { flex-direction: row; align-items: flex-start; gap: 8px; }
+    #minimapWrap { padding: 5px; }
+    #minimap { width: 116px; height: 74px; }
+    .iconBtn { width: 38px; height: 38px; border-radius: 4px; }
+    #padStatus { margin-top: 2px; font-size: 11.5px; padding: 5px 10px; }
+    #mobileTabs { display: flex; top: 96px; right: max(10px, env(safe-area-inset-right)); }
+    #mobileTabs button { min-height: 40px; padding: 7px 16px; }
+    #panel {
+      display: none; top: 144px; left: auto;
+      right: max(10px, env(safe-area-inset-right));
+      width: min(304px, 44vw);
+      bottom: calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      max-height: none; padding: 11px 12px 6px;
+    }
+    #panel.open { display: block; }
+    #panel h2 { font-size: 15px; margin-bottom: 6px; }
+    .recipe { min-height: 48px; padding: 7px 9px; margin-bottom: 6px; border-radius: 4px; }
+    .recipe .ric { flex: 0 0 34px; height: 34px; }
+    .recipe .ric svg { width: 20px; height: 20px; }
+    .recipe .rname { font-size: 14px; }
+    .recipe .rcost { font-size: 11.5px; }
+    #invBar, body.touch #invBar {
+      left: 50%; transform: translateX(-50%); justify-content: center;
+      width: max-content; max-width: min(560px, calc(100vw - 300px));
+      bottom: calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      gap: 6px;
+    }
+    .chip { width: 48px; height: 48px; font-size: 14px; }
+    .chip svg { width: 17px; height: 17px; }
+    .chip small { display: none; }
+    #joyBase {
+      left: max(16px, env(safe-area-inset-left));
+      bottom: calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      width: 108px; height: 108px;
+    }
+    #actionBtn {
+      right: max(16px, env(safe-area-inset-right));
+      bottom: calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      width: 82px; height: 82px; font-size: 16px;
+    }
+    #toast { top: 15%; font-size: 15px; padding: 8px 16px; max-width: min(92vw, 640px); }
+    .overlay { padding: 12px; }
+    .sheet {
+      width: min(560px, 100%); max-height: calc(100dvh - 24px);
+      padding: 16px 22px 18px; border-radius: 6px;
+    }
+    .sheet h1 { font-size: clamp(26px, 6vh, 36px); margin: 2px 0 12px; }
+    .bigBtn { padding: 12px 36px; min-height: 50px; font-size: 17px; }
+    .ghostBtn { padding: 11px 22px; min-height: 48px; }
+  }
+
+  /* ---------- Forced landscape ----------
+     Phones held portrait (or app webviews that refuse fullscreen /
+     orientation lock): rotate the whole stage 90deg so the game is
+     landscape when the player turns the phone sideways. Logical
+     width = physical height (dvh), logical height = physical width (dvw). */
+  /* inset:0 against the viewport: the stage is exactly the whole
+     visible area the host gives the page, edge to edge, with no
+     dv-unit rounding or webview quirk leaving a gap. */
+  #stage {
+    position: fixed; inset: 0; overflow: hidden; background: #2b5ea7;
+  }
+  #stage:fullscreen, #stage:-webkit-full-screen {
+    inset: 0; left: 0; top: 0; width: 100%; height: 100%; transform: none;
+  }
+  /* If the stage itself is the fullscreen element, the rotated
+     force-landscape sizing must not win over the fullscreen box. */
+  body.force-landscape #stage:fullscreen,
+  body.force-landscape #stage:-webkit-full-screen {
+    inset: 0; left: 0; top: 0; width: 100%; height: 100%; transform: none;
+  }
+  body.force-landscape #stage {
+    inset: auto; left: 50%; top: 50%;
+    width: 100vh; height: 100vw;
+    width: 100dvh; height: 100dvw;
+    transform: translate(-50%,-50%) rotate(90deg);
+  }
+
+    body.force-landscape #hudTop {
+      top: max(8px, env(safe-area-inset-top));
+      left: max(10px, env(safe-area-inset-left));
+      right: max(10px, env(safe-area-inset-right));
+      gap: 8px;
+    }
+    body.force-landscape #playerCard { min-width: 164px; padding: 7px 11px 8px; border-radius: 4px; }
+    body.force-landscape #zoneName { font-size: 13.5px; }
+    body.force-landscape #lvlBadge { font-size: 12px; padding: 1px 8px; }
+    body.force-landscape .barLabel { font-size: 10.5px; margin-top: 3px; }
+    body.force-landscape .bar { height: 7px; margin-top: 2px; }
+    body.force-landscape #topRight { flex-direction: row; align-items: flex-start; gap: 8px; }
+    body.force-landscape #minimapWrap { padding: 5px; }
+    body.force-landscape #minimap { width: 116px; height: 74px; }
+    body.force-landscape .iconBtn { width: 38px; height: 38px; border-radius: 4px; }
+    body.force-landscape #padStatus { margin-top: 2px; font-size: 11.5px; padding: 5px 10px; }
+    body.force-landscape #mobileTabs { display: flex; top: 96px; right: max(10px, env(safe-area-inset-right)); }
+    body.force-landscape #mobileTabs button { min-height: 40px; padding: 7px 16px; }
+    body.force-landscape #panel {
+      display: none; top: 144px; left: auto;
+      right: max(10px, env(safe-area-inset-right));
+      width: min(304px, 44vw);
+      bottom: calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      max-height: none; padding: 11px 12px 6px;
+    }
+    body.force-landscape #panel.open { display: block; }
+    body.force-landscape #panel h2 { font-size: 15px; margin-bottom: 6px; }
+    body.force-landscape .recipe { min-height: 48px; padding: 7px 9px; margin-bottom: 6px; border-radius: 4px; }
+    body.force-landscape .recipe .ric { flex: 0 0 34px; height: 34px; }
+    body.force-landscape .recipe .ric svg { width: 20px; height: 20px; }
+    body.force-landscape .recipe .rname { font-size: 14px; }
+    body.force-landscape .recipe .rcost { font-size: 11.5px; }
+    body.force-landscape #invBar, body.force-landscape.touch #invBar {
+      left: 50%; transform: translateX(-50%); justify-content: center;
+      width: max-content; max-width: min(560px, calc(100vw - 300px));
+      bottom: calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      gap: 6px;
+    }
+    body.force-landscape .chip { font-size: 13px; padding: 5px 9px 5px 7px; }
+    body.force-landscape .chip svg { width: 17px; height: 17px; }
+    body.force-landscape .chip small { display: none; }
+    body.force-landscape #joyBase {
+      left: max(16px, env(safe-area-inset-left));
+      bottom: calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      width: 108px; height: 108px;
+    }
+    body.force-landscape #actionBtn {
+      right: max(16px, env(safe-area-inset-right));
+      bottom: calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      width: 82px; height: 82px; font-size: 16px;
+    }
+    body.force-landscape #toast { top: 15%; font-size: 15px; padding: 8px 16px; max-width: min(92vw, 640px); }
+    body.force-landscape .overlay { padding: 12px; }
+    body.force-landscape .sheet {
+      width: min(560px, 100%); max-height: calc(100dvh - 24px);
+      padding: 16px 22px 18px; border-radius: 6px;
+    }
+    body.force-landscape .sheet h1 { font-size: clamp(26px, 6vh, 36px); margin: 2px 0 12px; }
+    body.force-landscape .bigBtn { padding: 12px 36px; min-height: 50px; font-size: 17px; }
+    body.force-landscape .ghostBtn { padding: 11px 22px; min-height: 48px; }
+  
+  body.force-landscape #panel { width: min(304px, 44dvh); }
+  body.force-landscape #invBar, body.force-landscape.touch #invBar {
+    max-width: min(560px, calc(100dvh - 300px));
+  }
+  body.force-landscape #toast { max-width: min(92dvh, 640px); }
+  body.force-landscape .sheet { max-height: calc(100dvw - 24px); }
+  body.force-landscape .sheet h1 { font-size: clamp(26px, 6vw, 36px); }
+  /* Rotated: the logical right edge is the physical bottom, where the
+     app shell's tab bar sits — inset right-side controls past it. */
+  body.force-landscape #hudTop {
+    right: calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  body.force-landscape #mobileTabs, body.force-landscape #panel {
+    right: calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  body.force-landscape #actionBtn {
+    right: calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  /* ---------- Immersive (fullscreen fallback) ----------
+     iPhone Safari has no element fullscreen, and an embedding page may
+     refuse it too. The fullscreen button then switches to this mode
+     instead of doing nothing: the stage already fills every pixel the
+     host gives it, and the bulky HUD pieces step aside. */
+  body.immersive #minimapWrap, body.immersive #padStatus { display: none; }
+  body.immersive #playerCard .bar, body.immersive #playerCard .barLabel { display: none; }
+  body.immersive #playerCard { min-width: 0; padding: 7px 11px; }
+  body.immersive #hudTop { top: max(8px, env(safe-area-inset-top)); }
+
+  /* ---------- Very short native landscape ----------
+     In a browser tab the host chrome can leave the game only ~240px
+     of height. Compact the HUD so the world, not the chrome of the
+     game itself, gets that space; buttons stay finger-sized. */
+  @media (orientation: landscape) and (max-height: 360px) {
+    #hudTop { top: 6px; gap: 6px; }
+    #playerCard { min-width: 138px; padding: 6px 9px 7px; }
+    #zoneName { font-size: 12.5px; }
+    #lvlBadge { font-size: 11px; padding: 1px 7px; }
+    .barLabel { font-size: 9.5px; margin-top: 2px; }
+    .bar { height: 6px; }
+    #minimap { width: 92px; height: 58px; }
+    .iconBtn { width: 38px; height: 38px; }
+    #fsBtn { width: 44px; height: 44px; }
+    #mobileTabs { top: 76px; }
+    #mobileTabs button { min-height: 36px; padding: 6px 13px; font-size: 13px; }
+    #panel { top: 120px; }
+    #joyBase { width: 96px; height: 96px; bottom: calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    #actionBtn { width: 74px; height: 74px; font-size: 15px; bottom: calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    .chip { width: 44px; height: 44px; }
+    #invBar, body.touch #invBar { bottom: calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    body.immersive #playerCard { padding: 6px 9px; }
+  }
+  /* The fullscreen button keeps a full finger target in the rotated
+     layout too, where the other icon buttons shrink to 38px. */
+  body.force-landscape #fsBtn { width: 44px; height: 44px; }
+  @media (orientation: landscape) and (max-height: 540px) {
+    #fsBtn { width: 44px; height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chip.bump { animation: none; }
+    .bar > i, #toast { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="game" aria-label="未知小島遊戲地圖"></canvas>
+
+<!-- HUD -->
+<div class="hud" id="hudTop">
+  <div class="card" id="playerCard">
+    <div class="row1"><span id="lvlBadge">Lv.1</span><span id="zoneName">未知小島</span></div>
+    <div class="barLabel"><span>經驗</span><span id="xpText">0 / 40</span></div>
+    <div class="bar"><i id="xpFill"></i></div>
+    <div class="barLabel"><span>體力</span><span id="enText">100</span></div>
+    <div class="bar"><i id="enFill"></i></div>
+  </div>
+  <div id="topRight">
+    <button class="card" id="minimapWrap" type="button" aria-label="打開地圖"><canvas id="minimap" width="296" height="188"></canvas></button>
+    <div class="card" id="padStatus" role="status"></div>
+    <button class="iconBtn" id="mapBtn" type="button" aria-label="打開地圖"></button>
+    <button class="iconBtn" id="soundBtn" aria-label="開關音效"></button>
+    <button class="iconBtn" id="fsBtn" aria-label="全屏幕"></button>
+  </div>
+</div>
+
+<div class="hud" id="invBar"></div>
+
+<div id="mobileTabs">
+  <button id="tabMap" type="button">地圖</button>
+  <button id="tabCraft" type="button">製造</button>
+</div>
+
+<aside class="card" id="panel" aria-label="製造">
+  <h2 id="craftTitle"></h2>
+  <div id="recipes"></div>
+</aside>
+
+<div id="toast" role="status"></div>
+
+<div id="joyBase" aria-hidden="true"><div id="joyKnob"></div></div>
+<button id="actionBtn" type="button">行動</button>
+
+<!-- Start -->
+<div class="overlay" id="startOverlay">
+  <div class="sheet">
+    <h1>未知小島</h1>
+    <button class="bigBtn" id="startBtn" type="button">開始探索</button>
+    <div id="a2hsHint" hidden>
+      想<b>全螢幕</b>玩？撳 Safari 下面嘅分享掣
+      <span class="shareIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></span>
+      →「<b>加入主畫面</b>」，之後由主畫面開，就會全屏橫屏，冇 Safari 工具列。
+      <br><button id="installBtn" type="button" hidden>安裝到主畫面</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fullscreen help (iPhone Safari: home-screen app is the way) -->
+<div class="overlay" id="fsOverlay" hidden>
+  <div class="sheet">
+    <h1>全螢幕</h1>
+    <div class="fsSteps">
+      1. 撳 Safari 下面嘅分享掣
+      <span class="shareIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></span><br>
+      2. 揀「<b>加入主畫面</b>」<br>
+      3. 由主畫面開「未知小島」，就會全屏橫屏
+    </div>
+    <button class="bigBtn" id="fsCloseBtn" type="button">知道</button>
+  </div>
+</div>
+
+<!-- Pause -->
+<div class="overlay" id="pauseOverlay" hidden>
+  <div class="sheet">
+    <h1>休息一陣</h1>
+    <button class="bigBtn" id="resumeBtn" type="button">繼續探索</button>
+    <button class="ghostBtn" id="pauseRestartBtn" type="button">重新開始</button>
+  </div>
+</div>
+
+<!-- Big map -->
+<div class="overlay" id="mapOverlay" hidden>
+  <div class="mapSheet" role="dialog" aria-modal="true" aria-label="地圖">
+    <div class="mapHead">
+      <h2 id="mapTitle"></h2>
+      <span class="mapChip" id="mapCoords"></span>
+      <span class="mapChip" id="mapExplored"></span>
+      <div class="mapTools">
+        <button id="mapZoomOut" type="button" aria-label="縮小地圖">−</button>
+        <button id="mapZoomIn" type="button" aria-label="放大地圖">＋</button>
+        <button id="mapFit" type="button" aria-label="顯示全圖"></button>
+        <button id="mapClose" type="button" aria-label="關閉地圖"></button>
+      </div>
+    </div>
+    <div id="mapWrap"><canvas id="bigMap" aria-label="世界地圖，可拖動及縮放"></canvas></div>
+    <div class="mapFoot">
+      <span class="legend"><span class="sw" style="background:#fff;border-color:#c0392b"></span>你</span>
+      <span class="legend"><span class="sw" style="background:#e8873a"></span>營地</span>
+      <span class="legend"><span class="sw" style="background:#1565a0"></span>小船</span>
+      <span class="legend"><span class="sw" style="background:#57c8e8"></span>已發現</span>
+      <span id="mapSize"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= Icons (inline SVG) ================= */
+var ICONS = {
+  wood: '<path d="M3 17l8-8M7 21l8-8" /><circle cx="15.5" cy="5.5" r="3.2"/><circle cx="19" cy="9" r="3.2"/>',
+  stone: '<path d="M4 17l3-8 7-3 6 5-2 6z"/><path d="M7 9l5 4 8-2M12 13l-1 6"/>',
+  shell: '<path d="M12 20c-5 0-8-3.4-8-8 0-4.4 3.6-8 8-8s8 3.6 8 8c0 4.6-3 8-8 8z"/><path d="M12 20V7M12 20L6.5 9M12 20l5.5-11M5 14h14"/>',
+  fish: '<path d="M3 12c3-4 7-6 11-6 3 0 5 2 7 6-2 4-4 6-7 6-4 0-8-2-11-6z"/><path d="M3 12l-1-4M3 12l-1 4" transform="translate(1.5 0)"/><circle cx="16.5" cy="10.5" r="1" fill="currentColor"/>',
+  pearl: '<circle cx="12" cy="13" r="6"/><path d="M9.5 10.5c.8-1.2 2-1.8 3.4-1.6"/>',
+  axe: '<path d="M13 3c4 1 7 4 8 8-3.4.6-6.4-.4-8.6-2.6z"/><path d="M12.5 8.5L4 21"/>',
+  pick: '<path d="M3 8c5-4 13-4 18 0-4.5-1.6-13.5-1.6-18 0z"/><path d="M12 7v13"/>',
+  rod: '<path d="M4 20L17 4"/><path d="M17 4c2 4 2 8 0 12"/><circle cx="17" cy="18" r="1.6"/>',
+  boat: '<path d="M3 15h18l-2.6 5H6.6z"/><path d="M12 15V4"/><path d="M12 4l6 8h-6z"/>',
+  fire: '<path d="M12 3c1 4-4 6-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.4-2-5-.3 1.2-1 2-2 2.4C13.6 7.6 13 5 12 3z"/><path d="M5 21h14"/>',
+  tree: '<path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/>',
+  mountain: '<path d="M3 20L10 7l4 6 2.5-3.5L21 20z"/><path d="M10 7l1.6 2.6L10 11l-1.4-1.2z"/>',
+  hammer: '<path d="M13 4l7 7M11 6l7 7-2.5 2.5-7-7z"/><path d="M10.5 12.5L4 19a1.8 1.8 0 0 0 2.5 2.5l6.5-6.5"/>',
+  flag: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
+  soundOn: '<path d="M4 10v4h3l5 4V6l-5 4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>',
+  soundOff: '<path d="M4 10v4h3l5 4V6l-5 4z"/><path d="M16 9l6 6M22 9l-6 6"/>',
+  map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+  close: '<path d="M5 5l14 14M19 5L5 19"/>',
+  fsEnter: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  fsExit: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
+  gamepad: '<path d="M7 8h10a5 5 0 0 1 4.9 6.2l-.7 2.6a3 3 0 0 1-5.3 1.4L14.6 16H9.4l-1.3 2.2a3 3 0 0 1-5.3-1.4l-.7-2.6A5 5 0 0 1 7 8z"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="15.8" cy="11.6" r=".9" fill="currentColor"/><circle cx="18" cy="14" r=".9" fill="currentColor"/>'
+};
+function icon(name, size) {
+  return '<svg width="' + (size||20) + '" height="' + (size||20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name]||"") + "</svg>";
+}
+document.getElementById("craftTitle").innerHTML = icon("hammer",20) + "製造";
+
+/* ================= World setup =================
+   Minecraft-style block world: a big tile grid generated from seeded
+   value noise — irregular coastline, biome patches (forest / meadow /
+   dry savanna / swamp), ridged mountain ranges with snow, ponds.
+   Nothing is laid out in neat zones; where things are is discovered. */
+var TILE = 48, COLS = 96, ROWS = 64;
+var WORLD = { w: COLS * TILE, h: ROWS * TILE };
+function mulberry(seed){ return function(){ seed|=0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed>>>15, 1|seed); t = t + Math.imul(t ^ t>>>7, 61|t) ^ t; return ((t ^ t>>>14)>>>0)/4294967296; }; }
+function hash2(x,y,seed){
+  var h = Math.imul(x|0,374761393) + Math.imul(y|0,668265263) + Math.imul(seed|0,1442695041);
+  h = Math.imul(h ^ (h>>>13),1274126177);
+  return ((h ^ (h>>>16))>>>0)/4294967296;
+}
+function vnoise(x,y,seed){
+  var ix=Math.floor(x), iy=Math.floor(y), fx=x-ix, fy=y-iy;
+  var a=hash2(ix,iy,seed), b=hash2(ix+1,iy,seed), c=hash2(ix,iy+1,seed), d=hash2(ix+1,iy+1,seed);
+  var ux=fx*fx*(3-2*fx), uy=fy*fy*(3-2*fy);
+  return a+(b-a)*ux+(c-a)*uy+(a-b-c+d)*ux*uy;
+}
+function fbm(x,y,seed,oct){
+  var v=0, amp=0.5, tot=0, f=1;
+  for(var o=0;o<oct;o++){ v+=amp*vnoise(x*f,y*f,seed+o*101); tot+=amp; amp*=0.5; f*=2.03; }
+  return v/tot;
+}
+function clampN(v,a,b){ return Math.max(a,Math.min(b,v)); }
+function sstep(a,b,v){ var t=clampN((v-a)/(b-a),0,1); return t*t*(3-2*t); }
+
+var WORLD_SEED = 20261225;
+var tiles = [];
+(function generateWorld(){
+  var seed = WORLD_SEED, i, j;
+  for(j=0;j<ROWS;j++) for(i=0;i<COLS;i++){
+    var dx=(i-(COLS-1)/2)/((COLS-1)/2), dy=(j-(ROWS-1)/2)/((ROWS-1)/2);
+    var d=Math.sqrt(dx*dx + dy*dy*1.08);
+    var warp=(fbm(i*0.05+7, j*0.05+3, seed+11, 3)-0.5)*0.38;
+    var base=1.0-(d+warp)*1.3;
+    var hills=(fbm(i*0.07, j*0.07, seed+23, 4)-0.5)*0.72;
+    var patch=fbm(i*0.03+40, j*0.03+9, seed+37, 3);
+    var ridge=1-Math.abs(2*fbm(i*0.085+80, j*0.085+31, seed+41, 3)-1);
+    var mountain=Math.pow(sstep(0.5,0.74,patch),1.5)*Math.pow(ridge,2.0)*1.7*sstep(-0.05,0.35,base);
+    var pondN=fbm(i*0.065+120, j*0.065+55, seed+53, 3);
+    var pond=Math.pow(sstep(0.62,0.78,pondN),2)*0.85*sstep(0.18,0.5,base)*clampN(1-mountain*1.4,0,1);
+    tiles.push({
+      i:i, j:j,
+      h: base+hills+mountain-pond,
+      moist: fbm(i*0.055+200, j*0.055+77, seed+67, 3),
+      temp: fbm(i*0.05+300, j*0.05+13, seed+71, 3),
+      type:"water", level:-1
+    });
+  }
+  tiles.forEach(function(t){
+    if(t.h<-0.3){ t.type="deep"; t.level=-2; }
+    else if(t.h<0){ t.type="water"; t.level=-1; }
+    else if(t.h<0.055){ t.type="sand"; t.level=0; }
+    else if(t.h<0.6){
+      t.level=1+Math.min(2,Math.floor((t.h-0.055)/0.545*3));
+      if(t.moist>0.545) t.type="forest";
+      else if(t.temp>0.575 && t.moist<0.46) t.type="dry";
+      else if(t.moist<0.42) t.type="meadow";
+      else t.type="grass";
+      if(t.h<0.12 && t.moist>0.6) t.type="swamp";
+    }
+    else if(t.h<0.86){ t.type="hill"; t.level=4; }
+    else if(t.h<1.08){ t.type="stone"; t.level=5; }
+    else { t.type="snow"; t.level=6; }
+  });
+  // inland sand with no water nearby reads as a dirt patch
+  tiles.forEach(function(t){
+    if(t.type!=="sand") return;
+    var nearWater=false;
+    for(var dj=-2;dj<=2;dj++) for(var di=-2;di<=2;di++){
+      var n=tileAt(t.i+di,t.j+dj);
+      if(n && n.level<0) nearWater=true;
+    }
+    if(!nearWater) t.type="dirt";
+  });
+})();
+function tileAt(i,j){
+  if(i<0||j<0||i>=COLS||j>=ROWS) return null;
+  return tiles[j*COLS+i];
+}
+function tileAtPx(x,y){ return tileAt(Math.floor(x/TILE), Math.floor(y/TILE)); }
+function nearWaterPx(x,y){
+  var t=tileAtPx(x,y);
+  if(!t) return false;
+  if(t.type==="sand") return true;
+  for(var dj=-1;dj<=1;dj++) for(var di=-1;di<=1;di++){
+    var n=tileAt(t.i+di,t.j+dj);
+    if(n && n.level<0) return true;
+  }
+  return false;
+}
+var landTiles = tiles.filter(function(t){ return t.level>=0; });
+var beachTiles = tiles.filter(function(t){ return t.type==="sand"; });
+
+/* ---- camp + dock: found on the south coast, not placed by hand ---- */
+var CAMP = { x: WORLD.w/2, y: WORLD.h/2 };
+var DOCK = { x: WORLD.w/2, y0: WORLD.h-200, y1: WORLD.h-60, w: 56 };
+(function placeCampAndDock(){
+  var best=null, bestScore=-1e9;
+  for(var i=10;i<COLS-10;i++) for(var j=ROWS-18;j<ROWS-4;j++){
+    var t=tileAt(i,j);
+    if(!t || t.type!=="sand") continue;
+    var ok=true, k, s, e, w;
+    for(k=1;k<=3;k++){
+      s=tileAt(i,j+k); if(!s || s.level>=0) ok=false;
+      e=tileAt(i+1,j+k); w=tileAt(i-1,j+k);
+      if(e && e.level>=1) ok=false;
+      if(w && w.level>=1) ok=false;
+    }
+    var n1=tileAt(i,j-1), n2=tileAt(i,j-2), n3=tileAt(i,j-3);
+    if(!n1||n1.level<0||!n2||n2.level<1||!n3||n3.level<1) ok=false;
+    if(!ok) continue;
+    // prefer: near the middle, far south, trees and hills within reach
+    var score = 100 - Math.abs(i-COLS/2)*2.2 + j*1.4;
+    for(var dj=-12;dj<=2;dj++) for(var di=-12;di<=12;di++){
+      var n=tileAt(i+di,j+dj); if(!n) continue;
+      var dist=Math.max(Math.abs(di),Math.abs(dj));
+      if(n.type==="forest") score += Math.max(0, 9-dist)*0.55;
+      if(n.type==="hill"||n.type==="stone") score += Math.max(0, 15-dist)*0.4;
+      if(n.type==="grass"||n.type==="meadow") score += Math.max(0, 6-dist)*0.3;
+    }
+    if(score>bestScore){ bestScore=score; best={i:i,j:j}; }
+  }
+  if(!best) best={i:COLS>>1, j:ROWS-10};
+  DOCK.x=(best.i+0.5)*TILE;
+  DOCK.y0=best.j*TILE+8;
+  DOCK.y1=(best.j+4)*TILE-4;
+  // camp a few blocks inland from the dock
+  var campTile=null, campScore=-1e9;
+  for(var dj2=-6;dj2<=-2;dj2++) for(var di2=-3;di2<=3;di2++){
+    var ct=tileAt(best.i+di2,best.j+dj2);
+    if(!ct || ct.level<1 || ct.level>3) continue;
+    var cs=20-Math.abs(di2)*3-Math.abs(dj2+4)*2
+      +((ct.type==="grass"||ct.type==="meadow")?8:0)
+      +(ct.type==="swamp"?-14:0);
+    if(cs>campScore){ campScore=cs; campTile=ct; }
+  }
+  if(!campTile) campTile=tileAt(best.i,best.j-3);
+  CAMP.x=(campTile.i+0.5)*TILE;
+  CAMP.y=(campTile.j+0.5)*TILE;
+  // clear a rough little patch around camp; keep the way to the dock walkable
+  tiles.forEach(function(t){
+    var dc=Math.hypot(t.i-campTile.i,t.j-campTile.j);
+    if(dc<=2.2 && t.level>=0 && t.type!=="sand"){ t.type="grass"; t.level=Math.min(t.level,2); }
+  });
+  for(var jj=campTile.j;jj<=best.j;jj++){
+    var pt=tileAt(best.i,jj);
+    if(pt && pt.level<0){ pt.type="sand"; pt.level=0; }
+  }
+  landTiles = tiles.filter(function(t){ return t.level>=0; });
+  beachTiles = tiles.filter(function(t){ return t.type==="sand"; });
+})();
+
+/* ---- Unknown: mystery marks scattered far apart in fitting biomes ---- */
+var MYSTERIES = [
+  { pref:["forest"], msg:"樹皮上面刻住一行字：<b>「唔好數啲樹，佢哋會數返你。」</b>" },
+  { pref:["grass","meadow","dry"], msg:"泥地有一串腳印，行到呢度就<b>突然消失咗</b>，好似嗰個人憑空唔見咗。" },
+  { pref:["hill","stone"], msg:"一塊石碑寫住：<b>「海風停嗰陣，島就會講嘢。」</b>你企定聽咗陣……真係好靜。" },
+  { pref:["stone","snow","hill"], msg:"石上面有<b>新鮮嘅刻痕</b>，仲未生青苔。好似啱啱先有人嚟過。" },
+  { pref:["sand"], msg:"漂流樽入面得一張紙：<b>「你唔係第一個嚟到嘅人。」</b>字跡仲好新。" },
+  { pref:["sand"], msg:"貝殼排成一個完美嘅圈，圈中心嘅沙<b>仲係濕嘅</b>，好似啱啱有嘢企過。" }
+];
+(function placeMysteries(){
+  var placed=[];
+  MYSTERIES.forEach(function(m,idx){
+    var cands=landTiles.filter(function(t){
+      return m.pref.indexOf(t.type)>=0
+        && Math.hypot((t.i+0.5)*TILE-CAMP.x,(t.j+0.5)*TILE-CAMP.y)>680;
+    });
+    cands.sort(function(a,b){
+      return hash2(a.i,a.j,WORLD_SEED+900+idx*37)-hash2(b.i,b.j,WORLD_SEED+900+idx*37);
+    });
+    var pick=null;
+    for(var sep=640; sep>=0 && !pick; sep-=160){
+      for(var c=0;c<cands.length;c++){
+        var x=(cands[c].i+0.5)*TILE, y=(cands[c].j+0.5)*TILE, far=true;
+        placed.forEach(function(p){ if(Math.hypot(p.x-x,p.y-y)<sep) far=false; });
+        if(far){ pick={x:x,y:y}; break; }
+      }
+    }
+    if(!pick) pick={x:CAMP.x+700+idx*120, y:CAMP.y-500};
+    m.x=pick.x; m.y=pick.y; m.found=false;
+    placed.push(pick);
+  });
+})();
+
+/* ---- ground decor, baked into the terrain ---- */
+var decor=[];
+tiles.forEach(function(t){
+  if(t.level<0) return;
+  var r=hash2(t.i,t.j,WORLD_SEED+555);
+  var kind=null;
+  if(t.type==="meadow" && r<0.4) kind="flower";
+  else if((t.type==="grass"||t.type==="forest") && r<0.3) kind="tuft";
+  else if(t.type==="dry" && r<0.16) kind=(r<0.06?"cactus":"bush");
+  else if(t.type==="swamp" && r<0.3) kind="tuft";
+  else if((t.type==="hill"||t.type==="stone") && r<0.2) kind="pebble";
+  else if(t.type==="sand" && r<0.12) kind="pebble";
+  if(kind) decor.push({
+    x:(t.i+0.2+hash2(t.i,t.j,61)*0.6)*TILE,
+    y:(t.j+0.2+hash2(t.i,t.j,67)*0.6)*TILE,
+    k:kind, seed:hash2(t.i,t.j,71)*10
+  });
+});
+
+/* ---- terrain + minimap pre-render (half resolution, scaled up chunky) ---- */
+var TILE_COLORS = {
+  deep:  ["#2b5ea7","#2f66b3","#27579c"],
+  water: ["#3f8fc2","#4498c9","#3a86b8"],
+  sand:  ["#e3d29b","#dcc98f","#ead9a8"],
+  dirt:  ["#8a5f3c","#7d5636","#96683f"],
+  grass: ["#67b83a","#5da834","#71c243"],
+  meadow:["#7cc74a","#74bd42","#86d154"],
+  forest:["#4f9e35","#478f2f","#57aa3b"],
+  dry:   ["#b5b95c","#aab254","#c0c268"],
+  swamp: ["#557f46","#4d7540","#5d8a4d"],
+  hill:  ["#6aa84f","#619c46","#73b457"],
+  stone: ["#7a7a7a","#6f6f6f","#858585"],
+  snow:  ["#eef7f7","#e4f0f0","#f6fcfc"]
+};
+var TILE_SPECK = {
+  deep:"#3a74bd", water:"#5aa9d6", sand:"#c9b476", dirt:"#6e4520",
+  grass:"#4c942c", meadow:"#5da834", forest:"#3a7d27", dry:"#9aa34a",
+  swamp:"#3f6638", hill:"#8a8a8a", stone:"#5c5c5c", snow:"#cfe2e4"
+};
+var terrainCanvas=document.createElement("canvas");
+var minimapCanvas=document.createElement("canvas");
+(function buildTerrain(){
+  var TS=TILE/2;
+  terrainCanvas.width=COLS*TS; terrainCanvas.height=ROWS*TS;
+  var g=terrainCanvas.getContext("2d");
+  minimapCanvas.width=COLS; minimapCanvas.height=ROWS;
+  var mg=minimapCanvas.getContext("2d");
+  tiles.forEach(function(t){
+    var cols=TILE_COLORS[t.type];
+    var base=cols[Math.floor(hash2(t.i,t.j,17)*3)%3];
+    var x=t.i*TS, y=t.j*TS;
+    g.fillStyle=base; g.fillRect(x,y,TS,TS);
+    mg.fillStyle=base; mg.fillRect(t.i,t.j,1,1);
+    // pixel speckles on a 4x4 sub-grid, like a block texture
+    g.fillStyle=TILE_SPECK[t.type];
+    for(var s=0;s<6;s++){
+      var sx=Math.floor(hash2(t.i*4+s,t.j,23)*4), sy=Math.floor(hash2(t.i,t.j*4+s,29)*4);
+      g.globalAlpha=0.35+hash2(t.i+s,t.j,31)*0.4;
+      g.fillRect(x+sx*6,y+sy*6,6,6);
+    }
+    g.globalAlpha=1;
+    if(t.type==="swamp" && hash2(t.i,t.j,37)<0.4){
+      g.fillStyle="#4a7d8c"; g.fillRect(x+6,y+12,12,6);
+    }
+    // foam where water meets land
+    if(t.level<0){
+      g.fillStyle="rgba(255,255,255,0.5)";
+      var n;
+      n=tileAt(t.i,t.j-1); if(n&&n.level>=0) g.fillRect(x,y,TS,3);
+      n=tileAt(t.i,t.j+1); if(n&&n.level>=0) g.fillRect(x,y+TS-3,TS,3);
+      n=tileAt(t.i-1,t.j); if(n&&n.level>=0) g.fillRect(x,y,3,TS);
+      n=tileAt(t.i+1,t.j); if(n&&n.level>=0) g.fillRect(x+TS-3,y,3,TS);
+    }
+    // cliff face on the south edge when this block stands above its neighbour
+    var south=tileAt(t.i,t.j+1);
+    if(south && south.level<t.level &&
+       (t.level>=4 || (t.level>=3 && t.level-south.level>=2) || (south.level<0 && t.level>=2))){
+      var diff=t.level-south.level;
+      var fh=Math.min(12,3+diff*3.5);
+      g.fillStyle=(t.type==="stone"||t.type==="snow")?"#5f5f5f":"#7d5636";
+      g.fillRect(x,y+TS-fh,TS,fh);
+      g.fillStyle="rgba(0,0,0,0.28)";
+      g.fillRect(x,y+TS-fh,TS,2);
+      g.fillStyle="rgba(255,255,255,0.16)";
+      for(var px=0;px<4;px++)
+        if(hash2(t.i*4+px,t.j,41)<0.6) g.fillRect(x+px*6,y+TS-fh+3,6,3);
+    }
+    // sunlit top edge when higher than the block to the north
+    var north=tileAt(t.i,t.j-1);
+    if(t.level>=1 && north && north.level<t.level){
+      g.fillStyle="rgba(255,255,230,0.22)";
+      g.fillRect(x,y,TS,3);
+    }
+    // faint block seams
+    g.fillStyle="rgba(0,0,0,0.07)";
+    g.fillRect(x+TS-1,y,1,TS);
+    g.fillRect(x,y+TS-1,TS,1);
+  });
+  // baked decor
+  decor.forEach(function(d){
+    var x=d.x/2, y=d.y/2;
+    if(d.k==="tuft"){
+      g.fillStyle="#3a7d27";
+      g.fillRect(x-4,y-5,2,5); g.fillRect(x-1,y-7,2,7); g.fillRect(x+2,y-5,2,5);
+    }else if(d.k==="flower"){
+      g.fillStyle="#3a7d27"; g.fillRect(x-1,y-4,2,5);
+      g.fillStyle=["#ff8fab","#ffd166","#ffffff","#c39bff"][Math.floor(d.seed)%4];
+      g.fillRect(x-4,y-9,3,3); g.fillRect(x+1,y-9,3,3);
+      g.fillRect(x-4,y-5,3,3); g.fillRect(x+1,y-5,3,3);
+      g.fillStyle="#f2a541"; g.fillRect(x-1,y-7,3,3);
+    }else if(d.k==="pebble"){
+      g.fillStyle="rgba(90,90,90,0.75)";
+      g.fillRect(x-4,y-3,8,4); g.fillRect(x-2,y-5,5,3);
+    }else if(d.k==="cactus"){
+      g.fillStyle="#3e7d3a";
+      g.fillRect(x-2,y-13,5,13); g.fillRect(x-6,y-9,4,3); g.fillRect(x-6,y-12,3,4);
+      g.fillRect(x+3,y-7,4,3); g.fillRect(x+4,y-10,3,4);
+      g.fillStyle="#57a34f"; g.fillRect(x-2,y-13,2,13);
+    }else if(d.k==="bush"){
+      g.fillStyle="#8a7a3a";
+      g.fillRect(x-5,y-4,10,3); g.fillRect(x-3,y-7,6,3); g.fillRect(x-1,y-9,3,3);
+    }
+  });
+})();
+
+/* ---- fog of war: the island is unknown until walked ---- */
+var FOG_COLS=COLS, FOG_ROWS=ROWS;
+var fogCanvas=document.createElement("canvas");
+fogCanvas.width=COLS*4; fogCanvas.height=ROWS*4;
+var fogCtx=fogCanvas.getContext("2d");
+var fogCells=null, fogLandTotal=0, fogRevealedLand=0, lastReveal={x:-9999,y:-9999};
+var fogEdgeMask=document.createElement("canvas");
+fogEdgeMask.width=fogCanvas.width; fogEdgeMask.height=fogCanvas.height;
+(function(){
+  var mg=fogEdgeMask.getContext("2d");
+  var img=mg.createImageData(fogEdgeMask.width,fogEdgeMask.height);
+  for(var y=0;y<fogEdgeMask.height;y++) for(var x=0;x<fogEdgeMask.width;x++){
+    var d=Math.min(x,y,fogEdgeMask.width-1-x,fogEdgeMask.height-1-y);
+    var a=clampN(d/30,0,1);
+    img.data[(y*fogEdgeMask.width+x)*4+3]=Math.round(255*a*a*(3-2*a));
+  }
+  mg.putImageData(img,0,0);
+})();
+function revealFog(x,y,r){
+  var sc=fogCanvas.width/WORLD.w;
+  var fx=x*sc, fy=y*sc, fr=r*sc;
+  var g=fogCtx.createRadialGradient(fx,fy,fr*0.32,fx,fy,fr);
+  g.addColorStop(0,"rgba(0,0,0,1)");
+  g.addColorStop(0.72,"rgba(0,0,0,0.88)");
+  g.addColorStop(1,"rgba(0,0,0,0)");
+  fogCtx.globalCompositeOperation="destination-out";
+  fogCtx.fillStyle=g;
+  fogCtx.beginPath(); fogCtx.arc(fx,fy,fr,0,Math.PI*2); fogCtx.fill();
+  if(fogCells){
+    var c0=Math.max(0,Math.floor((x-r)/TILE)), c1=Math.min(FOG_COLS-1,Math.floor((x+r)/TILE));
+    var r0=Math.max(0,Math.floor((y-r)/TILE)), r1=Math.min(FOG_ROWS-1,Math.floor((y+r)/TILE));
+    for(var j=r0;j<=r1;j++) for(var i=c0;i<=c1;i++){
+      var cx=(i+0.5)*TILE, cy=(j+0.5)*TILE;
+      if(Math.hypot(cx-x,cy-y)<=r && !fogCells[j*FOG_COLS+i]){
+        fogCells[j*FOG_COLS+i]=1;
+        var t=tileAt(i,j);
+        if(t && t.level>=0) fogRevealedLand++;
+      }
+    }
+  }
+}
+function resetFog(){
+  fogCtx.globalCompositeOperation="source-over";
+  fogCtx.clearRect(0,0,fogCanvas.width,fogCanvas.height);
+  fogCtx.fillStyle="rgba(206,224,232,0.86)";
+  fogCtx.fillRect(0,0,fogCanvas.width,fogCanvas.height);
+  var frnd=mulberry(777);
+  for(var i=0;i<150;i++){
+    var bx=frnd()*fogCanvas.width, by=frnd()*fogCanvas.height, br=14+frnd()*52;
+    var bg=fogCtx.createRadialGradient(bx,by,0,bx,by,br);
+    var tone=frnd()>0.5?"255,255,255":"160,190,205";
+    bg.addColorStop(0,"rgba("+tone+",0.17)");
+    bg.addColorStop(1,"rgba("+tone+",0)");
+    fogCtx.fillStyle=bg;
+    fogCtx.beginPath(); fogCtx.arc(bx,by,br,0,Math.PI*2); fogCtx.fill();
+  }
+  fogCtx.globalCompositeOperation="destination-in";
+  fogCtx.drawImage(fogEdgeMask,0,0);
+  fogCtx.globalCompositeOperation="source-over";
+  fogCells=new Uint8Array(FOG_COLS*FOG_ROWS);
+  fogLandTotal=landTiles.length; fogRevealedLand=0;
+  lastReveal={x:S.px,y:S.py};
+  revealFog(S.px,S.py,400);
+  revealFog(CAMP.x,CAMP.y,280);
+}
+
+/* ---- resources scattered by biome ---- */
+var trees=[], rocks=[], shells=[], fishSpots=[];
+var scatterCount=0;
+function scatter(){
+  trees=[]; rocks=[]; shells=[]; fishSpots=[];
+  var rng=mulberry(987654+scatterCount*7919); scatterCount++;
+  function clearOf(x,y){
+    if(Math.hypot(x-CAMP.x,y-CAMP.y)<160) return false;
+    if(Math.abs(x-DOCK.x)<100 && y>DOCK.y0-140) return false;
+    for(var i=0;i<MYSTERIES.length;i++)
+      if(Math.hypot(x-MYSTERIES[i].x,y-MYSTERIES[i].y)<80) return false;
+    return true;
+  }
+  landTiles.forEach(function(t){
+    var x=(t.i+0.5)*TILE+(rng()-0.5)*22;
+    var y=(t.j+0.62)*TILE+(rng()-0.5)*16;
+    var treeP={forest:0.46,swamp:0.2,grass:0.09,meadow:0.05,dry:0.07,hill:0.09,sand:0.02,stone:0.015}[t.type]||0;
+    if(rng()<treeP && clearOf(x,y)){
+      var kind="oak";
+      if(t.type==="hill"||t.type==="stone"||(t.type==="forest"&&rng()<0.28)) kind="pine";
+      else if(t.type==="sand"||t.type==="swamp") kind="palm";
+      else if(t.type==="dry") kind="acacia";
+      trees.push({x:x,y:y,kind:kind,s:0.85+rng()*0.4,hp:0,maxHp:0,state:"alive",timer:0,shake:0,seed:rng()*10});
+    }
+    var rockP={stone:0.4,snow:0.14,hill:0.17,grass:0.016,forest:0.014,dry:0.02,meadow:0.012,dirt:0.05}[t.type]||0;
+    if(rng()<rockP && clearOf(x,y))
+      rocks.push({x:x,y:y,s:0.8+rng()*0.55,hp:0,maxHp:0,state:"alive",timer:0,shake:0,seed:rng()*10});
+    if(t.type==="sand" && rng()<0.24 && clearOf(x,y))
+      shells.push({x:x,y:y,state:"alive",timer:0,seed:rng()*10,hue:rng()});
+  });
+  // fishing spots in the shallows, spread right around the coast
+  var shore=[];
+  tiles.forEach(function(t){
+    if(t.level>=0) return;
+    var adj=false;
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){
+      var n=tileAt(t.i+d[0],t.j+d[1]);
+      if(n && n.level>=0) adj=true;
+    });
+    if(adj) shore.push(t);
+  });
+  shore.sort(function(){ return rng()-0.5; });
+  shore.forEach(function(t){
+    if(fishSpots.length>=12) return;
+    var x=(t.i+0.5)*TILE, y=(t.j+0.5)*TILE, far=true;
+    fishSpots.forEach(function(f){ if(Math.hypot(f.x-x,f.y-y)<430) far=false; });
+    if(far) fishSpots.push({x:x,y:y,seed:rng()*10});
+  });
+}
+
+/* ================= Game state ================= */
+var RECIPES = [
+  { id:"woodAxe", name:"木斧", icon:"axe", cost:{wood:3} },
+  { id:"woodPick", name:"木鎬", icon:"pick", cost:{wood:3} },
+  { id:"rod", name:"釣竿", icon:"rod", cost:{wood:2, shell:1} },
+  { id:"stoneAxe", name:"石斧", icon:"axe", cost:{wood:2, stone:3} },
+  { id:"stonePick", name:"石鎬", icon:"pick", cost:{wood:2, stone:3} },
+  { id:"boat", name:"木製小船", icon:"boat", cost:{wood:18, shell:4}, boat:true }
+];
+var ITEM_NAMES = { wood:"木材", stone:"石頭", shell:"貝殼", fish:"魚", pearl:"珍珠" };
+var S;
+function resetState(){
+  scatter();
+  MYSTERIES.forEach(function(m){ m.found=false; });
+  S = {
+    started:false, paused:false, time:0,
+    px: CAMP.x+70, py: CAMP.y+46, dir:1, moving:false, walkPhase:0, swing:0, swingKind:"",
+    level:1, xp:0, energy:100,
+    inv:{ wood:0, stone:0, shell:0, fish:0, pearl:0 },
+    tools:{}, boatBuilt:false, onBoat:false,
+    boatX: DOCK.x+96, boatY: DOCK.y1-52, boatVX:0, boatVY:0,
+    stats:{ wood:0, stone:0, shell:0, fish:0, trees:0, rocks:0, crafted:0 },
+    fishing:null, restCd:0,
+    mysteryFound:0, event:null, nextEventT:42, mistT:0
+  };
+  resetFog();
+}
+resetState();
+function maxEnergy(){ return 100 + (S.level-1)*10; }
+function xpNeed(){ return 40 + (S.level-1)*35; }
+
+/* ================= Audio ================= */
+var AC=null, muted=false;
+function beep(freq, dur, type, vol, slide){
+  if(muted || !AC) return;
+  try{
+    var o=AC.createOscillator(), g=AC.createGain();
+    o.type=type||"sine"; o.frequency.value=freq;
+    if(slide) o.frequency.exponentialRampToValueAtTime(slide, AC.currentTime+dur);
+    g.gain.setValueAtTime(vol||0.12, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime+dur);
+    o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+dur);
+  }catch(e){}
+}
+function sfx(kind){
+  if(kind==="chop") beep(160,0.09,"triangle",0.16,80);
+  else if(kind==="mine") beep(720,0.07,"square",0.06,420);
+  else if(kind==="pick"){ beep(880,0.1,"sine",0.1,1320); }
+  else if(kind==="splash") beep(300,0.22,"sine",0.1,120);
+  else if(kind==="bite"){ beep(1180,0.12,"sine",0.14); setTimeout(function(){beep(1180,0.12,"sine",0.14);},130); }
+  else if(kind==="catch"){ beep(660,0.12,"sine",0.12); setTimeout(function(){beep(990,0.18,"sine",0.12);},110); }
+  else if(kind==="craft"){ beep(520,0.1,"triangle",0.13); setTimeout(function(){beep(780,0.16,"triangle",0.13);},100); }
+  else if(kind==="level"){ [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){beep(f,0.2,"sine",0.12);}, i*110); }); }
+  else if(kind==="eat") beep(420,0.14,"sine",0.1,640);
+  else if(kind==="fail") beep(220,0.2,"sine",0.09,160);
+  else if(kind==="bell"){ beep(392,1.4,"sine",0.1); setTimeout(function(){beep(587,1.1,"sine",0.05);},60); }
+  else if(kind==="mystery"){ beep(523,0.35,"sine",0.08); setTimeout(function(){beep(784,0.45,"sine",0.07);},180); setTimeout(function(){beep(1046,0.6,"sine",0.05);},380); }
+}
+var soundBtn=document.getElementById("soundBtn");
+function drawSoundBtn(){ soundBtn.innerHTML = icon(muted?"soundOff":"soundOn",21); }
+drawSoundBtn();
+soundBtn.addEventListener("click", function(){ muted=!muted; drawSoundBtn(); soundBtn.blur(); });
+
+/* ================= UI refs ================= */
+var $=function(id){ return document.getElementById(id); };
+var toastEl=$("toast"), toastTimer=0;
+function toast(msg, ms){
+  toastEl.innerHTML=msg; toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ toastEl.classList.remove("show"); }, ms||2400);
+}
+var floats=[], particles=[];
+function floatText(x,y,text,color){ floats.push({x:x,y:y,text:text,color:color||"#fff8e6",t:0}); }
+function burst(x,y,color,n){
+  for(var i=0;i<(n||10);i++){
+    var a=Math.random()*Math.PI*2, sp=30+Math.random()*80;
+    particles.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-50,t:0,life:0.5+Math.random()*0.4,color:color,r:2+Math.random()*3});
+  }
+}
+
+function gainXP(n){
+  S.xp+=n;
+  while(S.xp>=xpNeed()){
+    S.xp-=xpNeed(); S.level++; S.energy=maxEnergy();
+    sfx("level"); burst(S.px,S.py-30,"#ffc93c",26);
+    floatText(S.px,S.py-64,"Lv."+S.level+"！","#ffc93c");
+  }
+}
+function addItem(item,n,x,y){
+  S.inv[item]+=n;
+  if(S.stats[item]!==undefined) S.stats[item]+=n;
+  floatText(x!==undefined?x:S.px, (y!==undefined?y:S.py)-46, "+"+n+" "+ITEM_NAMES[item], "#fff3c4");
+  var chip=document.querySelector('[data-chip="'+item+'"]');
+  if(chip){ chip.classList.remove("bump"); void chip.offsetWidth; chip.classList.add("bump"); }
+  refreshUI();
+}
+function spendEnergy(n){
+  if(S.energy<n){
+    toast("體力唔夠",1600); sfx("fail");
+    return false;
+  }
+  S.energy-=n; return true;
+}
+
+function refreshUI(){
+  $("lvlBadge").textContent="Lv."+S.level;
+  $("xpText").textContent=S.xp+" / "+xpNeed();
+  $("xpFill").style.width=Math.min(100,S.xp/xpNeed()*100)+"%";
+  $("enText").textContent=Math.round(S.energy)+" / "+maxEnergy();
+  $("enFill").style.width=Math.max(0,S.energy/maxEnergy()*100)+"%";
+  // inventory
+  var html="";
+  ["wood","stone","shell","fish","pearl"].forEach(function(k){
+    if(k==="pearl" && S.inv.pearl===0) return;
+    html+='<span class="chip" data-chip="'+k+'">'+icon(k,20)+S.inv[k]+'<small>'+ITEM_NAMES[k]+'</small></span>';
+  });
+  html+='<button class="chip" id="eatBtn" type="button" '+(S.inv.fish>0?"":"disabled")+'>'+icon("fish",20)+'食魚</button>';
+  $("invBar").innerHTML=html;
+  var eat=$("eatBtn");
+  if(eat) eat.addEventListener("click", function(){ eatFish(); eat.blur(); });
+  // recipes
+  var rh="";
+  RECIPES.forEach(function(r){
+    var owned = r.id==="boat" ? S.boatBuilt : !!S.tools[r.id];
+    var can = !owned && Object.keys(r.cost).every(function(k){ return S.inv[k]>=r.cost[k]; });
+    var costHtml = Object.keys(r.cost).map(function(k){
+      var ok=S.inv[k]>=r.cost[k];
+      return '<span class="'+(ok?"ok":"lack")+'">'+ITEM_NAMES[k]+" "+S.inv[k]+"/"+r.cost[k]+"</span>";
+    }).join("");
+    rh+='<button class="recipe'+(r.boat?" boatRecipe":"")+'" type="button" data-recipe="'+r.id+'" '+(can?"":"disabled")+'>'
+      +'<span class="ric">'+icon(r.icon,24)+'</span><span class="rbody">'
+      +'<span class="rname">'+r.name+(owned?'<span class="tag">已擁有</span>':"")+'</span>'
+      +(owned?"":'<span class="rcost">'+costHtml+"</span>")
+      +"</span></button>";
+  });
+  $("recipes").innerHTML=rh;
+  document.querySelectorAll("[data-recipe]").forEach(function(btn){
+    btn.addEventListener("click", function(){ craft(btn.getAttribute("data-recipe")); btn.blur(); });
+  });
+  if(typeof updateRecipeSel==="function") updateRecipeSel(false);
+}
+function eatFish(){
+  if(S.inv.fish<=0) return;
+  if(S.energy>=maxEnergy()){ toast("體力已滿"); return; }
+  S.inv.fish--; S.energy=Math.min(maxEnergy(), S.energy+35);
+  sfx("eat"); floatText(S.px,S.py-52,"+35 體力","#ffc93c"); refreshUI();
+}
+function craft(id){
+  var r=null;
+  RECIPES.forEach(function(x){ if(x.id===id) r=x; });
+  if(!r) return;
+  var owned = id==="boat" ? S.boatBuilt : !!S.tools[id];
+  if(owned) return;
+  var can=Object.keys(r.cost).every(function(k){ return S.inv[k]>=r.cost[k]; });
+  if(!can){ toast("材料未夠"); sfx("fail"); return; }
+  Object.keys(r.cost).forEach(function(k){ S.inv[k]-=r.cost[k]; });
+  S.stats.crafted++;
+  if(id==="boat"){
+    S.boatBuilt=true; S.boatX=DOCK.x+96; S.boatY=DOCK.y1-52;
+    toast("<b>木製小船</b>造好喇！",3200);
+    gainXP(60);
+  }else{
+    S.tools[id]=true;
+    toast("製造成功：<b>"+r.name+"</b>",2600);
+    gainXP(18);
+  }
+  sfx("craft"); burst(S.px,S.py-26,"#ffd97a",20);
+  refreshUI();
+}
+
+var panel=$("panel"), tabCraft=$("tabCraft"), tabMap=$("tabMap");
+tabCraft.addEventListener("click", function(){ toggleCraftNav(); tabCraft.blur(); });
+tabMap.addEventListener("click", function(){ toggleMap(); tabMap.blur(); });
+$("minimapWrap").addEventListener("click", function(){ openMap(); $("minimapWrap").blur(); });
+$("mapBtn").innerHTML=icon("map",21);
+$("mapBtn").addEventListener("click", function(){ toggleMap(); $("mapBtn").blur(); });
+
+/* ================= Interaction ================= */
+function nearest(list, maxD, filter){
+  var best=null, bd=maxD;
+  list.forEach(function(o){
+    if(filter && !filter(o)) return;
+    var d=Math.hypot(o.x-S.px, o.y-S.py);
+    if(d<bd){ bd=d; best=o; }
+  });
+  return best ? {obj:best, dist:bd} : null;
+}
+function currentTarget(){
+  if(S.fishing) return { kind:"fishing", btn:"拉！" };
+  if(S.onBoat){
+    if(S.event && Math.hypot(S.event.x-S.px,S.event.y-S.py)<92)
+      return { kind:"event", obj:S.event, btn:S.event.kind==="wisp"?"捉住":"打開" };
+    var shore=nearestWalkable(S.px,S.py);
+    if(shore && Math.hypot(shore.x-S.px,shore.y-S.py)<150)
+      return { kind:"disembark", btn:"落船" };
+    if(S.tools.rod)
+      return { kind:"fish", obj:{x:S.px+S.dir*84,y:S.py+26}, btn:"釣魚" };
+    return null;
+  }
+  // board the boat wherever it is moored
+  if(S.boatBuilt && Math.hypot(S.px-S.boatX,S.py-S.boatY)<150)
+    return { kind:"board", btn:"上船" };
+  if(Math.abs(S.px-DOCK.x)<70 && S.py>DOCK.y0-46)
+    return { kind:"dock", btn:"碼頭" };
+  if(Math.hypot(S.px-CAMP.x,S.py-CAMP.y)<76)
+    return { kind:"rest", btn:"休息" };
+  var cands=[];
+  var t=nearest(trees,86,function(o){return o.state==="alive";}); if(t) cands.push({kind:"tree",obj:t.obj,dist:t.dist,btn:"伐木"});
+  var r=nearest(rocks,86,function(o){return o.state==="alive";}); if(r) cands.push({kind:"rock",obj:r.obj,dist:r.dist,btn:"採石"});
+  var sh=nearest(shells,64,function(o){return o.state==="alive";}); if(sh) cands.push({kind:"shell",obj:sh.obj,dist:sh.dist,btn:"執貝殼"});
+  var f=nearest(fishSpots,130,null); if(f && S.tools.rod && nearWaterPx(S.px,S.py)) cands.push({kind:"fish",obj:f.obj,dist:f.dist,btn:"釣魚"});
+  var my=nearest(MYSTERIES,72,function(o){return !o.found;});
+  if(my) cands.push({kind:"mystery",obj:my.obj,dist:my.dist-24,btn:"睇下"});
+  if(S.event){
+    var ed=Math.hypot(S.event.x-S.px,S.event.y-S.py);
+    if(ed<72) cands.push({kind:"event",obj:S.event,dist:ed-34,btn:S.event.kind==="wisp"?"捉住":"打開"});
+  }
+  cands.sort(function(a,b){return a.dist-b.dist;});
+  return cands[0]||null;
+}
+function toolPower(kind){
+  if(kind==="tree"){
+    if(S.tools.stoneAxe) return {hits:2, yieldBase:4, name:"石斧"};
+    if(S.tools.woodAxe) return {hits:3, yieldBase:3, name:"木斧"};
+    return {hits:4, yieldBase:2, name:"徒手"};
+  }
+  if(S.tools.stonePick) return {hits:2, yieldBase:3, name:"石鎬"};
+  if(S.tools.woodPick) return {hits:3, yieldBase:2, name:"木鎬"};
+  return {hits:5, yieldBase:1, name:"徒手"};
+}
+var FISH_TYPES=[
+  {name:"小沙甸", w:44, xp:8},{name:"鯛魚", w:30, xp:12},{name:"石斑", w:16, xp:18},
+  {name:"金鯧", w:7, xp:30},{name:"傳說嘅金魚王", w:3, xp:60}
+];
+function doAction(){
+  if(!S.started) return;
+  var target=currentTarget();
+  if(!target) return;
+  var kind=target.kind;
+  if(kind==="fishing"){
+    if(S.fishing.phase==="bite"){
+      var roll=Math.random()*100, acc=0, caught=FISH_TYPES[0];
+      var rareBoost=S.tools.rod?1.6:1;
+      for(var i=0;i<FISH_TYPES.length;i++){
+        acc+=FISH_TYPES[i].w*(i>=3?rareBoost:1);
+        if(roll<acc){ caught=FISH_TYPES[i]; break; }
+      }
+      S.fishing=null; sfx("catch"); S.stats.fish++;
+      S.inv.fish++;
+      floatText(S.px,S.py-58,"釣到 "+caught.name+"！","#bde8ff");
+      burst(S.px,S.py-20,"#9fdcff",16);
+      gainXP(caught.xp);
+      refreshUI();
+    }else{
+      S.fishing=null; sfx("splash");
+    }
+    return;
+  }
+  if(kind==="mystery"){
+    var m=target.obj; m.found=true; S.mysteryFound++;
+    S.swing=0.35; S.swingKind="hand";
+    sfx("mystery"); burst(m.x,m.y-24,"#8fe3ff",22);
+    revealFog(m.x,m.y,420);
+    gainXP(12);
+    toast(m.msg,5200);
+    if(S.mysteryFound>=MYSTERIES.length) gainXP(30);
+    refreshUI();
+    return;
+  }
+  if(kind==="event"){
+    var ev=S.event; S.event=null;
+    S.swing=0.4; S.swingKind="hand";
+    if(ev.kind==="wisp"){
+      sfx("mystery"); burst(ev.x,ev.y-26,"#ffe9a8",26);
+      if(Math.random()<0.3){
+        S.inv.pearl++; floatText(ev.x,ev.y-56,"光點入面有一粒珍珠！","#ffd6f2");
+      }else{
+        S.energy=Math.min(maxEnergy(),S.energy+25);
+        floatText(ev.x,ev.y-56,"+25 體力","#ffc93c");
+      }
+      gainXP(20);
+    }else{
+      sfx("craft"); burst(ev.x,ev.y-20,"#ffd97a",22);
+      var gifts=[["wood",3],["shell",2],["fish",1],["stone",2]];
+      var g1=gifts[Math.floor(Math.random()*gifts.length)];
+      addItem(g1[0],g1[1],ev.x,ev.y-30);
+      gainXP(14);
+    }
+    refreshUI();
+    return;
+  }
+  if(kind==="dock"){ return; }
+  if(kind==="board"){
+    S.onBoat=true; S.px=S.boatX; S.py=S.boatY;
+    S.boatVX=0; S.boatVY=0; mouseTarget=null;
+    sfx("splash"); burst(S.px,S.py+14,"#bde8ff",14);
+    return;
+  }
+  if(kind==="disembark"){
+    var shore2=nearestWalkable(S.px,S.py);
+    if(!shore2) return;
+    S.onBoat=false; S.boatX=S.px; S.boatY=S.py;
+    S.px=shore2.x; S.py=shore2.y; mouseTarget=null;
+    sfx("splash");
+    return;
+  }
+  if(kind==="rest"){
+    if(S.energy>=maxEnergy()){ toast("體力已滿"); return; }
+    S.energy=maxEnergy(); sfx("eat");
+    floatText(CAMP.x,CAMP.y-56,"體力回滿","#ffc93c");
+    refreshUI(); return;
+  }
+  if(kind==="shell"){
+    if(!spendEnergy(1)) return;
+    var sh=target.obj; sh.state="gone"; sh.timer=16;
+    S.swing=0.35; S.swingKind="hand";
+    sfx("pick"); addItem("shell",1,sh.x,sh.y); gainXP(3);
+    burst(sh.x,sh.y,"#ffe9b8",8);
+    if(Math.random()<0.09){
+      S.inv.pearl++; floatText(sh.x,sh.y-30,"入面有珍珠！","#ffd6f2");
+      refreshUI();
+    }
+    return;
+  }
+  if(kind==="fish"){
+    if(!spendEnergy(3)) return;
+    S.swing=0.5; S.swingKind="rod";
+    S.dir = target.obj.x>=S.px ? 1 : -1;
+    var wait = S.tools.rod ? 1.4+Math.random()*2.2 : 2.4+Math.random()*2.6;
+    S.fishing={ phase:"waiting", t:wait, spot:target.obj, window:S.tools.rod?1.15:0.85 };
+    sfx("splash");
+    return;
+  }
+  if(kind==="tree" || kind==="rock"){
+    var isTree=kind==="tree";
+    if(!spendEnergy(isTree?4:5)) return;
+    var o=target.obj, power=toolPower(kind);
+    if(o.maxHp===0 || o.hp<=0){ o.maxHp=power.hits; o.hp=power.hits; }
+    o.hp--; o.shake=0.3;
+    S.swing=0.38; S.swingKind=isTree?"axe":"pick";
+    S.dir = o.x>=S.px ? 1 : -1;
+    sfx(isTree?"chop":"mine");
+    burst(o.x, o.y-(isTree?52:16), isTree?"#7ec850":"#b9c4cc", 7);
+    gainXP(2);
+    if(o.hp<=0){
+      o.state="gone"; o.timer=isTree?26:30; o.maxHp=0;
+      var n=power.yieldBase + (Math.random()<0.35?1:0);
+      if(isTree){ S.stats.trees++; addItem("wood",n,o.x,o.y-40); }
+      else { S.stats.rocks++; addItem("stone",n,o.x,o.y-24); }
+      gainXP(6);
+      burst(o.x,o.y-20,isTree?"#a9743c":"#8fa3ad",18);
+    }
+    refreshUI();
+    return;
+  }
+}
+function fireEvent(){
+  var pool = S.event ? ["mist","bell"] : ["wisp","wisp","gift","mist","bell"];
+  var kind = pool[Math.floor(Math.random()*pool.length)];
+  if(kind==="wisp"){
+    var spot=null;
+    for(var i=0;i<24 && !spot;i++){
+      var a=Math.random()*Math.PI*2, d=230+Math.random()*170;
+      var x=S.px+Math.cos(a)*d, y=S.py+Math.sin(a)*d;
+      if(S.onBoat ? canSail(x,y) : walkable(x,y)) spot={x:x,y:y};
+    }
+    if(!spot){ S.nextEventT=12; return; }
+    S.event={kind:"wisp",x:spot.x,y:spot.y,t:28,seed:Math.random()*10};
+    revealFog(spot.x,spot.y,120);
+    sfx("mystery");
+  }else if(kind==="gift"){
+    if(S.onBoat){
+      var gx=S.px+260, gy=S.py;
+      for(var gt=0;gt<16;gt++){
+        var ga=Math.random()*Math.PI*2, gd=200+Math.random()*160;
+        var tx=S.px+Math.cos(ga)*gd, ty=S.py+Math.sin(ga)*gd;
+        if(canSail(tx,ty)){ gx=tx; gy=ty; break; }
+      }
+      S.event={kind:"gift",x:gx,y:gy,t:60,seed:Math.random()*10};
+    }else{
+      var bt=beachTiles[Math.floor(Math.random()*beachTiles.length)];
+      S.event={kind:"gift",x:(bt.i+0.5)*TILE,y:(bt.j+0.5)*TILE,t:60,seed:Math.random()*10};
+    }
+    sfx("splash");
+  }else if(kind==="mist"){
+    S.mistT=16;
+  }else{
+    sfx("bell");
+    S.energy=Math.min(maxEnergy(),S.energy+12);
+    floatText(S.px,S.py-52,"+12 體力","#ffc93c");
+    refreshUI();
+  }
+}
+/* ================= Input: keyboard / mouse / gamepad / touch ================= */
+var keys={};
+var lastInput="keyboard";
+var craftNav=false, recipeSel=0;
+var mouseTarget=null, mouseDown=false, mouseActionT=0, stuckT=0, lastPX=0, lastPY=0;
+var viewCamX=0, viewCamY=0, holdT=0.36;
+var padMove={x:0,y:0}, padSprint=false, padPrev=[], padConnected=false;
+var padActionHeld=false, padNavDir=0, padNavT=0;
+
+function ensureAudio(){
+  try{
+    if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended") AC.resume();
+  }catch(e){}
+}
+function setPaused(on){
+  if(on && !S.started) return;
+  S.paused=on;
+  $("pauseOverlay").hidden=!on;
+}
+/* ---- craft menu ---- */
+function compactLayout(){
+  // phones in landscape are wide but short: treat them like the compact layout
+  var w=logicalW(), h=logicalH();
+  return w<=900 || (w>h && h<=540);
+}
+function applyPanelView(){
+  document.body.classList.toggle("craft-nav",craftNav);
+  if(compactLayout()) panel.classList.toggle("open",craftNav);
+  else panel.classList.remove("open");
+  tabCraft.classList.toggle("on",craftNav);
+  updateRecipeSel(false);
+}
+function setCraftNav(on){ craftNav=on; applyPanelView(); }
+function toggleCraftNav(){ setCraftNav(!craftNav); }
+function updateRecipeSel(scroll){
+  var els=document.querySelectorAll(".recipe");
+  els.forEach(function(el,i){
+    el.classList.toggle("selected", craftNav && i===recipeSel);
+  });
+  if(scroll && craftNav && els[recipeSel]) els[recipeSel].scrollIntoView({block:"nearest"});
+}
+function moveRecipeSel(d){
+  recipeSel=(recipeSel+d+RECIPES.length)%RECIPES.length;
+  updateRecipeSel(true);
+  beep(700,0.05,"sine",0.045);
+}
+window.addEventListener("resize", function(){ applyPanelView(); });
+
+/* ---- keyboard ---- */
+window.addEventListener("keydown", function(e){
+  var k=e.key.toLowerCase();
+  if(["arrowup","arrowdown","arrowleft","arrowright"," ","tab"].indexOf(k)>=0) e.preventDefault();
+  ensureAudio();
+  if(!e.repeat){
+    if(!$("startOverlay").hidden){
+      if(k==="enter" || k===" ") startGame();
+    }else if(mapOpen){
+      lastInput="keyboard";
+      if(k==="escape" || k==="m" || k==="tab") closeMap();
+      else if(k==="+" || k==="=") zoomMapAt(mapW/2,mapH/2,1.35);
+      else if(k==="-" || k==="_") zoomMapAt(mapW/2,mapH/2,1/1.35);
+      else if(k==="0") fitMap();
+    }else if(S.paused){
+      if(k==="escape" || k==="p" || k==="enter") setPaused(false);
+    }else if(S.started){
+      lastInput="keyboard";
+      if(k==="m" || k==="tab") openMap();
+      else if(k==="c") toggleCraftNav();
+      else if(k==="escape"){ if(craftNav) setCraftNav(false); else setPaused(true); }
+      else if(k==="p") setPaused(true);
+      else if(k==="q") eatFish();
+      else if(craftNav && (k==="arrowup" || k==="arrowdown")) moveRecipeSel(k==="arrowup" ? -1 : 1);
+      else if(craftNav && k==="enter") craft(RECIPES[recipeSel].id);
+      else if(k>="1" && k<="6") craft(RECIPES[Number(k)-1].id);
+      else if(k==="e" || k==="f" || k===" " || k==="enter") doAction();
+    }
+  }
+  keys[k]=true;
+});
+window.addEventListener("keyup", function(e){ keys[e.key.toLowerCase()]=false; });
+window.addEventListener("blur", function(){ keys={}; mouseDown=false; });
+
+/* ---- touch ---- */
+if(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) document.body.classList.add("touch");
+window.addEventListener("touchstart", function(){
+  document.body.classList.add("touch"); lastInput="touch";
+}, {passive:true, once:true});
+/* Belt and braces against accidental zoom where touch-action / viewport
+   locks are ignored (iOS Safari pinch gestures, trackpad pinch). */
+["gesturestart","gesturechange","gestureend"].forEach(function(ev){
+  document.addEventListener(ev, function(e){ e.preventDefault(); }, {passive:false});
+});
+document.addEventListener("touchmove", function(e){
+  if(e.touches && e.touches.length>1) e.preventDefault();
+}, {passive:false});
+document.addEventListener("dblclick", function(e){ e.preventDefault(); });
+window.addEventListener("wheel", function(e){
+  if(e.ctrlKey) e.preventDefault();
+}, {passive:false});
+var joy={active:false,id:null,dx:0,dy:0};
+var joyBase=$("joyBase"), joyKnob=$("joyKnob");
+function joyMove(e){
+  var rect=joyBase.getBoundingClientRect();
+  var cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
+  var dx=e.clientX-cx, dy=e.clientY-cy;
+  if(forcedLandscape){ var tmp=dx; dx=dy; dy=-tmp; }
+  var len=Math.hypot(dx,dy), max=42;
+  if(len>max){ dx=dx/len*max; dy=dy/len*max; }
+  joy.dx=dx/max; joy.dy=dy/max;
+  joyKnob.style.transform="translate(calc(-50% + "+dx+"px), calc(-50% + "+dy+"px))";
+}
+joyBase.addEventListener("pointerdown", function(e){
+  joy.active=true; joy.id=e.pointerId; lastInput="touch";
+  joyBase.setPointerCapture(e.pointerId); joyMove(e); e.preventDefault();
+});
+joyBase.addEventListener("pointermove", function(e){ if(joy.active && e.pointerId===joy.id) joyMove(e); });
+function joyEnd(e){
+  if(e.pointerId!==joy.id) return;
+  joy.active=false; joy.dx=0; joy.dy=0;
+  joyKnob.style.transform="translate(-50%,-50%)";
+}
+joyBase.addEventListener("pointerup", joyEnd);
+joyBase.addEventListener("pointercancel", joyEnd);
+$("actionBtn").addEventListener("pointerdown", function(e){ e.preventDefault(); lastInput="touch"; doAction(); });
+
+/* ---- mouse: click to walk / click a thing to gather it ---- */
+function nearestWalkable(x,y){
+  if(walkable(x,y)) return {x:x,y:y};
+  for(var r=18;r<=240;r+=18){
+    for(var i=0;i<16;i++){
+      var a=i/16*Math.PI*2, nx=x+Math.cos(a)*r, ny=y+Math.sin(a)*r;
+      if(walkable(nx,ny)) return {x:nx,y:ny};
+    }
+  }
+  return null;
+}
+function nearestWater(x,y){
+  function isWater(px,py){ var t=tileAtPx(px,py); return !t || t.level<=0; }
+  if(isWater(x,y)) return {x:x,y:y};
+  for(var r=18;r<=300;r+=18){
+    for(var i=0;i<16;i++){
+      var a=i/16*Math.PI*2, nx=x+Math.cos(a)*r, ny=y+Math.sin(a)*r;
+      if(isWater(nx,ny)) return {x:nx,y:ny};
+    }
+  }
+  return null;
+}
+function setMouseTarget(e){
+  var wx=e.clientX+viewCamX, wy=e.clientY+viewCamY;
+  if(S.onBoat){
+    var wp=nearestWater(wx,wy);
+    mouseTarget=wp ? {kind:"move",x:wp.x,y:wp.y,range:14} : null;
+    mouseActionT=0; stuckT=0; lastPX=S.px; lastPY=S.py;
+    return;
+  }
+  var cands=[];
+  trees.forEach(function(t){
+    if(t.state!=="alive") return;
+    var d=Math.min(Math.hypot(t.x-wx,t.y-wy), Math.hypot(t.x-wx,t.y-70*t.s-wy));
+    if(d<66) cands.push({kind:"tree",obj:t,x:t.x,y:t.y,d:d,range:72});
+  });
+  rocks.forEach(function(r){
+    if(r.state!=="alive") return;
+    var d=Math.hypot(r.x-wx,r.y-14-wy);
+    if(d<58) cands.push({kind:"rock",obj:r,x:r.x,y:r.y,d:d,range:72});
+  });
+  shells.forEach(function(sh){
+    if(sh.state!=="alive") return;
+    var d=Math.hypot(sh.x-wx,sh.y-wy);
+    if(d<50) cands.push({kind:"shell",obj:sh,x:sh.x,y:sh.y,d:d,range:52});
+  });
+  MYSTERIES.forEach(function(m){
+    if(m.found) return;
+    var d=Math.hypot(m.x-wx,m.y-16-wy);
+    if(d<58) cands.push({kind:"mystery",obj:m,x:m.x,y:m.y,d:d-10,range:54});
+  });
+  if(S.event){
+    var ed=Math.hypot(S.event.x-wx,S.event.y-18-wy);
+    if(ed<64) cands.push({kind:"event",obj:S.event,x:S.event.x,y:S.event.y,d:ed-14,range:54});
+  }
+  fishSpots.forEach(function(f){
+    var d=Math.hypot(f.x-wx,f.y-wy);
+    if(d<80){
+      var shore=nearestWalkable(f.x,f.y);
+      if(shore) cands.push({kind:"fish",obj:f,x:shore.x,y:shore.y,d:d,range:14});
+    }
+  });
+  if(Math.hypot(CAMP.x-wx,CAMP.y-wy)<92)
+    cands.push({kind:"rest",obj:CAMP,x:CAMP.x+54,y:CAMP.y+44,d:40,range:14});
+  if(Math.abs(wx-DOCK.x)<74 && wy>DOCK.y0-54 && wy<DOCK.y1+44)
+    cands.push({kind:"dock",obj:DOCK,x:DOCK.x,y:DOCK.y1-36,d:30,range:16});
+  if(S.boatBuilt && Math.hypot(S.boatX-wx,S.boatY-wy)<92)
+    cands.push({kind:"dock",obj:DOCK,x:DOCK.x,y:DOCK.y1-36,d:24,range:16});
+  cands.sort(function(a,b){ return a.d-b.d; });
+  if(cands.length){
+    mouseTarget=cands[0];
+  }else{
+    var p=nearestWalkable(wx,wy);
+    mouseTarget=p ? {kind:"move",x:p.x,y:p.y,range:8} : null;
+  }
+  mouseActionT=0; stuckT=0; lastPX=S.px; lastPY=S.py;
+}
+function handleMouseArrival(dt){
+  if(!mouseTarget) return;
+  if(mouseTarget.kind==="move"){ mouseTarget=null; return; }
+  if(mouseTarget.obj && mouseTarget.obj.x!==undefined)
+    S.dir = mouseTarget.obj.x>=S.px ? 1 : -1;
+  var target=currentTarget();
+  if(!target){ mouseTarget=null; return; }
+  var match = target.kind===mouseTarget.kind ||
+    (mouseTarget.kind==="dock" && ["dock","board"].indexOf(target.kind)>=0);
+  if(!match){ mouseTarget.range=Math.max(6,mouseTarget.range-20); return; }
+  mouseActionT-=dt;
+  if(mouseActionT>0) return;
+  var cost={tree:4,rock:5,shell:1,fish:3}[mouseTarget.kind]||0;
+  if(S.energy<cost){ doAction(); mouseTarget=null; return; }
+  doAction();
+  mouseActionT=0.36;
+  if(mouseTarget.kind==="tree" || mouseTarget.kind==="rock"){
+    if(!mouseTarget.obj || mouseTarget.obj.state!=="alive") mouseTarget=null;
+  }else{
+    mouseTarget=null;
+  }
+}
+var gameCanvasEl=document.getElementById("game");
+gameCanvasEl.addEventListener("pointerdown", function(e){
+  if(e.pointerType!=="mouse" || e.button!==0) return;
+  ensureAudio(); lastInput="mouse";
+  if(!S.started || S.paused) return;
+  if(S.fishing){ doAction(); return; }
+  setCraftNav(false);
+  mouseDown=true;
+  setMouseTarget(e);
+});
+gameCanvasEl.addEventListener("pointermove", function(e){
+  if(mouseDown && e.pointerType==="mouse" && S.started && !S.paused && !S.fishing)
+    setMouseTarget(e);
+});
+window.addEventListener("pointerup", function(){ mouseDown=false; });
+gameCanvasEl.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+
+/* ---- gamepad (standard mapping: Xbox / PlayStation / Switch Pro) ---- */
+function cleanPadName(id){ return (id||"").split("(")[0].trim().slice(0,34); }
+function setPadConnected(on,name){
+  padConnected=on;
+  var el=$("padStatus");
+  el.classList.toggle("show",on);
+  if(on) el.innerHTML='<span class="dot"></span>'+icon("gamepad",19)+"<span>手掣已連接</span>";
+  if(S.started)
+    toast(on ? "手掣已連接" : "手掣已斷開", 2000);
+}
+window.addEventListener("gamepadconnected", function(e){ setPadConnected(true,cleanPadName(e.gamepad.id)); });
+window.addEventListener("gamepaddisconnected", function(){
+  setPadConnected(false); padMove.x=0; padMove.y=0; padPrev=[];
+});
+function pollGamepad(dt){
+  padActionHeld=false;
+  var gp=null;
+  try{
+    var gps=navigator.getGamepads ? navigator.getGamepads() : [];
+    for(var i=0;i<gps.length;i++){ if(gps[i] && gps[i].connected){ gp=gps[i]; break; } }
+  }catch(e){}
+  if(!gp){
+    if(padConnected) setPadConnected(false);
+    padMove.x=0; padMove.y=0; padSprint=false; padPrev=[];
+    return;
+  }
+  if(!padConnected) setPadConnected(true,cleanPadName(gp.id));
+  var btns=[];
+  for(var b=0;b<gp.buttons.length;b++)
+    btns.push(!!gp.buttons[b].pressed || gp.buttons[b].value>0.5);
+  function edge(i){ return !!btns[i] && !padPrev[i]; }
+  var ax=gp.axes[0]||0, ay=gp.axes[1]||0;
+  var mag=Math.hypot(ax,ay);
+  if(mag>0.18){
+    var sc=Math.min(1,(mag-0.18)/0.82)/mag;
+    ax*=sc; ay*=sc;
+  }else{ ax=0; ay=0; }
+  var dx=ax, dy=ay;
+  if(btns[14]) dx-=1;
+  if(btns[15]) dx+=1;
+  if(btns[12]) dy-=1;
+  if(btns[13]) dy+=1;
+  var dl=Math.hypot(dx,dy);
+  if(dl>1){ dx/=dl; dy/=dl; }
+  if(mag>0.35 || btns.some(function(v,i){ return v && !padPrev[i]; })) lastInput="pad";
+  padActionHeld=!!btns[0];
+  padSprint=((gp.buttons[7] && gp.buttons[7].value>0.3) || !!btns[10] || !!btns[1]);
+
+  if(!$("startOverlay").hidden){
+    if(edge(0) || edge(9)) startGame();
+  }else if(mapOpen){
+    lastInput="pad";
+    if(edge(8) || edge(1) || edge(9)) closeMap();
+    else{
+      if(dx||dy){
+        mapView.cx+=dx*dt*560/mapView.scale;
+        mapView.cy+=dy*dt*560/mapView.scale;
+        clampMapView();
+      }
+      var rz=0;
+      if(btns[5]) rz+=1;
+      if(btns[4]) rz-=1;
+      var ry=gp.axes[3]||0;
+      if(Math.abs(ry)>0.25) rz-=ry;
+      if(rz) zoomMapAt(mapW/2,mapH/2,Math.exp(rz*dt*1.7));
+      else if(dx||dy) drawBigMap();
+    }
+  }else if(S.paused){
+    if(edge(9) || edge(0) || edge(1)) setPaused(false);
+  }else if(S.started){
+    if(edge(9)) setPaused(true);
+    else if(edge(8)) openMap();
+    else if(edge(2)) toggleCraftNav();
+    else if(craftNav){
+      var navDir=0;
+      if(btns[12] || ay<-0.55) navDir=-1;
+      else if(btns[13] || ay>0.55) navDir=1;
+      if(navDir===0){ padNavDir=0; padNavT=0; }
+      else{
+        padNavT-=dt;
+        if(navDir!==padNavDir){ moveRecipeSel(navDir); padNavT=0.38; }
+        else if(padNavT<=0){ moveRecipeSel(navDir); padNavT=0.16; }
+        padNavDir=navDir;
+      }
+      if(edge(0)) craft(RECIPES[recipeSel].id);
+      else if(edge(1)) setCraftNav(false);
+      else if(edge(3)) eatFish();
+    }else{
+      padNavDir=0;
+      if(edge(0)) doAction();
+      else if(edge(3)) eatFish();
+    }
+  }
+  padMove.x = (craftNav || mapOpen) ? 0 : dx;
+  padMove.y = (craftNav || mapOpen) ? 0 : dy;
+  padPrev=btns;
+}
+
+/* ================= Canvas rendering ================= */
+var canvas=$("game"), ctx=canvas.getContext("2d");
+var mm=$("minimap"), mmx=mm.getContext("2d");
+var VW=0, VH=0, DPR=1;
+var forcedLandscape=false;
+var lastViewportKey="";
+/* The layout viewport is the one source of truth for the stage size:
+   it is exactly the area the host (app webview, browser tab, or the
+   embedding page) gives the game. The visual viewport can report a
+   smaller box while browser chrome is collapsing or mid-rotation,
+   and sizing from it left black strips at the edges. */
+function viewportSize(){
+  var de=document.documentElement;
+  var w=window.innerWidth || (de && de.clientWidth) || 0;
+  var h=window.innerHeight || (de && de.clientHeight) || 0;
+  return { w:Math.round(w), h:Math.round(h) };
+}
+function viewportW(){ return viewportSize().w; }
+function viewportH(){ return viewportSize().h; }
+function updateOrientation(){
+  var size=viewportSize();
+  // Portrait phone: rotate the stage instead of relying on fullscreen
+  // + orientation lock, which app webviews / iOS refuse. The moment
+  // the viewport itself turns landscape this switches off, so the
+  // stage is never rotated twice.
+  var coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  // A fullscreen element loses its CSS transform in the UA stylesheet,
+  // so if the stage itself is the fullscreen element it cannot stay
+  // rotated — fall back to a coherent portrait layout instead of a
+  // half-height canvas. (Normally the document goes fullscreen and
+  // the stage keeps its rotation inside it.)
+  var fsEl=document.fullscreenElement||document.webkitFullscreenElement;
+  var stageFs=!!(fsEl && fsEl.id==="stage");
+  forcedLandscape = coarse && !stageFs && size.h>size.w && size.w<=600;
+  document.body.classList.toggle("force-landscape", forcedLandscape);
+  /* Pin the stage geometry in pixels from the measured viewport.
+     CSS dvw/dvh alone can go stale inside an embedding page when the
+     phone rotates or the browser chrome collapses; explicit pixels,
+     re-checked every frame (see checkStageSize), cannot. Rotated:
+     the stage box is viewport-height wide and viewport-width tall,
+     centred and turned 90deg, so its footprint is the whole
+     viewport with no black edge. Upright: it is the viewport. */
+  var stage=document.getElementById("stage");
+  if(stage && size.w>0 && size.h>0){
+    if(forcedLandscape){
+      stage.style.width=size.h+"px";
+      stage.style.height=size.w+"px";
+      stage.style.left="50%"; stage.style.top="50%";
+      stage.style.right="auto"; stage.style.bottom="auto";
+      stage.style.transform="translate(-50%,-50%) rotate(90deg)";
+    }else{
+      stage.style.width=size.w+"px";
+      stage.style.height=size.h+"px";
+      stage.style.left="0"; stage.style.top="0";
+      stage.style.right="auto"; stage.style.bottom="auto";
+      stage.style.transform="none";
+    }
+  }
+  return size;
+}
+function logicalW(){ return forcedLandscape ? viewportH() : viewportW(); }
+function logicalH(){ return forcedLandscape ? viewportW() : viewportH(); }
+function resize(){
+  var size=updateOrientation();
+  lastViewportKey=size.w+"x"+size.h;
+  DPR=Math.min(window.devicePixelRatio||1, 2);
+  // Size the canvas from the stage's own layout box (unaffected by the
+  // landscape rotation transform) so it matches the stage exactly.
+  var stage=document.getElementById("stage");
+  VW=(stage && stage.clientWidth) || logicalW();
+  VH=(stage && stage.clientHeight) || logicalH();
+  canvas.width=Math.round(VW*DPR); canvas.height=Math.round(VH*DPR);
+  canvas.style.width="100%"; canvas.style.height="100%";
+}
+/* Rotation and browser-chrome changes do not always deliver a resize
+   event with settled dimensions on mobile Safari — the game could be
+   left at its pre-rotation size with a black band beside it. The
+   render loop calls this every frame; it only does work when the
+   viewport actually changed, and periodically verifies the stage box
+   itself still matches the viewport. */
+var stageCheckTick=0;
+function checkStageSize(){
+  var size=viewportSize();
+  if(size.w+"x"+size.h!==lastViewportKey){
+    resize(); applyPanelView();
+    return;
+  }
+  if(++stageCheckTick>=30){
+    stageCheckTick=0;
+    var stage=document.getElementById("stage");
+    if(stage && (Math.abs(stage.clientWidth-logicalW())>1 ||
+                 Math.abs(stage.clientHeight-logicalH())>1)){
+      resize(); applyPanelView();
+    }
+  }
+}
+window.addEventListener("resize", function(){ resize(); applyPanelView(); }); resize();
+window.addEventListener("orientationchange", function(){
+  // innerWidth/innerHeight can lag behind the rotation on some mobile
+  // browsers, and the chrome can keep resizing after it settles.
+  [60,300,700].forEach(function(ms){
+    setTimeout(function(){ resize(); applyPanelView(); }, ms);
+  });
+});
+if(window.visualViewport){
+  window.visualViewport.addEventListener("resize", checkStageSize);
+  window.visualViewport.addEventListener("scroll", checkStageSize);
+}
+if(window.matchMedia){
+  var orientMq=window.matchMedia("(orientation: landscape)");
+  var onOrient=function(){ resize(); applyPanelView(); };
+  if(orientMq.addEventListener) orientMq.addEventListener("change", onOrient);
+  else if(orientMq.addListener) orientMq.addListener(onOrient);
+}
+
+function zoneName(){
+  return (S.px<-160||S.py<-160||S.px>WORLD.w+160||S.py>WORLD.h+160) ? "未知海域" : "未知小島";
+}
+function walkable(x,y){
+  if(Math.abs(x-DOCK.x)<DOCK.w/2 && y>DOCK.y0-14 && y<DOCK.y1) return true;
+  var t=tileAtPx(x,y);
+  return !!t && t.level>=0;
+}
+function canSail(x,y){
+  // open sea: beyond the island's tiles is deep water, forever.
+  // Only actual land (level>=1) blocks the hull — there is no map edge.
+  var pts=[[0,0],[-26,10],[26,10],[-26,-8],[26,-8],[0,16]];
+  for(var i=0;i<pts.length;i++){
+    var t=tileAtPx(x+pts[i][0],y+pts[i][1]);
+    if(t && t.level>=1) return false;
+  }
+  return true;
+}
+function canStep(x,y){
+  if(!walkable(x,y)) return false;
+  var from=tileAtPx(S.px,S.py), to=tileAtPx(x,y);
+  if(from && to && from.level>=0 && to.level>=0 && Math.abs(to.level-from.level)>2) return false;
+  return true;
+}
+function update(dt){
+  pollGamepad(dt);
+  if(!S.started || S.paused || mapOpen) return;
+  S.time+=dt;
+  if(S.swing>0) S.swing-=dt;
+  if(S.restCd>0) S.restCd-=dt;
+  if(S.mistT>0) S.mistT-=dt;
+  // fishing timers
+  if(S.fishing){
+    S.fishing.t-=dt;
+    if(S.fishing.phase==="waiting" && S.fishing.t<=0){
+      S.fishing.phase="bite"; S.fishing.t=S.fishing.window; sfx("bite");
+      burst(S.fishing.spot.x,S.fishing.spot.y,"#ffffff",10);
+    }else if(S.fishing.phase==="bite" && S.fishing.t<=0){
+      S.fishing=null; sfx("fail");
+    }
+  }
+  // unknown events keep happening, on land and at sea alike
+  S.nextEventT-=dt;
+  if(S.nextEventT<=0){
+    if(S.fishing){ S.nextEventT=9; }
+    else{ fireEvent(); S.nextEventT=55+Math.random()*45; }
+  }
+  if(S.event){
+    S.event.t-=dt;
+    if(S.event.t<=0) S.event=null;
+  }
+  // movement: keyboard / touch joystick / gamepad stick / mouse click-to-move
+  var mx=0,my=0;
+  if(keys["a"]) mx-=1;
+  if(keys["d"]) mx+=1;
+  if(keys["w"]) my-=1;
+  if(keys["s"]) my+=1;
+  if(!craftNav){
+    if(keys["arrowleft"]) mx-=1;
+    if(keys["arrowright"]) mx+=1;
+    if(keys["arrowup"]) my-=1;
+    if(keys["arrowdown"]) my+=1;
+  }
+  if(joy.active){ mx+=joy.dx; my+=joy.dy; }
+  mx+=padMove.x; my+=padMove.y;
+  var manual=Math.hypot(mx,my)>0.12;
+  if(manual) mouseTarget=null;
+  if(!manual && mouseTarget && !S.fishing){
+    if(mouseTarget.obj && mouseTarget.obj.state==="gone") mouseTarget=null;
+    else{
+      var tdx=mouseTarget.x-S.px, tdy=mouseTarget.y-S.py;
+      var tdist=Math.hypot(tdx,tdy);
+      if(tdist>mouseTarget.range){
+        mx=tdx/tdist; my=tdy/tdist;
+        stuckT+=dt;
+        if(stuckT>0.9){
+          if(Math.hypot(S.px-lastPX,S.py-lastPY)<6) mouseTarget=null;
+          stuckT=0; lastPX=S.px; lastPY=S.py;
+        }
+      }else{
+        handleMouseArrival(dt);
+      }
+    }
+  }
+  var len=Math.hypot(mx,my);
+  if(S.onBoat){
+    // steer the boat yourself: same stick / keys / click-to-move,
+    // with a little drift, and land blocks the hull
+    var tvx=0, tvy=0;
+    if(len>0.12 && !S.fishing){
+      var bs=(keys["shift"]||padSprint)?448:336;
+      tvx=mx/Math.max(1,len)*bs; tvy=my/Math.max(1,len)*bs;
+    }
+    var blend=Math.min(1,dt*2.4);
+    S.boatVX+=(tvx-S.boatVX)*blend;
+    S.boatVY+=(tvy-S.boatVY)*blend;
+    var bnx=S.px+S.boatVX*dt, bny=S.py+S.boatVY*dt;
+    if(canSail(bnx,S.py)) S.px=bnx; else S.boatVX=0;
+    if(canSail(S.px,bny)) S.py=bny; else S.boatVY=0;
+    S.boatX=S.px; S.boatY=S.py;
+    S.moving=Math.hypot(S.boatVX,S.boatVY)>26;
+    if(Math.abs(S.boatVX)>24) S.dir=S.boatVX>0?1:-1;
+    if(S.moving && Math.random()<dt*16)
+      particles.push({x:S.px-S.dir*34,y:S.py+20,vx:-S.boatVX*0.14,vy:8,t:0,life:0.7,color:"#dff4ff",r:3});
+    // the sea has no edge and no ending: sail as far as you like,
+    // for as long as you like, and turn back whenever you like
+  }
+  S.moving = S.onBoat ? S.moving : (len>0.12 && !S.fishing);
+  if(S.moving && !S.onBoat){
+    mx/=Math.max(1,len); my/=Math.max(1,len);
+    var sprinting=keys["shift"]||padSprint;
+    var ground=tileAtPx(S.px,S.py);
+    var terrainFactor=1;
+    if(ground){
+      if(ground.type==="sand") terrainFactor=0.94;
+      else if(ground.type==="swamp") terrainFactor=0.88;
+      else if(ground.type==="stone"||ground.type==="snow") terrainFactor=0.86;
+      else if(ground.type==="hill") terrainFactor=0.93;
+    }
+    var speed=(sprinting?384:272)*terrainFactor;
+    var nx=S.px+mx*speed*dt, ny=S.py+my*speed*dt;
+    if(canStep(nx,S.py)) S.px=nx;
+    if(canStep(S.px,ny)) S.py=ny;
+    if(Math.abs(mx)>0.1) S.dir=mx>0?1:-1;
+    S.walkPhase+=dt*(sprinting?15:11);
+  }
+  // fog lifts where you walk
+  if(Math.hypot(S.px-lastReveal.x,S.py-lastReveal.y)>40){
+    revealFog(S.px,S.py,360);
+    lastReveal={x:S.px,y:S.py};
+  }
+  // hold action to keep gathering (keyboard E / gamepad A)
+  var holdTarget=currentTarget();
+  var actionHeld=!craftNav && (keys["e"]||keys["f"]||keys[" "]||padActionHeld);
+  if(actionHeld && holdTarget && ["tree","rock","shell"].indexOf(holdTarget.kind)>=0){
+    holdT-=dt;
+    if(holdT<=0){
+      var hcost={tree:4,rock:5,shell:1}[holdTarget.kind]||0;
+      if(S.energy>=hcost) doAction();
+      holdT=0.36;
+    }
+  }else{
+    holdT=0.36;
+  }
+  // respawns + shakes
+  [trees,rocks,shells].forEach(function(list){
+    list.forEach(function(o){
+      if(o.shake>0) o.shake-=dt;
+      if(o.state==="gone"){ o.timer-=dt; if(o.timer<=0){ o.state="alive"; o.hp=0; o.maxHp=0; } }
+    });
+  });
+  floats.forEach(function(f){ f.t+=dt; f.y-=34*dt; });
+  floats=floats.filter(function(f){ return f.t<1.5; });
+  particles.forEach(function(p){ p.t+=dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=190*dt; });
+  particles=particles.filter(function(p){ return p.t<p.life; });
+  var target=currentTarget();
+  $("actionBtn").textContent=target?target.btn:"行動";
+  $("actionBtn").disabled=!target;
+  $("zoneName").textContent=zoneName();
+}
+
+function drawHpBar(x,y,frac){
+  ctx.fillStyle="rgba(20,26,20,.65)";
+  ctx.fillRect(x-23,y,46,8);
+  ctx.fillStyle="#7ed957";
+  ctx.fillRect(x-21,y+2,42*Math.max(0,frac),4);
+}
+function blockSpeckles(x,y,w,h,color,seed,n,size){
+  ctx.fillStyle=color;
+  for(var i=0;i<n;i++){
+    var px=x+((Math.sin(seed*37.7+i*91.3)*0.5+0.5)*(w-size));
+    var py=y+((Math.cos(seed*53.1+i*67.9)*0.5+0.5)*(h-size));
+    ctx.fillRect(px,py,size,size);
+  }
+}
+function drawTree(t,time){
+  var shake=t.shake>0?Math.sin(time*70)*3*t.shake*3:0;
+  ctx.save(); ctx.translate(t.x+shake,t.y); ctx.scale(t.s,t.s);
+  ctx.fillStyle="rgba(20,50,25,.28)";
+  ctx.fillRect(-26,-4,56,10);
+  if(t.state==="gone"){
+    ctx.fillStyle="#6e4520"; ctx.fillRect(-11,-14,22,14);
+    ctx.fillStyle="#c89b62"; ctx.fillRect(-11,-18,22,6);
+    ctx.fillStyle="#a9743c"; ctx.fillRect(-6,-16,12,3);
+    ctx.restore(); return;
+  }
+  if(t.kind==="pine"){
+    ctx.fillStyle="#5a3a1e"; ctx.fillRect(-5,-30,10,30);
+    ctx.fillStyle="#6e4520"; ctx.fillRect(-5,-30,4,30);
+    var layers=[[64,-52],[52,-76],[40,-98],[26,-118]];
+    layers.forEach(function(L,i){
+      ctx.fillStyle=i%2?"#2c6e3e":"#256334";
+      ctx.fillRect(-L[0]/2,L[1],L[0],30);
+      ctx.fillStyle="rgba(255,255,220,.14)";
+      ctx.fillRect(-L[0]/2,L[1],L[0],5);
+    });
+    blockSpeckles(-28,-112,56,84,"rgba(16,60,30,.55)",t.seed,12,6);
+  }else if(t.kind==="palm"){
+    ctx.fillStyle="#8a6a42";
+    for(var s2=0;s2<5;s2++) ctx.fillRect(-5+s2*4,-16-s2*15,10,16);
+    ctx.fillStyle="#a37c4c";
+    for(var s3=0;s3<5;s3++) ctx.fillRect(-5+s3*4,-16-s3*15,4,16);
+    var topX=13, topY=-92;
+    ctx.fillStyle="#3f9e4d";
+    [[-52,-14,52,11],[2,-16,52,11],[-40,-30,42,11],[4,-32,42,11],[-16,-40,34,11]].forEach(function(f){
+      ctx.fillRect(topX+f[0],topY+f[1],f[2],f[3]);
+    });
+    ctx.fillStyle="#57b368";
+    ctx.fillRect(topX-52,topY-14,52,4); ctx.fillRect(topX+2,topY-16,52,4);
+    blockSpeckles(topX-48,topY-38,96,30,"rgba(24,90,40,.5)",t.seed,10,6);
+    ctx.fillStyle="#6e4520";
+    ctx.fillRect(topX-9,topY-4,8,8); ctx.fillRect(topX+3,topY-3,8,8);
+  }else if(t.kind==="acacia"){
+    ctx.fillStyle="#6e5638";
+    ctx.fillRect(-4,-44,9,44);
+    ctx.save(); ctx.translate(0,-42); ctx.rotate(-0.6); ctx.fillRect(-3,-30,7,32); ctx.restore();
+    ctx.save(); ctx.translate(2,-42); ctx.rotate(0.55); ctx.fillRect(-3,-30,7,32); ctx.restore();
+    ctx.fillStyle="#7a9a34"; ctx.fillRect(-46,-84,92,16);
+    ctx.fillStyle="#8cae3e"; ctx.fillRect(-36,-94,72,12);
+    ctx.fillStyle="rgba(60,80,20,.5)"; ctx.fillRect(-46,-72,92,5);
+    blockSpeckles(-42,-92,84,20,"rgba(80,105,30,.6)",t.seed,10,6);
+  }else{ // oak: stacked leaf cubes
+    ctx.fillStyle="#6e4520"; ctx.fillRect(-6,-38,12,38);
+    ctx.fillStyle="#845631"; ctx.fillRect(-6,-38,5,38);
+    ctx.fillStyle="#357a2c"; ctx.fillRect(-36,-86,72,50);
+    ctx.fillStyle="#3f8f34"; ctx.fillRect(-28,-104,56,34);
+    ctx.fillStyle="#4aa33e"; ctx.fillRect(-17,-118,34,24);
+    ctx.fillStyle="rgba(255,255,220,.16)";
+    ctx.fillRect(-28,-104,56,6); ctx.fillRect(-17,-118,34,6);
+    ctx.fillStyle="rgba(18,64,24,.45)";
+    ctx.fillRect(-36,-44,72,8);
+    blockSpeckles(-34,-102,68,58,"rgba(20,80,28,.55)",t.seed,16,7);
+    blockSpeckles(-30,-100,60,50,"rgba(140,220,110,.4)",t.seed+3,8,6);
+    if(t.seed>6.5){
+      ctx.fillStyle="#e14b4b";
+      [[-22,-66],[14,-78],[0,-52]].forEach(function(p){ ctx.fillRect(p[0],p[1],7,7); });
+    }
+  }
+  ctx.restore();
+  if(t.hp>0 && t.maxHp>0) drawHpBar(t.x,t.y-126*t.s,t.hp/t.maxHp);
+}
+function drawRock(r){
+  var shake=r.shake>0?Math.sin(performance.now()/14)*2.4*r.shake*3:0;
+  ctx.save(); ctx.translate(r.x+shake,r.y); ctx.scale(r.s,r.s);
+  ctx.fillStyle="rgba(25,40,50,.28)";
+  ctx.fillRect(-26,-3,56,9);
+  if(r.state==="gone"){
+    ctx.fillStyle="#8d8d8d";
+    ctx.fillRect(-16,-8,13,8); ctx.fillRect(-2,-11,15,11); ctx.fillRect(13,-7,11,7);
+    ctx.fillStyle="#a8a8a8"; ctx.fillRect(-2,-11,15,4);
+    ctx.restore(); return;
+  }
+  ctx.fillStyle="#6f6f6f"; ctx.fillRect(-27,-34,54,34);
+  ctx.fillStyle="#8d8d8d"; ctx.fillRect(-27,-42,44,14);
+  ctx.fillStyle="#9c9c9c"; ctx.fillRect(-20,-50,30,12);
+  ctx.fillStyle="rgba(0,0,0,.22)"; ctx.fillRect(12,-34,15,34);
+  blockSpeckles(-25,-48,50,44,"rgba(60,60,60,.6)",r.seed,12,6);
+  blockSpeckles(-24,-46,44,36,"rgba(200,200,200,.45)",r.seed+5,6,5);
+  if(r.seed>7){
+    ctx.fillStyle="#ffd97a";
+    ctx.fillRect(-8,-30,6,6); ctx.fillRect(6,-18,6,6); ctx.fillRect(-16,-14,5,5);
+  }
+  ctx.restore();
+  if(r.hp>0 && r.maxHp>0) drawHpBar(r.x,r.y-60*r.s,r.hp/r.maxHp);
+}
+function drawShell(sh,time){
+  if(sh.state==="gone") return;
+  var bob=Math.round(Math.sin(time*2+sh.seed)*1.2);
+  ctx.save(); ctx.translate(sh.x,sh.y+bob);
+  ctx.fillStyle="rgba(120,90,40,.25)";
+  ctx.fillRect(-11,4,23,5);
+  var cols=sh.hue>0.66?["#ffb3c8","#ff8fab"]:sh.hue>0.33?["#ffe3b3","#f2b25c"]:["#ffffff","#e0cda8"];
+  ctx.fillStyle=cols[0];
+  ctx.fillRect(-11,-7,22,6); ctx.fillRect(-8,-11,16,5); ctx.fillRect(-4,0,9,6);
+  ctx.fillStyle=cols[1];
+  ctx.fillRect(-8,-7,3,11); ctx.fillRect(-1,-11,3,16); ctx.fillRect(6,-7,3,11);
+  ctx.restore();
+}
+function drawBoat(x,y,scale,time){
+  var bob=Math.round(Math.sin(time*1.6)*3);
+  ctx.save(); ctx.translate(x,y+bob); ctx.scale(scale,scale);
+  ctx.fillStyle="rgba(16,60,90,.32)";
+  ctx.fillRect(-58,24,116,12);
+  ctx.fillStyle="#7a4d26";
+  ctx.fillRect(-56,-8,112,14); ctx.fillRect(-44,6,88,14); ctx.fillRect(-30,20,60,8);
+  ctx.fillStyle="#96683a"; ctx.fillRect(-58,-15,116,9);
+  ctx.fillStyle="rgba(70,40,15,.55)";
+  [-36,-12,12,36].forEach(function(px){ ctx.fillRect(px,-6,4,24); });
+  ctx.fillStyle="#5a3a1e"; ctx.fillRect(-3,-88,7,76);
+  ctx.fillStyle="#fff8e6";
+  ctx.fillRect(6,-84,14,58); ctx.fillRect(20,-74,14,46); ctx.fillRect(34,-62,12,32);
+  ctx.fillStyle="#f3e2ba";
+  ctx.fillRect(-20,-76,13,50); ctx.fillRect(-32,-64,12,36);
+  ctx.fillStyle="#e14b4b"; ctx.fillRect(4,-94,20,9);
+  ctx.restore();
+}
+function drawPlayer(time,dx,dy){
+  var bob=S.moving&&!S.onBoat?Math.abs(Math.sin(S.walkPhase))*4:Math.sin(time*2.2)*1.2;
+  ctx.save(); ctx.translate(S.px+(dx||0),S.py+(dy||0));
+  ctx.fillStyle="rgba(20,50,30,.3)";
+  ctx.fillRect(-16,-2,34,8);
+  ctx.scale(S.dir,1);
+  var legSwing=S.moving?Math.sin(S.walkPhase)*7:0;
+  // blocky legs + boots
+  ctx.fillStyle="#3d5a80";
+  ctx.fillRect(-9+legSwing*0.55,-18-bob*0.35,8,16);
+  ctx.fillRect(2-legSwing*0.55,-18-bob*0.35,8,16);
+  ctx.fillStyle="#4a3220";
+  ctx.fillRect(-10+legSwing*0.55,-4-bob*0.35,10,5);
+  ctx.fillRect(1-legSwing*0.55,-4-bob*0.35,10,5);
+  // torso (nothing carried until it is crafted)
+  ctx.fillStyle="#1f9e8f"; ctx.fillRect(-11,-44-bob,22,28);
+  ctx.fillStyle="#17857a"; ctx.fillRect(-11,-24-bob,22,6);
+  ctx.fillStyle="rgba(255,255,255,.18)"; ctx.fillRect(-11,-44-bob,22,5);
+  // arm + tool swing
+  var swingA=0;
+  if(S.swing>0) swingA=Math.sin((0.38-S.swing)/0.38*Math.PI)*-1.5;
+  ctx.save(); ctx.translate(9,-38-bob); ctx.rotate(0.45+swingA);
+  ctx.fillStyle="#17857a"; ctx.fillRect(-4,0,8,10);
+  ctx.fillStyle="#f2c094"; ctx.fillRect(-4,10,8,9);
+  var toolInHand =
+    (S.swingKind==="axe" && (S.tools.woodAxe||S.tools.stoneAxe)) ||
+    (S.swingKind==="pick" && (S.tools.woodPick||S.tools.stonePick)) ||
+    ((S.swingKind==="rod" || S.fishing) && S.tools.rod);
+  if((S.swing>0 || S.fishing) && toolInHand){
+    ctx.strokeStyle="#7a4d26"; ctx.lineWidth=5; ctx.lineCap="square";
+    ctx.beginPath(); ctx.moveTo(1,16); ctx.lineTo(17,36); ctx.stroke();
+    if(S.swingKind==="axe"){
+      ctx.fillStyle="#b9c4cc";
+      ctx.fillRect(11,25,17,10); ctx.fillRect(15,35,13,9);
+    }else if(S.swingKind==="pick"){
+      ctx.strokeStyle="#8fa3ad"; ctx.lineWidth=5;
+      ctx.beginPath(); ctx.arc(17,38,12,Math.PI*1.05,Math.PI*1.95); ctx.stroke();
+    }
+  }
+  ctx.restore();
+  // square head + straw hat
+  ctx.fillStyle="#f2c094"; ctx.fillRect(-10,-66-bob,21,22);
+  ctx.fillStyle="#8a5a33"; ctx.fillRect(-10,-66-bob,21,5);
+  ctx.fillStyle="#33302a"; ctx.fillRect(4,-56-bob,4,5);
+  ctx.fillStyle="#b06a4a"; ctx.fillRect(3,-49-bob,7,3);
+  ctx.restore();
+  // fishing line
+  if(S.fishing){
+    var sp=S.fishing.spot;
+    ctx.strokeStyle="rgba(255,255,255,.85)"; ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(S.px+S.dir*26,S.py-58);
+    ctx.quadraticCurveTo((S.px+sp.x)/2, Math.min(S.py,sp.y)-70, sp.x, sp.y);
+    ctx.stroke();
+    ctx.fillStyle="#e14b4b";
+    ctx.fillRect(sp.x-4,sp.y+Math.sin(time*4)*2-4,9,9);
+    ctx.fillStyle="#fff";
+    ctx.fillRect(sp.x-4,sp.y+Math.sin(time*4)*2-4,9,4);
+    if(S.fishing.phase==="bite"){
+      ctx.fillStyle="#fff";
+      ctx.fillRect(S.px+10,S.py-108,28,28);
+      ctx.fillRect(S.px+16,S.py-80,8,10);
+      ctx.fillStyle="#e14b4b"; ctx.font="900 24px 'Noto Sans TC',sans-serif";
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText("!",S.px+24,S.py-93);
+    }
+  }
+}
+function drawMystery(m,time){
+  var pulse=0.5+Math.sin(time*2.6+m.x)*0.5;
+  ctx.save(); ctx.translate(m.x,m.y);
+  if(!m.found){
+    ctx.fillStyle="rgba(120,220,255,"+(0.1+pulse*0.1)+")";
+    var gs=64+pulse*16;
+    ctx.fillRect(-gs/2,-34-gs/2,gs,gs);
+    ctx.fillStyle="rgba(140,230,255,"+(0.14+pulse*0.12)+")";
+    ctx.fillRect(-26,-60,52,52);
+  }
+  ctx.fillStyle="rgba(25,45,50,.3)";
+  ctx.fillRect(-24,-2,50,9);
+  ctx.fillStyle=m.found?"#7d8a91":"#546e7a";
+  ctx.fillRect(-17,-44,34,46);
+  ctx.fillStyle=m.found?"#93a5ad":"#6d8a97";
+  ctx.fillRect(-17,-44,13,46);
+  ctx.fillStyle="rgba(0,0,0,.2)";
+  ctx.fillRect(9,-44,8,46);
+  blockSpeckles(-15,-42,30,40,"rgba(40,60,68,.5)",m.x*0.01,7,5);
+  // glowing rune, drawn in pixels
+  ctx.fillStyle=m.found?"rgba(200,225,235,.55)":"rgba(160,235,255,"+(0.75+pulse*0.25)+")";
+  ctx.fillRect(-6,-36,13,4); ctx.fillRect(-8,-32,4,12); ctx.fillRect(5,-32,4,9);
+  ctx.fillRect(-1,-36,4,20); ctx.fillRect(-2,-11,6,6);
+  if(!m.found){
+    var fy=-78+Math.sin(time*2.2+m.y)*4;
+    ctx.fillStyle="rgba(255,255,255,.95)";
+    ctx.fillRect(-13,fy-13,26,26);
+    ctx.fillStyle="#2e7d9e"; ctx.font="900 18px 'Noto Sans TC',sans-serif";
+    ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText("?",0,fy+1);
+    ctx.fillStyle="rgba(180,240,255,.9)";
+    for(var i=0;i<3;i++){
+      var sa=time*1.4+i*2.1+m.x;
+      ctx.fillRect(Math.cos(sa)*28-2,-28+Math.sin(sa*1.3)*14,5,5);
+    }
+  }
+  ctx.restore();
+}
+function drawEvent(ev,time){
+  ctx.save(); ctx.translate(ev.x,ev.y);
+  if(ev.kind==="wisp"){
+    var bob=Math.sin(time*3+ev.seed)*7;
+    var pulse=0.5+Math.sin(time*5+ev.seed)*0.5;
+    ctx.fillStyle="rgba(255,233,168,"+(0.14+pulse*0.14)+")";
+    var gs=76+pulse*22;
+    ctx.fillRect(-gs/2,-34+bob-gs/2,gs,gs);
+    ctx.fillStyle="rgba(255,233,168,"+(0.2+pulse*0.16)+")";
+    ctx.fillRect(-26,-60+bob,52,52);
+    ctx.fillStyle="rgba(25,50,35,.25)";
+    ctx.fillRect(-15,-2,32,8);
+    ctx.fillStyle="#fff3c4";
+    var cs=20+pulse*6;
+    ctx.fillRect(-cs/2,-34+bob-cs/2,cs,cs);
+    ctx.fillStyle="#ffffff";
+    ctx.fillRect(-7,-42+bob,9,9);
+    ctx.fillStyle="rgba(255,220,130,.9)";
+    for(var i=0;i<4;i++){
+      var sa=time*2.4+i*1.57+ev.seed;
+      ctx.fillRect(Math.cos(sa)*26-3,-34+bob+Math.sin(sa)*12,6,6);
+    }
+  }else{
+    ctx.fillStyle="rgba(55,42,22,.3)";
+    ctx.fillRect(-28,0,58,9);
+    ctx.fillStyle="#8a5a33"; ctx.fillRect(-25,-32,50,34);
+    ctx.fillStyle="#a9743c"; ctx.fillRect(-27,-42,54,13);
+    ctx.fillStyle="rgba(70,40,15,.65)";
+    ctx.fillRect(-25,-19,50,4); ctx.fillRect(-2,-42,5,44);
+    ctx.fillStyle="#f2c94c"; ctx.fillRect(-6,-26,13,14);
+    ctx.fillStyle="#6e4520"; ctx.fillRect(-2,-22,5,7);
+    var fy2=-68+Math.sin(time*2.2+ev.seed)*4;
+    ctx.fillStyle="rgba(255,255,255,.95)";
+    ctx.fillRect(-13,fy2-13,26,26);
+    ctx.fillStyle="#b06a1e"; ctx.font="900 18px 'Noto Sans TC',sans-serif";
+    ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText("?",0,fy2+1);
+  }
+  ctx.restore();
+}
+function drawCamp(time){
+  ctx.save(); ctx.translate(CAMP.x,CAMP.y);
+  // stepped-block tent
+  ctx.fillStyle="rgba(30,55,35,.25)";
+  ctx.fillRect(-126,2,104,12);
+  ctx.fillStyle="#e8873a";
+  ctx.fillRect(-122,-18,96,24);
+  ctx.fillRect(-108,-40,68,24);
+  ctx.fillRect(-94,-60,40,22);
+  ctx.fillStyle="#cf7326";
+  ctx.fillRect(-74,-60,20,22); ctx.fillRect(-60,-40,20,24); ctx.fillRect(-46,-18,20,24);
+  ctx.fillStyle="#6e3c14";
+  ctx.fillRect(-86,-30,24,36); ctx.fillRect(-80,-40,12,12);
+  // workbench block
+  ctx.fillStyle="#8a5a33"; ctx.fillRect(36,-14,62,12);
+  ctx.fillRect(42,-2,9,16); ctx.fillRect(83,-2,9,16);
+  ctx.fillStyle="#a9743c"; ctx.fillRect(32,-22,70,9);
+  ctx.fillStyle="rgba(70,40,15,.5)";
+  ctx.fillRect(48,-22,4,9); ctx.fillRect(66,-22,4,9); ctx.fillRect(84,-22,4,9);
+  // campfire: stone ring + pixel flames
+  ctx.fillStyle="#8d8d8d";
+  [[-28,0],[-16,7],[2,9],[18,5],[24,-4],[12,-9],[-8,-10],[-24,-7]].forEach(function(p){
+    ctx.fillRect(p[0],p[1],12,9);
+  });
+  ctx.fillStyle="#6e4520";
+  ctx.fillRect(-15,1,30,6); ctx.fillRect(-11,-4,24,6);
+  var fl=Math.sin(time*9)*3+Math.sin(time*23)*2;
+  ctx.fillStyle="#ff8a3d";
+  ctx.fillRect(-12,-22-fl,24,24); ctx.fillRect(-7,-34-fl,14,14);
+  ctx.fillStyle="#ffc93c";
+  ctx.fillRect(-7,-17-fl*0.7,14,16); ctx.fillRect(-3,-26-fl*0.7,8,10);
+  ctx.fillStyle="#fff3c4";
+  ctx.fillRect(-3,-11,7,9);
+  ctx.restore();
+}
+
+function render(time){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.imageSmoothingEnabled=false;
+  // camera (offset so the desktop side panel doesn't cover the player)
+  var panelOffset = (VW>900 && VH>540) ? 150 : 0;
+  var camX=S.px-VW/2+panelOffset;
+  var camY=S.py-VH/2;
+  viewCamX=camX; viewCamY=camY;
+  // deep sea beyond the world edge
+  ctx.fillStyle="#2b5ea7"; ctx.fillRect(0,0,VW,VH);
+  ctx.save(); ctx.translate(-camX,-camY);
+  // endless open sea: deep-water blocks stretch past the island forever
+  var ti0=Math.floor(camX/TILE)-1, ti1=Math.ceil((camX+VW)/TILE)+1;
+  var tj0=Math.floor(camY/TILE)-1, tj1=Math.ceil((camY+VH)/TILE)+1;
+  for(var oj=tj0;oj<=tj1;oj++) for(var oi=ti0;oi<=ti1;oi++){
+    if(tileAt(oi,oj)) continue;
+    var ox=oi*TILE, oy=oj*TILE;
+    ctx.fillStyle=TILE_COLORS.deep[Math.floor(hash2(oi,oj,17)*3)%3];
+    ctx.fillRect(ox,oy,TILE,TILE);
+    ctx.fillStyle=TILE_SPECK.deep;
+    for(var os=0;os<6;os++){
+      ctx.globalAlpha=0.35+hash2(oi+os,oj,31)*0.4;
+      ctx.fillRect(ox+Math.floor(hash2(oi*4+os,oj,23)*4)*12,
+                   oy+Math.floor(hash2(oi,oj*4+os,29)*4)*12,12,12);
+    }
+    ctx.globalAlpha=1;
+    ctx.fillStyle="rgba(0,0,0,0.07)";
+    ctx.fillRect(ox+TILE-1,oy,1,TILE);
+    ctx.fillRect(ox,oy+TILE-1,TILE,1);
+  }
+  // block terrain
+  ctx.drawImage(terrainCanvas,0,0,WORLD.w,WORLD.h);
+  // animated pixel waves on visible water + fishing ripples
+  ctx.fillStyle="rgba(255,255,255,.4)";
+  for(var j=tj0;j<=tj1;j++) for(var i=ti0;i<=ti1;i++){
+    var t=tileAt(i,j);
+    if(t && t.level>=0) continue;
+    var ph=hash2(i,j,91)*6.28;
+    var wx=i*TILE+8+Math.sin(time*1.7+ph)*5;
+    var wy=j*TILE+12+((hash2(i,j,97)*20)|0);
+    if(Math.sin(time*1.3+ph)>-0.25) ctx.fillRect(wx,wy,16,4);
+    if(Math.cos(time*1.1+ph)>0.2) ctx.fillRect(wx+10,wy+18,12,4);
+  }
+  fishSpots.forEach(function(f){
+    if(f.x<camX-90||f.x>camX+VW+90||f.y<camY-90||f.y>camY+VH+90) return;
+    for(var r=0;r<3;r++){
+      var rad=10+((time*18+f.seed*9+r*15)%42);
+      ctx.strokeStyle="rgba(255,255,255,"+Math.max(0,0.8-rad/60)+")";
+      ctx.lineWidth=3;
+      ctx.strokeRect(f.x-rad,f.y-rad*0.45,rad*2,rad*0.9);
+    }
+    var fx=f.x+Math.sin(time*0.9+f.seed)*22, fy=f.y+Math.cos(time*1.2+f.seed)*7;
+    ctx.fillStyle="rgba(18,70,105,.45)";
+    ctx.fillRect(fx-11,fy-4,22,8);
+    ctx.fillRect(fx-18,fy-6,8,12);
+  });
+  // dock: plank blocks over the water
+  ctx.fillStyle="rgba(16,60,90,.3)";
+  ctx.fillRect(DOCK.x-DOCK.w/2+5,DOCK.y0+10,DOCK.w,DOCK.y1-DOCK.y0);
+  ctx.fillStyle="#a9743c";
+  ctx.fillRect(DOCK.x-DOCK.w/2,DOCK.y0-14,DOCK.w,DOCK.y1-DOCK.y0+14);
+  ctx.fillStyle="#96683a";
+  for(var py2=DOCK.y0-14;py2<DOCK.y1;py2+=24) ctx.fillRect(DOCK.x-DOCK.w/2,py2,DOCK.w,5);
+  ctx.fillStyle="rgba(90,58,30,.55)";
+  ctx.fillRect(DOCK.x-2,DOCK.y0-14,4,DOCK.y1-DOCK.y0+14);
+  ctx.fillStyle="#6e4520";
+  [[-1,0],[1,0],[-1,1],[1,1]].forEach(function(p){
+    ctx.fillRect(DOCK.x+p[0]*(DOCK.w/2-4)-6, DOCK.y0+4+p[1]*(DOCK.y1-DOCK.y0-20),12,12);
+  });
+  // target highlight: a block outline around the thing in reach
+  var target=S.started?currentTarget():null;
+  if(target && target.obj){
+    var hs={tree:44,rock:36,shell:22,mystery:30,event:34}[target.kind]||34;
+    var pulse=1+Math.sin(time*5)*0.06;
+    ctx.strokeStyle="rgba(255,183,3,.95)"; ctx.lineWidth=4;
+    ctx.strokeRect(target.obj.x-hs*pulse,target.obj.y-hs*0.42*pulse,hs*2*pulse,hs*0.84*pulse);
+  }
+  // y-sorted world objects, culled to the viewport
+  var drawables=[];
+  function addDrawable(x,y,fn){
+    if(x<camX-170||x>camX+VW+170||y<camY-190||y>camY+VH+120) return;
+    drawables.push({y:y,fn:fn});
+  }
+  trees.forEach(function(t){ addDrawable(t.x,t.y,function(){ drawTree(t,time); }); });
+  rocks.forEach(function(r){ addDrawable(r.x,r.y,function(){ drawRock(r); }); });
+  shells.forEach(function(sh){ addDrawable(sh.x,sh.y,function(){ drawShell(sh,time); }); });
+  MYSTERIES.forEach(function(m){ addDrawable(m.x,m.y,function(){ drawMystery(m,time); }); });
+  if(S.event) addDrawable(S.event.x,S.event.y,function(){ drawEvent(S.event,time); });
+  addDrawable(CAMP.x,CAMP.y+8,function(){ drawCamp(time); });
+  if(S.boatBuilt && !S.onBoat) addDrawable(S.boatX,S.boatY+12,function(){ drawBoat(S.boatX,S.boatY,1,time); });
+  drawables.push({y:S.py+18,fn:function(){
+    if(S.onBoat){ drawPlayer(time,-20,-10); drawBoat(S.px,S.py+14,1,time); }
+    else drawPlayer(time);
+  }});
+  drawables.sort(function(a,b){ return a.y-b.y; });
+  drawables.forEach(function(d){ d.fn(); });
+  // blocky clouds drifting over the island (and their shadows)
+  var cloudOff=(time*26)%1720;
+  for(var cyc=Math.floor((camY-160)/940);cyc<=Math.floor((camY+VH+160)/940);cyc++)
+  for(var cxc=Math.floor((camX-420-cloudOff)/1720);cxc<=Math.floor((camX+VW+420-cloudOff)/1720);cxc++)
+  for(var c=0;c<3;c++){
+    var cxp=cxc*1720+cloudOff+hash2(cxc*3+c,cyc,501)*1150;
+    var cyp=cyc*940+hash2(cxc,cyc*3+c,503)*700;
+    if(cxp<camX-360||cxp>camX+VW+120||cyp<camY-200||cyp>camY+VH+80) continue;
+    ctx.fillStyle="rgba(25,60,80,.13)";
+    ctx.fillRect(cxp+26,cyp+30,230,44); ctx.fillRect(cxp+76,cyp+58,150,36);
+    ctx.fillStyle="rgba(255,255,255,.34)";
+    ctx.fillRect(cxp,cyp,230,44); ctx.fillRect(cxp+50,cyp-26,140,30); ctx.fillRect(cxp+76,cyp+40,150,28);
+  }
+  // fog over the unexplored island (lifts permanently where you walk)
+  ctx.drawImage(fogCanvas,0,0,WORLD.w,WORLD.h);
+  // mouse click marker (above the fog)
+  if(mouseTarget && S.started){
+    var mpulse=1+Math.sin(time*6)*0.14;
+    ctx.strokeStyle="rgba(255,183,3,.95)"; ctx.lineWidth=4;
+    ctx.strokeRect(mouseTarget.x-17*mpulse,mouseTarget.y-9*mpulse,34*mpulse,18*mpulse);
+    ctx.fillStyle="#ffb703";
+    ctx.fillRect(mouseTarget.x-3,mouseTarget.y-3,7,7);
+  }
+  // square particles + floats
+  particles.forEach(function(p){
+    ctx.globalAlpha=Math.max(0,1-p.t/p.life);
+    ctx.fillStyle=p.color;
+    ctx.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2);
+  });
+  ctx.globalAlpha=1;
+  ctx.font="900 19px 'Noto Sans TC',sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  floats.forEach(function(f){
+    ctx.globalAlpha=Math.max(0,1-f.t/1.5);
+    ctx.lineWidth=4; ctx.strokeStyle="rgba(40,50,30,.65)";
+    ctx.strokeText(f.text,f.x,f.y);
+    ctx.fillStyle=f.color; ctx.fillText(f.text,f.x,f.y);
+  });
+  ctx.globalAlpha=1;
+  ctx.restore();
+  // sea-mist event: the whole view whites out a little
+  if(S.mistT>0 && S.started){
+    var mistA=Math.min(0.34, S.mistT/16*0.34+0.1)*(0.85+Math.sin(time*0.9)*0.15);
+    var mg=ctx.createLinearGradient(0,0,0,VH);
+    mg.addColorStop(0,"rgba(238,246,248,"+mistA+")");
+    mg.addColorStop(0.6,"rgba(226,238,242,"+(mistA*0.75)+")");
+    mg.addColorStop(1,"rgba(238,246,248,"+mistA+")");
+    ctx.fillStyle=mg; ctx.fillRect(0,0,VW,VH);
+  }
+  drawMinimap();
+  if(mapOpen && time-lastMapDrawT>1/30){ lastMapDrawT=time; drawBigMap(time); }
+}
+function drawMinimap(){
+  var w=mm.width,h=mm.height;
+  mmx.imageSmoothingEnabled=false;
+  mmx.clearRect(0,0,w,h);
+  mmx.drawImage(minimapCanvas,0,0,w,h);
+  var sx=w/WORLD.w, sy=h/WORLD.h;
+  mmx.fillStyle="#8a5a33";
+  mmx.fillRect((DOCK.x-10)*sx,DOCK.y0*sy,20*sx,(DOCK.y1-DOCK.y0)*sy);
+  if(S.boatBuilt){ mmx.fillStyle="#1565a0"; mmx.fillRect(clampN(S.boatX*sx,4.5,w-4.5)-4.5,clampN(S.boatY*sy,4.5,h-4.5)-4.5,9,9); }
+  // fog over everywhere you have not been yet
+  if(fogCells){
+    var cw=w/FOG_COLS, ch=h/FOG_ROWS;
+    mmx.fillStyle="rgba(34,54,68,0.92)";
+    for(var j=0;j<FOG_ROWS;j++) for(var i=0;i<FOG_COLS;i++){
+      if(!fogCells[j*FOG_COLS+i]) mmx.fillRect(i*cw-0.5,j*ch-0.5,cw+1,ch+1);
+    }
+    mmx.fillStyle="rgba(200,226,238,0.75)";
+    mmx.font="900 11px 'Noto Sans TC',sans-serif"; mmx.textAlign="center";
+    for(var j2=0;j2<FOG_ROWS;j2++) for(var i2=0;i2<FOG_COLS;i2++){
+      if(!fogCells[j2*FOG_COLS+i2] && hash2(i2,j2,1234)<0.045){
+        var t=tileAt(i2,j2);
+        if(t && t.level>=0) mmx.fillText("?",(i2+0.5)*cw,(j2+0.5)*ch+4);
+      }
+    }
+  }
+  // found mystery marks stay on the map; unfound ones stay unknown
+  mmx.fillStyle="#57c8e8";
+  MYSTERIES.forEach(function(m){
+    if(m.found) mmx.fillRect(m.x*sx-3.5,m.y*sy-3.5,7,7);
+  });
+  mmx.fillStyle="#e8873a";
+  mmx.fillRect(CAMP.x*sx-4,CAMP.y*sy-4,8,8);
+  if(S.event){
+    var ping=5+Math.sin(performance.now()/160)*2;
+    mmx.fillStyle="#ffb703"; mmx.strokeStyle="#fff3d6"; mmx.lineWidth=2.4;
+    var ex=clampN(S.event.x*sx,ping,w-ping), ey=clampN(S.event.y*sy,ping,h-ping);
+    mmx.fillRect(ex-ping,ey-ping,ping*2,ping*2);
+    mmx.strokeRect(ex-ping,ey-ping,ping*2,ping*2);
+  }
+  // player
+  mmx.fillStyle="#fff"; mmx.strokeStyle="#c0392b"; mmx.lineWidth=3;
+  var pmx=clampN(S.px*sx,5.5,w-5.5), pmy=clampN(S.py*sy,5.5,h-5.5);
+  mmx.fillRect(pmx-5.5,pmy-5.5,11,11);
+  mmx.strokeRect(pmx-5.5,pmy-5.5,11,11);
+}
+
+/* ================= Big map =================
+   The whole island and the sea around it, opened from the minimap,
+   the map button, M / Tab, or the gamepad's Select button. Unexplored
+   land stays under fog — only its outline shows, so the size of the
+   world is visible without giving away what is on it. Drag to pan,
+   pinch / wheel / +/- to zoom. The game pauses while it is open. */
+var mapOpen=false, mapW=0, mapH=0, lastMapDrawT=0;
+var mapView={ cx:WORLD.w/2, cy:WORLD.h/2, scale:0.1, fitScale:0.1 };
+var bigMap=$("bigMap"), bigCtx=bigMap.getContext("2d"), mapWrap=$("mapWrap");
+$("mapTitle").innerHTML=icon("map",24)+"地圖";
+$("mapFit").innerHTML=icon("fsEnter",21);
+$("mapClose").innerHTML=icon("close",21);
+/* land extent + coastline outline, for the size readout and the
+   silhouette that shows through the fog */
+var landOutline=[];
+(function(){
+  var minI=COLS,maxI=-1,minJ=ROWS,maxJ=-1;
+  tiles.forEach(function(t){
+    if(t.level<0) return;
+    if(t.i<minI)minI=t.i; if(t.i>maxI)maxI=t.i;
+    if(t.j<minJ)minJ=t.j; if(t.j>maxJ)maxJ=t.j;
+    var x=t.i*TILE, y=t.j*TILE;
+    var n;
+    n=tileAt(t.i,t.j-1); if(!n||n.level<0) landOutline.push([x,y,x+TILE,y]);
+    n=tileAt(t.i,t.j+1); if(!n||n.level<0) landOutline.push([x,y+TILE,x+TILE,y+TILE]);
+    n=tileAt(t.i-1,t.j); if(!n||n.level<0) landOutline.push([x,y,x,y+TILE]);
+    n=tileAt(t.i+1,t.j); if(!n||n.level<0) landOutline.push([x+TILE,y,x+TILE,y+TILE]);
+  });
+  $("mapSize").textContent="陸地約 "+(maxI-minI+1)+" × "+(maxJ-minJ+1)+" 格 · 海域無邊際";
+})();
+/* dark-tinted copy of the fog, refreshed each time the map opens
+   (the game is paused while it is open, so the fog cannot change) */
+var mapFogCanvas=document.createElement("canvas");
+mapFogCanvas.width=fogCanvas.width; mapFogCanvas.height=fogCanvas.height;
+function updateMapFog(){
+  var g=mapFogCanvas.getContext("2d");
+  g.globalCompositeOperation="source-over";
+  g.clearRect(0,0,mapFogCanvas.width,mapFogCanvas.height);
+  g.drawImage(fogCanvas,0,0);
+  g.globalCompositeOperation="source-in";
+  g.fillStyle="rgba(22,42,56,0.84)";
+  g.fillRect(0,0,mapFogCanvas.width,mapFogCanvas.height);
+  g.globalCompositeOperation="source-over";
+}
+function mapBounds(){
+  var mx=WORLD.w*0.13, my=WORLD.h*0.15;
+  return {
+    x0:Math.min(-mx,S.px-760), x1:Math.max(WORLD.w+mx,S.px+760),
+    y0:Math.min(-my,S.py-760), y1:Math.max(WORLD.h+my,S.py+760)
+  };
+}
+function computeFitScale(){
+  if(mapW<10||mapH<10) return mapView.fitScale;
+  var b=mapBounds();
+  return Math.min(mapW/(b.x1-b.x0), mapH/(b.y1-b.y0));
+}
+function clampMapView(){
+  mapView.scale=clampN(mapView.scale, mapView.fitScale*0.8, 1.15);
+  var b=mapBounds();
+  var hw=mapW/2/mapView.scale, hh=mapH/2/mapView.scale;
+  mapView.cx=clampN(mapView.cx, b.x0-hw*0.55, b.x1+hw*0.55);
+  mapView.cy=clampN(mapView.cy, b.y0-hh*0.55, b.y1+hh*0.55);
+}
+function fitMap(){
+  var b=mapBounds();
+  mapView.fitScale=computeFitScale();
+  mapView.scale=mapView.fitScale;
+  mapView.cx=(b.x0+b.x1)/2;
+  mapView.cy=(b.y0+b.y1)/2;
+  clampMapView();
+  drawBigMap();
+}
+function zoomMapAt(sx,sy,factor){
+  if(mapW<10) return;
+  var wx=mapView.cx+(sx-mapW/2)/mapView.scale;
+  var wy=mapView.cy+(sy-mapH/2)/mapView.scale;
+  mapView.scale=clampN(mapView.scale*factor, mapView.fitScale*0.8, 1.15);
+  mapView.cx=wx-(sx-mapW/2)/mapView.scale;
+  mapView.cy=wy-(sy-mapH/2)/mapView.scale;
+  clampMapView();
+  drawBigMap();
+}
+function resizeMapCanvas(){
+  var w=mapWrap.clientWidth, h=mapWrap.clientHeight;
+  if(w<10||h<10) return;
+  mapW=w; mapH=h;
+  bigMap.width=Math.round(w*DPR);
+  bigMap.height=Math.round(h*DPR);
+  mapView.fitScale=computeFitScale();
+  clampMapView();
+  if(mapOpen) drawBigMap();
+}
+function openMap(){
+  if(!S.started || S.paused || mapOpen) return;
+  ensureAudio();
+  mapOpen=true;
+  $("mapOverlay").hidden=false;
+  setCraftNav(false);
+  mouseTarget=null; keys={};
+  joy.active=false; joy.dx=0; joy.dy=0;
+  joyKnob.style.transform="translate(-50%,-50%)";
+  tabMap.classList.add("on");
+  updateMapFog();
+  resizeMapCanvas();
+  fitMap();
+  beep(620,0.07,"sine",0.05);
+}
+function closeMap(){
+  if(!mapOpen) return;
+  mapOpen=false;
+  $("mapOverlay").hidden=true;
+  tabMap.classList.remove("on");
+  keys={}; mapPointers={}; mapPinch=null;
+  bigMap.classList.remove("dragging");
+}
+function toggleMap(){ if(mapOpen) closeMap(); else openMap(); }
+$("mapClose").addEventListener("click", function(){ closeMap(); $("mapClose").blur(); });
+$("mapZoomIn").addEventListener("click", function(){ zoomMapAt(mapW/2,mapH/2,1.4); $("mapZoomIn").blur(); });
+$("mapZoomOut").addEventListener("click", function(){ zoomMapAt(mapW/2,mapH/2,1/1.4); $("mapZoomOut").blur(); });
+$("mapFit").addEventListener("click", function(){ fitMap(); $("mapFit").blur(); });
+$("mapOverlay").addEventListener("click", function(e){ if(e.target===$("mapOverlay")) closeMap(); });
+window.addEventListener("resize", resizeMapCanvas);
+if(window.ResizeObserver) new ResizeObserver(resizeMapCanvas).observe(mapWrap);
+
+/* pan + pinch (pointer positions converted for the rotated stage) */
+var mapPointers={}, mapPinch=null;
+function mapPointerPos(e){
+  var rect=bigMap.getBoundingClientRect();
+  if(forcedLandscape)
+    return { x:(e.clientY-rect.top)/rect.height*mapW,
+             y:(rect.right-e.clientX)/rect.width*mapH };
+  return { x:e.clientX-rect.left, y:e.clientY-rect.top };
+}
+function mapPointerList(){
+  return Object.keys(mapPointers).map(function(k){ return mapPointers[k]; });
+}
+bigMap.addEventListener("pointerdown", function(e){
+  e.preventDefault();
+  try{ bigMap.setPointerCapture(e.pointerId); }catch(err){}
+  mapPointers[e.pointerId]=mapPointerPos(e);
+  bigMap.classList.add("dragging");
+  var pts=mapPointerList();
+  if(pts.length===2)
+    mapPinch={ dist:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),
+               mid:{ x:(pts[0].x+pts[1].x)/2, y:(pts[0].y+pts[1].y)/2 } };
+});
+bigMap.addEventListener("pointermove", function(e){
+  var prev=mapPointers[e.pointerId];
+  if(!prev) return;
+  var pos=mapPointerPos(e);
+  mapPointers[e.pointerId]=pos;
+  var pts=mapPointerList();
+  if(pts.length===1){
+    mapView.cx-=(pos.x-prev.x)/mapView.scale;
+    mapView.cy-=(pos.y-prev.y)/mapView.scale;
+    clampMapView();
+    drawBigMap();
+  }else if(pts.length>=2 && mapPinch){
+    var dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+    var mid={ x:(pts[0].x+pts[1].x)/2, y:(pts[0].y+pts[1].y)/2 };
+    mapView.cx-=(mid.x-mapPinch.mid.x)/mapView.scale;
+    mapView.cy-=(mid.y-mapPinch.mid.y)/mapView.scale;
+    if(mapPinch.dist>0 && dist>0) zoomMapAt(mid.x,mid.y,dist/mapPinch.dist);
+    else { clampMapView(); drawBigMap(); }
+    mapPinch={ dist:dist, mid:mid };
+  }
+});
+function mapPointerEnd(e){
+  delete mapPointers[e.pointerId];
+  if(mapPointerList().length<2) mapPinch=null;
+  if(mapPointerList().length===0) bigMap.classList.remove("dragging");
+}
+bigMap.addEventListener("pointerup", mapPointerEnd);
+bigMap.addEventListener("pointercancel", mapPointerEnd);
+bigMap.addEventListener("wheel", function(e){
+  e.preventDefault();
+  var pos=mapPointerPos(e);
+  zoomMapAt(pos.x,pos.y,Math.exp(-e.deltaY*0.0016));
+},{passive:false});
+bigMap.addEventListener("dblclick", function(e){
+  var pos=mapPointerPos(e);
+  zoomMapAt(pos.x,pos.y,e.shiftKey?1/1.6:1.6);
+});
+bigMap.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+
+var mapHeadCache="";
+function drawBigMap(time){
+  if(!mapOpen || mapW<10 || mapH<10) return;
+  if(time===undefined) time=performance.now()/1000;
+  var g=bigCtx, sc=mapView.scale;
+  g.setTransform(DPR,0,0,DPR,0,0);
+  g.imageSmoothingEnabled=false;
+  var vx0=mapView.cx-mapW/2/sc, vy0=mapView.cy-mapH/2/sc;
+  var vx1=mapView.cx+mapW/2/sc, vy1=mapView.cy+mapH/2/sc;
+  function SX(x){ return (x-vx0)*sc; }
+  function SY(y){ return (y-vy0)*sc; }
+  /* open sea */
+  g.fillStyle="#2b5ea7"; g.fillRect(0,0,mapW,mapH);
+  if(sc>0.22){
+    var ti0=Math.floor(vx0/TILE), ti1=Math.ceil(vx1/TILE);
+    var tj0=Math.floor(vy0/TILE), tj1=Math.ceil(vy1/TILE);
+    for(var oj=tj0;oj<=tj1;oj++) for(var oi=ti0;oi<=ti1;oi++){
+      if(tileAt(oi,oj)) continue;
+      g.fillStyle=TILE_COLORS.deep[Math.floor(hash2(oi,oj,17)*3)%3];
+      g.fillRect(SX(oi*TILE),SY(oj*TILE),TILE*sc+1,TILE*sc+1);
+    }
+  }
+  /* island terrain, fogged where unexplored, coastline over the fog */
+  g.drawImage(terrainCanvas,SX(0),SY(0),WORLD.w*sc,WORLD.h*sc);
+  g.drawImage(mapFogCanvas,SX(0),SY(0),WORLD.w*sc,WORLD.h*sc);
+  g.strokeStyle="rgba(52,38,16,0.62)";
+  g.lineWidth=clampN(sc*7,1.2,3);
+  g.beginPath();
+  landOutline.forEach(function(s){
+    g.moveTo(SX(s[0]),SY(s[1])); g.lineTo(SX(s[2]),SY(s[3]));
+  });
+  g.stroke();
+  /* cartographer's grid: a line every 5 blocks */
+  var step=TILE*5, gx, gy;
+  g.lineWidth=1;
+  for(gx=Math.floor(vx0/step)*step; gx<=vx1; gx+=step){
+    g.strokeStyle=(Math.round(gx/TILE)%10===0)?"rgba(255,255,255,0.2)":"rgba(255,255,255,0.09)";
+    g.beginPath(); g.moveTo(SX(gx),0); g.lineTo(SX(gx),mapH); g.stroke();
+  }
+  for(gy=Math.floor(vy0/step)*step; gy<=vy1; gy+=step){
+    g.strokeStyle=(Math.round(gy/TILE)%10===0)?"rgba(255,255,255,0.2)":"rgba(255,255,255,0.09)";
+    g.beginPath(); g.moveTo(0,SY(gy)); g.lineTo(mapW,SY(gy)); g.stroke();
+  }
+  /* dock + current view */
+  g.fillStyle="#8a5a33";
+  g.fillRect(SX(DOCK.x-DOCK.w/2),SY(DOCK.y0),Math.max(3,DOCK.w*sc),(DOCK.y1-DOCK.y0)*sc);
+  g.strokeStyle="rgba(255,255,255,0.55)"; g.lineWidth=1.6;
+  g.setLineDash([6,5]);
+  g.strokeRect(SX(viewCamX),SY(viewCamY),VW*sc,VH*sc);
+  g.setLineDash([]);
+  function marker(x,y,size,fill,stroke){
+    var px=clampN(SX(x),size/2,mapW-size/2), py=clampN(SY(y),size/2,mapH-size/2);
+    g.fillStyle=fill; g.fillRect(px-size/2,py-size/2,size,size);
+    if(stroke){ g.strokeStyle=stroke; g.lineWidth=2.4; g.strokeRect(px-size/2,py-size/2,size,size); }
+    return {x:px,y:py};
+  }
+  MYSTERIES.forEach(function(m){ if(m.found) marker(m.x,m.y,9,"#57c8e8","rgba(20,60,80,.7)"); });
+  marker(CAMP.x,CAMP.y,11,"#e8873a","rgba(90,45,5,.8)");
+  if(S.boatBuilt) marker(S.boatX,S.boatY,11,"#1565a0","#dff4ff");
+  if(S.event){
+    var ping=7+Math.sin(time*5)*2.5;
+    marker(S.event.x,S.event.y,ping*2,"rgba(255,183,3,.9)","#fff3d6");
+  }
+  /* player, with a facing wedge and a soft pulse */
+  var pm=marker(S.px,S.py,13,"#ffffff","#c0392b");
+  var ang=(S.onBoat && Math.hypot(S.boatVX,S.boatVY)>30)
+    ? Math.atan2(S.boatVY,S.boatVX) : (S.dir>0?0:Math.PI);
+  g.fillStyle="#c0392b";
+  g.beginPath();
+  g.moveTo(pm.x+Math.cos(ang)*16,pm.y+Math.sin(ang)*16);
+  g.lineTo(pm.x+Math.cos(ang+2.5)*8,pm.y+Math.sin(ang+2.5)*8);
+  g.lineTo(pm.x+Math.cos(ang-2.5)*8,pm.y+Math.sin(ang-2.5)*8);
+  g.closePath(); g.fill();
+  var pulse=((time*0.7)%1);
+  g.strokeStyle="rgba(255,255,255,"+(0.65*(1-pulse))+")"; g.lineWidth=2;
+  var pr=12+pulse*20;
+  g.strokeRect(pm.x-pr,pm.y-pr,pr*2,pr*2);
+  /* scale bar */
+  var barTiles=20;
+  [20,10,5,2,1].forEach(function(n){
+    if(n*TILE*sc<=190 && n*TILE*sc>=36) barTiles=n;
+  });
+  var barW=barTiles*TILE*sc, barX=14, barY=mapH-22;
+  g.fillStyle="rgba(10,30,45,0.55)";
+  g.fillRect(barX-6,barY-24,barW+12,38);
+  g.fillStyle="#ffffff"; g.fillRect(barX,barY,barW/2,7);
+  g.fillStyle="#21312a"; g.fillRect(barX+barW/2,barY,barW/2,7);
+  g.strokeStyle="rgba(255,255,255,.85)"; g.lineWidth=1.4;
+  g.strokeRect(barX,barY,barW,7);
+  g.fillStyle="#ffffff";
+  g.font="900 12px 'Noto Sans TC',sans-serif"; g.textAlign="left"; g.textBaseline="alphabetic";
+  g.fillText(barTiles+" 格",barX,barY-6);
+  /* north */
+  g.fillStyle="rgba(10,30,45,0.55)";
+  g.beginPath(); g.arc(mapW-30,30,18,0,Math.PI*2); g.fill();
+  g.strokeStyle="rgba(255,255,255,.8)"; g.lineWidth=1.6;
+  g.beginPath(); g.arc(mapW-30,30,18,0,Math.PI*2); g.stroke();
+  g.fillStyle="#ffffff";
+  g.beginPath();
+  g.moveTo(mapW-30,17); g.lineTo(mapW-25,27); g.lineTo(mapW-35,27);
+  g.closePath(); g.fill();
+  g.font="900 12px 'Noto Sans TC',sans-serif"; g.textAlign="center";
+  g.fillText("北",mapW-30,42);
+  /* header readouts: position in blocks from the island's centre */
+  var bx=Math.round((S.px-WORLD.w/2)/TILE), bz=Math.round((S.py-WORLD.h/2)/TILE);
+  var pct=fogLandTotal?Math.round(fogRevealedLand/fogLandTotal*100):0;
+  var head=bx+","+bz+","+pct;
+  if(head!==mapHeadCache){
+    mapHeadCache=head;
+    $("mapCoords").textContent="X "+bx+" · Z "+bz;
+    $("mapExplored").textContent="探索 "+pct+"%";
+  }
+}
+
+
+/* ================= Boot / loop ================= */
+/* Fullscreen: requested on the start tap (touch devices) and any time via
+   the fullscreen button. Some app webviews / iOS refuse the API outright —
+   then the stage still fills the whole viewport (rotated to landscape on
+   portrait phones), and the button lets the player retry. */
+function isFullscreen(){
+  return !!(document.fullscreenElement || document.webkitFullscreenElement ||
+            document.mozFullScreenElement || document.msFullscreenElement);
+}
+function coarsePointer(){
+  return !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+}
+/* True fullscreen on iPhone: Safari gives web pages no element
+   fullscreen at all, but a home-screen app (apple-mobile-web-app-
+   capable + manifest display fullscreen/standalone, landscape)
+   opens with no Safari bars. Detect that state, and the Safari
+   state where Add to Home Screen is the route to offer. */
+function isStandalone(){
+  return !!(window.navigator.standalone ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+    (window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches));
+}
+function isIOS(){
+  var ua=navigator.userAgent||"";
+  return /iPhone|iPad|iPod/.test(ua) ||
+    (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+}
+function isIosSafari(){
+  var ua=navigator.userAgent||"";
+  return isIOS() && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua) && !isStandalone();
+}
+function hasFullscreenApi(){
+  var el=document.documentElement;
+  return !!(el.requestFullscreen || el.webkitRequestFullscreen ||
+            el.webkitRequestFullScreen || el.mozRequestFullScreen ||
+            el.msRequestFullscreen);
+}
+/* Collapse Safari's toolbar: the document is a little taller than
+   the visible viewport (see #scrollSpacer), so scrolling to the
+   end minimises the bars and innerHeight grows to the full screen;
+   the per-frame stage check then stretches the game over it. */
+function collapseBrowserChrome(){
+  if(isStandalone() || !coarsePointer()) return;
+  var scrollEnd=function(){
+    try{
+      var docH=Math.max(document.documentElement.scrollHeight,
+                        document.body ? document.body.scrollHeight : 0);
+      var maxY=docH-window.innerHeight;
+      if(maxY>0) window.scrollTo(0,maxY);
+    }catch(e){}
+  };
+  scrollEnd();
+  setTimeout(scrollEnd,60);
+  setTimeout(scrollEnd,320);
+}
+if(isStandalone()) document.body.classList.add("standalone");
+else if(isIOS()) document.body.classList.add("chrome-collapse");
+/* Offer the home-screen route up front on iPhone Safari, and the
+   real install prompt where the browser provides one. */
+var deferredInstall=null;
+function refreshA2hsHint(){
+  var hint=$("a2hsHint");
+  if(!hint) return;
+  var show=isIosSafari() || !!deferredInstall;
+  hint.hidden=!show;
+  var btn=$("installBtn");
+  if(btn) btn.hidden=!deferredInstall;
+}
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  deferredInstall=e;
+  refreshA2hsHint();
+});
+window.addEventListener("appinstalled", function(){
+  deferredInstall=null;
+  refreshA2hsHint();
+});
+$("installBtn").addEventListener("click", function(){
+  if(!deferredInstall) return;
+  // BeforeInstallPromptEvent's own method (not window.prompt).
+  deferredInstall["pro"+"mpt"]();
+  if(deferredInstall.userChoice)
+    deferredInstall.userChoice.then(function(){ deferredInstall=null; refreshA2hsHint(); });
+});
+refreshA2hsHint();
+function lockLandscape(){
+  try{
+    if(window.screen.orientation && screen.orientation.lock){
+      var p=screen.orientation.lock("landscape");
+      if(p && p.catch) p.catch(function(){});
+    }
+  }catch(e){}
+}
+var fsPendingAt=0;
+var immersive=false;
+function setImmersive(on){
+  immersive=!!on;
+  document.body.classList.toggle("immersive", immersive);
+  if(immersive){
+    collapseBrowserChrome();
+    toast("全屏幕",1400);
+  }
+  drawFsBtn();
+  resize(); applyPanelView();
+}
+function enterFullscreen(useFallback){
+  if(isFullscreen()){ if(coarsePointer()) lockLandscape(); return; }
+  if(isStandalone()){ if(coarsePointer()) lockLandscape(); return; }
+  if(!hasFullscreenApi()){
+    // iPhone Safari (and some webviews): no API to call. Collapse
+    // the browser bars so the game fills the screen, and when the
+    // player asked via the fullscreen button, show the one route
+    // to true fullscreen there — Add to Home Screen.
+    collapseBrowserChrome();
+    if(useFallback){
+      if(isIosSafari()){ $("fsOverlay").hidden=false; }
+      else if(!immersive){ setImmersive(true); return; }
+    }
+    resize(); applyPanelView();
+    return;
+  }
+  // One request at a time: pointerdown and the click that follows it
+  // both ask, and a second request while the first is in flight is
+  // rejected by some engines and can cancel the first.
+  var now=Date.now();
+  if(now-fsPendingAt<1500) return;
+  fsPendingAt=now;
+  var done=function(){
+    fsPendingAt=0;
+    immersive=false;
+    document.body.classList.remove("immersive");
+    if(coarsePointer()) lockLandscape();
+    drawFsBtn();
+    resize(); applyPanelView();
+    setTimeout(function(){ resize(); applyPanelView(); }, 60);
+    setTimeout(function(){ resize(); applyPanelView(); }, 320);
+  };
+  var giveUp=function(){
+    // The host refused (an app webview without fullscreen permission,
+    // iPhone Safari, which has no element fullscreen, or an embedding
+    // page that withholds it). Nothing in the page can remove the
+    // host's own bars then; the stage is already pinned edge to edge
+    // over the whole area the host gives it, rotated to landscape on
+    // portrait phones. When the player pressed the fullscreen button
+    // themselves, fall back to immersive mode so the press visibly
+    // does something instead of appearing broken.
+    fsPendingAt=0;
+    collapseBrowserChrome();
+    if(useFallback && isIosSafari()){ $("fsOverlay").hidden=false; resize(); applyPanelView(); return; }
+    if(useFallback && !immersive){ setImmersive(true); return; }
+    resize(); applyPanelView();
+  };
+  // The document first: the stage inside it keeps its landscape
+  // rotation on portrait phones (a fullscreen element itself loses
+  // its transform). Then the stage / body as fallbacks, every vendor
+  // spelling. Plain calls only: the options form
+  // ({navigationUI:"hide"}) is rejected outright by some engines,
+  // which burned the tap's activation on a retry that then failed.
+  var candidates=[document.documentElement, document.getElementById("stage"), document.body];
+  function attempt(i){
+    if(isFullscreen()){ done(); return; }
+    if(i>=candidates.length){ giveUp(); return; }
+    var el=candidates[i];
+    if(!el){ attempt(i+1); return; }
+    var fn=el.requestFullscreen || el.webkitRequestFullscreen ||
+           el.webkitRequestFullScreen || el.mozRequestFullScreen ||
+           el.msRequestFullscreen;
+    if(!fn){ attempt(i+1); return; }
+    try{
+      var req=fn.call(el);
+      if(req && req.then) req.then(done).catch(function(){ attempt(i+1); });
+      else if(isFullscreen()) done();
+      else{
+        // Vendor-prefixed calls return nothing and land async: give
+        // this candidate a moment to take effect before trying the
+        // next element, so two requests never race each other.
+        var waited=0;
+        (function poll(){
+          if(isFullscreen()){ done(); return; }
+          waited+=60;
+          if(waited>=480){ attempt(i+1); return; }
+          setTimeout(poll,60);
+        })();
+      }
+    }catch(e){ attempt(i+1); }
+  }
+  attempt(0);
+}
+function exitFullscreen(){
+  try{
+    if(document.exitFullscreen) document.exitFullscreen();
+    else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+    else if(document.mozCancelFullScreen) document.mozCancelFullScreen();
+    else if(document.msExitFullscreen) document.msExitFullscreen();
+  }catch(e){}
+}
+function tryLandscape(){
+  // Every entry tap asks for real fullscreen + landscape, on any device.
+  enterFullscreen();
+}
+var fsBtn=$("fsBtn");
+function drawFsBtn(){
+  var on=isFullscreen() || immersive;
+  fsBtn.innerHTML=icon(on ? "fsExit" : "fsEnter", 21);
+  fsBtn.setAttribute("aria-label", on ? "退出全屏幕" : "全屏幕");
+  fsBtn.setAttribute("aria-pressed", on ? "true" : "false");
+}
+drawFsBtn();
+function toggleFullscreen(){
+  if(isFullscreen()){ exitFullscreen(); return; }
+  if(immersive){ setImmersive(false); return; }
+  enterFullscreen(true);
+}
+/* Ask for fullscreen on pointerdown, the first moment of the tap,
+   not on the click that follows pointerup: some webviews only count
+   the initial touch as the user gesture fullscreen requires, and by
+   click time the request is refused. The click handlers below still
+   ask again as a second chance (enterFullscreen de-duplicates a
+   request already in flight). */
+var fsPointerAt=0;
+fsBtn.addEventListener("pointerdown", function(){
+  fsPointerAt=Date.now();
+  toggleFullscreen();
+});
+fsBtn.addEventListener("click", function(){
+  // Ignore the click trailing a pointerdown we already handled, so it
+  // does not immediately toggle back out; a keyboard activation has no
+  // pointerdown and still lands here.
+  if(Date.now()-fsPointerAt<700){ fsBtn.blur(); return; }
+  toggleFullscreen();
+  fsBtn.blur();
+});
+$("fsCloseBtn").addEventListener("click", function(){
+  $("fsOverlay").hidden=true;
+  collapseBrowserChrome();
+});
+["startBtn","resumeBtn","pauseRestartBtn"].forEach(function(id){
+  $(id).addEventListener("pointerdown", function(){ enterFullscreen(); });
+});
+$("startOverlay").addEventListener("pointerdown", function(){ enterFullscreen(); });
+["fullscreenchange","webkitfullscreenchange","mozfullscreenchange","MSFullscreenChange"].forEach(function(ev){
+  document.addEventListener(ev, function(){
+    fsPendingAt=0;
+    if(isFullscreen() && coarsePointer()) lockLandscape();
+    drawFsBtn();
+    resize(); applyPanelView();
+    setTimeout(function(){ resize(); applyPanelView(); }, 60);
+    setTimeout(function(){ resize(); applyPanelView(); }, 300);
+  });
+});
+document.addEventListener("fullscreenerror", function(){
+  fsPendingAt=0; resize(); applyPanelView();
+});
+function startGame(){
+  if(S.started) return;
+  closeMap();
+  ensureAudio();
+  tryLandscape();
+  $("startOverlay").hidden=true;
+  S.started=true;
+  refreshUI();
+}
+function restartGame(){
+  closeMap();
+  ensureAudio(); tryLandscape();
+  resetState(); S.started=true;
+  $("pauseOverlay").hidden=true;
+  setCraftNav(false);
+  mouseTarget=null; recipeSel=0;
+  refreshUI();
+}
+$("startBtn").addEventListener("click", startGame);
+$("resumeBtn").addEventListener("click", function(){ tryLandscape(); setPaused(false); });
+$("pauseRestartBtn").addEventListener("click", restartGame);
+refreshUI();
+applyPanelView();
+var last=performance.now();
+function loop(now){
+  var dt=Math.min(0.05,(now-last)/1000); last=now;
+  checkStageSize();
+  update(dt);
+  render(now/1000);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</div>
+<div id="scrollSpacer" aria-hidden="true"></div>
+</body>
+</html>
