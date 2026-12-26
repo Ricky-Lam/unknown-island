@@ -580,7 +580,10 @@
 </style>
 <style>
   /* ===== Smooth HD skin: glass cards, pills, soft shadows ===== */
-  body { background: #1e4c7c; }
+  /* Cinematic colour grade straight on the game canvas: richer,
+     deeper colour so the island reads sunlit, not washed out. */
+  #game { filter: saturate(1.32) contrast(1.09) brightness(1.03); }
+  body { background: #123a5e; }
   #scrollSpacer { background: #1e4c7c; }
   #stage { background: #1e4c7c; }
   html:fullscreen, html:-webkit-full-screen,
@@ -713,11 +716,16 @@
     box-shadow: 0 10px 24px rgba(46,125,79,.42), inset 0 1px 0 rgba(255,255,255,.5);
   }
   .overlay {
+    /* No blur veil: the high-definition scene stays razor sharp
+       behind the title card, only the edges darken. */
     background:
-      radial-gradient(90% 70% at 50% 18%, rgba(255,226,170,.16), rgba(255,226,170,0) 60%),
-      linear-gradient(180deg, rgba(16,52,74,.16), rgba(13,44,64,.38));
-    -webkit-backdrop-filter: blur(1.5px) saturate(1.12);
-    backdrop-filter: blur(1.5px) saturate(1.12);
+      radial-gradient(120% 90% at 50% 42%, rgba(10,40,60,0) 46%, rgba(8,34,54,.42) 100%),
+      linear-gradient(180deg, rgba(16,52,74,.05), rgba(13,44,64,.16));
+  }
+  #startOverlay .sheet { background: linear-gradient(165deg, rgba(255,254,248,.9), rgba(238,247,234,.84)); }
+  .sheet .tagline {
+    margin: -6px 0 18px; font-size: 15px; font-weight: 700;
+    letter-spacing: .34em; text-indent: .34em; color: #3f7d5a;
   }
   .sheet {
     background: linear-gradient(165deg, rgba(255,254,248,.97), rgba(240,247,236,.94));
@@ -845,6 +853,7 @@
 <div class="overlay" id="startOverlay">
   <div class="sheet">
     <h1>未知小島</h1>
+    <p class="tagline">高清光影版</p>
     <button class="bigBtn" id="startBtn" type="button">開始探索</button>
     <div id="a2hsHint" hidden>
       想<b>全螢幕</b>玩？撳 Safari 下面嘅分享掣
@@ -1183,7 +1192,7 @@ function mix3(a,b,t){
   var g=terrainCanvas.getContext("2d");
 
   /* -- colour field from the continuous world fields -- */
-  var FS=6; /* field pixels per tile */
+  var FS=11; /* field pixels per tile: near-retina biome edges */
   var fw=COLS*FS, fh=ROWS*FS;
   var field=document.createElement("canvas");
   field.width=fw; field.height=fh;
@@ -1201,9 +1210,9 @@ function mix3(a,b,t){
   function heightAt(fx,fy){ return sample(function(t){return t.h;},fx,fy); }
   /* height colour ramp: deep sea -> shallows -> wet sand -> shore */
   var RAMP=[
-    [-1.30,[24,66,110]],[-0.55,[31,84,134]],[-0.28,[40,104,156]],
-    [-0.12,[56,130,178]],[-0.045,[92,168,196]],[-0.012,[168,205,200]],
-    [0.004,[216,196,150]],[0.045,[232,214,164]],[0.10,[222,206,152]]
+    [-1.30,[10,52,96]],[-0.55,[14,72,124]],[-0.28,[18,96,150]],
+    [-0.12,[28,128,178]],[-0.045,[66,168,198]],[-0.012,[150,214,204]],
+    [0.004,[224,198,146]],[0.045,[240,218,166]],[0.10,[230,210,152]]
   ];
   function rampColor(h){
     if(h<=RAMP[0][0]) return RAMP[0][1].slice();
@@ -1215,17 +1224,17 @@ function mix3(a,b,t){
     }
     return RAMP[RAMP.length-1][1].slice();
   }
-  var GRASS_DRY=[154,160,84], GRASS=[102,164,72], GRASS_WET=[66,128,58];
-  var MEADOW=[126,182,88], FOREST=[62,122,52], SWAMP=[88,122,72];
-  var HILL=[112,152,82], ROCK=[138,141,146], ROCK_D=[104,108,114];
-  var SNOW=[242,247,247], SNOW_SH=[198,216,224], DIRT=[138,101,68];
+  var GRASS_DRY=[148,156,70], GRASS=[74,156,62], GRASS_WET=[38,118,52];
+  var MEADOW=[104,186,76], FOREST=[34,104,44], SWAMP=[66,116,62];
+  var HILL=[92,148,70], ROCK=[132,136,142], ROCK_D=[92,96,104];
+  var SNOW=[244,249,249], SNOW_SH=[190,212,224], DIRT=[124,88,54];
   for(var py=0;py<fh;py++) for(var px=0;px<fw;px++){
     var fx=px/FS-0.5, fy=py/FS-0.5;
     var h=heightAt(fx,fy);
     var moist=sample(function(t){return t.moist;},fx,fy);
     var temp=sample(function(t){return t.temp;},fx,fy);
-    var grain=fbm(fx*0.55+13,fy*0.55+7,WORLD_SEED+811,3);
-    var grain2=fbm(fx*1.7+41,fy*1.7+3,WORLD_SEED+823,2);
+    var grain=fbm(fx*1.35+13,fy*1.35+7,WORLD_SEED+811,3);
+    var grain2=fbm(fx*3.6+41,fy*3.6+3,WORLD_SEED+823,2);
     var col;
     if(h<0.10){
       col=rampColor(h);
@@ -1250,14 +1259,14 @@ function mix3(a,b,t){
       /* worn dirt patches where the ground is dry and low */
       var dirtN=fbm(fx*0.22+90,fy*0.22+31,WORLD_SEED+839,3);
       if(h<0.42) col=mix3(col,DIRT,sstep(0.64,0.76,dirtN)*sstep(0.42,0.30,h)*0.55);
-      var lv=0.92+grain*0.14+grain2*0.05;
+      var lv=0.84+grain*0.24+grain2*0.12;
       col=[col[0]*lv,col[1]*lv,col[2]*lv];
     }
     /* hillshade: sun from the north-west, stronger up high */
     var e=0.42;
     var dhx=heightAt(fx+e,fy)-heightAt(fx-e,fy);
     var dhy=heightAt(fx,fy+e)-heightAt(fx,fy-e);
-    var shade=clampN(1+(-dhx*0.85-dhy*0.65)*(h>0.55?0.85:0.38),0.72,1.16);
+    var shade=clampN(1+(-dhx*1.05-dhy*0.8)*(h>0.55?1.0:0.5),0.62,1.24);
     col=[col[0]*shade,col[1]*shade,col[2]*(2-shade)*0.5+col[2]*shade*0.5];
     /* lacy foam right at the waterline */
     if(h>-0.05 && h<0.02){
@@ -1350,7 +1359,7 @@ function mix3(a,b,t){
       : t.type==="swamp"
       ? ["rgba(62,102,56,0.46)","rgba(86,128,68,0.46)","rgba(48,84,46,0.42)"]
       : ["rgba(58,128,48,0.4)","rgba(92,164,66,0.44)","rgba(126,196,92,0.4)"];
-    var blades=t.h<0.14?0:(t.type==="forest"?15:19);
+    var blades=t.h<0.14?0:(t.type==="forest"?26:34);
     for(var tone=0;tone<3;tone++){
       g.strokeStyle=tones[tone]; g.lineWidth=1.45; g.lineCap="round";
       g.beginPath();
@@ -1557,14 +1566,14 @@ function revealFog(x,y,r){
 function resetFog(){
   fogCtx.globalCompositeOperation="source-over";
   fogCtx.clearRect(0,0,fogCanvas.width,fogCanvas.height);
-  fogCtx.fillStyle="rgba(206,224,232,0.86)";
+  fogCtx.fillStyle="rgba(38,84,110,0.78)";
   fogCtx.fillRect(0,0,fogCanvas.width,fogCanvas.height);
   var frnd=mulberry(777);
   for(var i=0;i<900;i++){
     var bx=frnd()*fogCanvas.width, by=frnd()*fogCanvas.height, br=14+frnd()*52;
     var bg=fogCtx.createRadialGradient(bx,by,0,bx,by,br);
-    var tone=frnd()>0.5?"255,255,255":"160,190,205";
-    bg.addColorStop(0,"rgba("+tone+",0.17)");
+    var tone=frnd()>0.5?"190,220,235":"16,52,80";
+    bg.addColorStop(0,"rgba("+tone+",0.20)");
     bg.addColorStop(1,"rgba("+tone+",0)");
     fogCtx.fillStyle=bg;
     fogCtx.beginPath(); fogCtx.arc(bx,by,br,0,Math.PI*2); fogCtx.fill();
@@ -1575,7 +1584,7 @@ function resetFog(){
   fogCells=new Uint8Array(FOG_COLS*FOG_ROWS);
   fogLandTotal=landTiles.length; fogRevealedLand=0;
   lastReveal={x:S.px,y:S.py};
-  revealFog(S.px,S.py,400);
+  revealFog(S.px,S.py,560);
 }
 
 /* ---- resources scattered by biome ---- */
@@ -2917,7 +2926,7 @@ function update(dt){
   }
   // fog lifts where you walk
   if(Math.hypot(S.px-lastReveal.x,S.py-lastReveal.y)>40){
-    revealFog(S.px,S.py,360);
+    revealFog(S.px,S.py,520);
     lastReveal={x:S.px,y:S.py};
   }
   // hold action to keep gathering (keyboard E / gamepad A)
@@ -3011,27 +3020,41 @@ function drawHpBar(x,y,frac){
   }
 }
 function leafCluster(cx,cy,r,seed,base,mid,light){
-  /* overlapping round leaf masses: dark body, lit crown */
+  /* Painterly canopy: a deep shaded body, then ~150 individual
+     leaves batched by tone — dark in the south-east underside,
+     sunlit yellow-green on the north-west crown. */
   var puffs=[[0,0,1],[-0.62,0.18,0.68],[0.62,0.16,0.7],[-0.34,-0.42,0.66],[0.36,-0.44,0.64],[0,-0.62,0.58]];
-  ctx.fillStyle=base;
+  ctx.fillStyle="rgba(8,38,16,.45)";
+  puffs.forEach(function(p){ circ(cx+p[0]*r+3,cy+p[1]*r+r*0.2,p[2]*r); });
+  ctx.fillStyle=rgrad(cx-r*0.38,cy-r*0.46,r*1.65,[[0,light],[0.42,mid],[0.78,base],[1,"#1d5226"]]);
   puffs.forEach(function(p){ circ(cx+p[0]*r,cy+p[1]*r,p[2]*r); });
-  ctx.fillStyle=mid;
-  puffs.forEach(function(p){ circ(cx+p[0]*r-r*0.08,cy+p[1]*r-r*0.14,p[2]*r*0.82); });
-  ctx.fillStyle=light;
-  [[-0.3,-0.55,0.42],[0.28,-0.62,0.38],[-0.62,-0.18,0.34],[0.05,-0.3,0.4]].forEach(function(p){
-    circ(cx+p[0]*r,cy+p[1]*r,p[2]*r);
+  function rnd(n){ var x=Math.sin(seed*127.1+n*311.7)*43758.5453; return x-Math.floor(x); }
+  var tones=["rgba(16,66,26,.85)","rgba(34,104,40,.9)","rgba(58,142,52,.92)","rgba(96,182,70,.95)","rgba(168,220,110,.95)"];
+  var buckets=[[],[],[],[],[]];
+  for(var i=0;i<170;i++){
+    var dx=(rnd(i*3+1)*2-1)*r*1.12, dy=(rnd(i*3+2)*2-1)*r*0.86-r*0.12;
+    var q=(dx/(r*1.12))*(dx/(r*1.12))+(dy+r*0.12)/(r*0.9)*((dy+r*0.12)/(r*0.9));
+    if(q>1) continue;
+    var lit=0.5-(dx/r)*0.34-(dy/r)*0.42+(rnd(i*7+3)-0.5)*0.55;
+    var tone=lit<0.18?0:lit<0.38?1:lit<0.58?2:lit<0.8?3:4;
+    buckets[tone].push([cx+dx,cy+dy,2.6+rnd(i*5+4)*3.6,1.5+rnd(i*5+5)*1.9,rnd(i*9+6)*Math.PI]);
+  }
+  buckets.forEach(function(bucket,tone){
+    if(!bucket.length) return;
+    ctx.fillStyle=tones[tone];
+    ctx.beginPath();
+    bucket.forEach(function(L){
+      ctx.moveTo(L[0]+L[2],L[1]);
+      ctx.ellipse(L[0],L[1],L[2],L[3],L[4],0,Math.PI*2);
+    });
+    ctx.fill();
   });
-  /* leaf speckle */
-  ctx.fillStyle="rgba(255,255,220,.35)";
-  for(var i=0;i<14;i++){
-    var a=seed*3.1+i*2.4, d=r*(0.25+((i*37)%60)/100);
-    circ(cx+Math.cos(a)*d-r*0.12,cy+Math.sin(a)*d*0.8-r*0.3,2.1);
-  }
-  ctx.fillStyle="rgba(16,56,26,.35)";
-  for(var j=0;j<10;j++){
-    var a2=seed*5.3+j*2.9, d2=r*(0.4+((j*43)%55)/100);
-    circ(cx+Math.cos(a2)*d2,cy+Math.abs(Math.sin(a2))*d2*0.55+r*0.18,2.4);
-  }
+  /* rim light where the sun catches the crown */
+  ctx.strokeStyle="rgba(226,255,196,.55)"; ctx.lineWidth=2.6; ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.arc(cx-r*0.3,cy-r*0.42,r*0.62,Math.PI*1.02,Math.PI*1.62);
+  ctx.arc(cx+r*0.34,cy-r*0.46,r*0.55,Math.PI*1.1,Math.PI*1.58);
+  ctx.stroke();
 }
 function trunkPath(x,y,w,h,lean,colorDark,colorLight){
   ctx.fillStyle=vgrad(y-h,y,[[0,colorLight],[1,colorDark]]);
@@ -3058,7 +3081,7 @@ function drawTree(t,time){
   var shake=t.shake>0?Math.sin(time*70)*3*t.shake*3:0;
   var sway=Math.sin(time*0.9+t.seed*4)*1.6;
   ctx.save(); ctx.translate(t.x+shake,t.y); ctx.scale(t.s,t.s);
-  softShadow(6,3,42,11,0.3);
+  softShadow(20,7,56,13,0.34); softShadow(8,3,36,9.5,0.3);
   if(t.state==="gone"){
     ctx.fillStyle=vgrad(-16,0,[[0,"#a9743c"],[1,"#6e4520"]]);
     ctx.beginPath();
@@ -3094,6 +3117,25 @@ function drawTree(t,time){
       ctx.beginPath();
       ctx.moveTo(swayL-w*0.1,topY+5);
       ctx.quadraticCurveTo(-w*0.5+swayL,topY+17,-w*0.82+swayL,botY-8);
+      ctx.stroke();
+    });
+    /* needle strokes along each skirt */
+    ctx.lineCap="round";
+    layers.forEach(function(L,i){
+      var w=L[0], botY=L[1]+8, swayL=sway*(i+1)*0.35;
+      ctx.strokeStyle="rgba(150,220,160,.5)"; ctx.lineWidth=1.7;
+      ctx.beginPath();
+      for(var n=0;n<16;n++){
+        var nx=swayL-w+ (n/15)*w*2, ny=botY-6-Math.abs(n-7.5)*0.9;
+        ctx.moveTo(nx,ny); ctx.lineTo(nx-3.4,ny+6.5);
+      }
+      ctx.stroke();
+      ctx.strokeStyle="rgba(10,44,24,.55)";
+      ctx.beginPath();
+      for(var n2=0;n2<13;n2++){
+        var mx=swayL-w*0.86+(n2/12)*w*1.72, my=botY-1-Math.abs(n2-6)*0.8;
+        ctx.moveTo(mx,my); ctx.lineTo(mx+3,my+6);
+      }
       ctx.stroke();
     });
     ctx.fillStyle="#8a5a33"; ell(14,-46,3.4,5,0.3); ell(-18,-68,3,4.4,-0.3);
@@ -3145,10 +3187,12 @@ function drawTree(t,time){
     ctx.fillStyle="#75963a"; ell(sway-4,-80,52,14);
     ctx.fillStyle="#8cae3e"; ell(sway-8,-86,42,12);
     ctx.fillStyle="rgba(220,240,170,.5)"; ell(sway-18,-90,24,6.5);
-    ctx.fillStyle="rgba(60,84,26,.4)";
-    for(var ai=0;ai<12;ai++){
-      var aa=t.seed*4+ai*2.6;
-      circ(sway+Math.cos(aa)*44,-74+Math.abs(Math.sin(aa))*8,2.6);
+    for(var ai=0;ai<90;ai++){
+      var ar=Math.sin(t.seed*91+ai*47.3)*43758.5, af=ar-Math.floor(ar);
+      var ar2=Math.sin(t.seed*57+ai*89.1)*24634.6, af2=ar2-Math.floor(ar2);
+      var ax=sway+(af*2-1)*54, ay=-82+(af2*2-1)*10+Math.abs(af-0.5)*9;
+      ctx.fillStyle=ay<-86?"rgba(196,228,130,.9)":(ai%3?"rgba(104,142,52,.9)":"rgba(66,98,34,.9)");
+      ell(ax,ay,3.6,2.1,af*3);
     }
   }else{ /* oak */
     trunkPath(0,0,17,46,sway*0.4,"#64401f","#8a5f36");
@@ -3190,7 +3234,7 @@ function rockShape(w,h,seed){
 function drawRock(r){
   var shake=r.shake>0?Math.sin(performance.now()/14)*2.4*r.shake*3:0;
   ctx.save(); ctx.translate(r.x+shake,r.y); ctx.scale(r.s,r.s);
-  softShadow(5,3,40,10,0.3);
+  softShadow(15,6,48,11,0.34); softShadow(5,3,34,8.5,0.3);
   if(r.state==="gone"){
     [[-15,-4,13,7],[2,-6,15,8.5],[17,-3,10,5.5]].forEach(function(p,i){
       ctx.fillStyle=vgrad(p[1]-p[3],p[1]+p[3],[[0,"#b4b9be"],[1,"#7e858c"]]);
@@ -4018,6 +4062,146 @@ function drawNight(camX,camY,time){
     }
   }
 }
+
+/* Crisp ground detail drawn as vectors every frame at the display's
+   full resolution — grass blades, leaf litter, sand grain, rock
+   facets and water caustics stay sharp on retina screens instead of
+   being a stretched texture. Deterministic per tile, batched by tone. */
+function drawGroundDetail(camX,camY,time){
+  var i0=Math.floor(camX/TILE)-1, i1=Math.ceil((camX+VW)/TILE)+1;
+  var j0=Math.floor(camY/TILE)-1, j1=Math.ceil((camY+VH)/TILE)+1;
+  var density=VW>1150?0.62:1;
+  var blades=[[],[],[]], litter=[], grainDots=[], ripples=[], facets=[], caustics=[], petals=[[],[],[]], centres=[];
+  for(var j=j0;j<=j1;j++) for(var i=i0;i<=i1;i++){
+    var t=tileAt(i,j);
+    if(!t) continue;
+    var x=i*TILE, y=j*TILE, k, h1, h2;
+    if(t.level<0){
+      if(t.type==="water"){
+        for(k=0;k<3;k++){
+          h1=hash2(i*31+k*7,j*17+k*3,1201); h2=hash2(i*13+k*5,j*29+k,1207);
+          caustics.push([x+6+h1*34,y+8+h2*32,9+h1*10]);
+        }
+      }
+      continue;
+    }
+    if(t.type==="sand"){
+      for(k=0;k<15;k++){
+        h1=hash2(i*37+k,j*19+k*3,1213); h2=hash2(i*23+k*3,j*41+k,1217);
+        grainDots.push([x+3+h1*42,y+3+h2*42]);
+      }
+      if(hash2(i,j,1223)<0.75){
+        h1=hash2(i,j,1229);
+        ripples.push([x+4,y+10+h1*28]);
+      }
+      continue;
+    }
+    if(t.type==="stone"||t.type==="snow"){
+      for(k=0;k<3;k++){
+        h1=hash2(i*43+k*7,j*23+k,1231); h2=hash2(i*29+k,j*37+k*5,1237);
+        facets.push([x+5+h1*30,y+7+h2*30,8+h2*13]);
+      }
+      for(k=0;k<6;k++){
+        h1=hash2(i*47+k,j*31+k*3,1249); h2=hash2(i*53+k*3,j*43+k,1259);
+        grainDots.push([x+3+h1*42,y+3+h2*42]);
+      }
+      continue;
+    }
+    var count=Math.round((t.type==="forest"?24:t.type==="dry"?19:t.type==="swamp"?17:30)*density);
+    if(t.h<0.16) count=0; /* bare wet sand at the waterline */
+    else if(t.h<0.22) count=Math.round(count*0.3);
+    for(k=0;k<count;k++){
+      h1=hash2(i*59+k*3,j*61+k,1277); h2=hash2(i*67+k,j*71+k*7,1283);
+      var tall=(t.type==="swamp"?9:6.5)+h2*6;
+      blades[k%3].push([x+3+h1*42,y+7+h2*39,(h1-0.5)*6,tall]);
+    }
+    for(k=0;k<7;k++){
+      h1=hash2(i*73+k*5,j*79+k,1289); h2=hash2(i*83+k,j*89+k*3,1291);
+      litter.push([x+4+h1*40,y+4+h2*40,h1*3.1]);
+    }
+    if((t.type==="meadow"||t.type==="grass") && hash2(i,j,1297)<0.26){
+      var cols=hash2(i,j,1301);
+      for(k=0;k<3;k++){
+        h1=hash2(i*97+k*7,j*101+k,1303); h2=hash2(i*103+k,j*107+k*5,1307);
+        var fx=x+8+h1*32, fy=y+10+h2*28;
+        petals[Math.floor(cols*3)%3].push([fx,fy]);
+        centres.push([fx,fy]);
+      }
+    }
+  }
+  ctx.lineCap="round";
+  var bladeTones=["rgba(24,92,36,.62)","rgba(52,140,48,.66)","rgba(116,196,84,.62)"];
+  blades.forEach(function(list,tone){
+    if(!list.length) return;
+    ctx.strokeStyle=bladeTones[tone]; ctx.lineWidth=1.6;
+    ctx.beginPath();
+    list.forEach(function(b){
+      ctx.moveTo(b[0],b[1]);
+      ctx.quadraticCurveTo(b[0]+b[2]*0.4,b[1]-b[3]*0.6,b[0]+b[2],b[1]-b[3]);
+    });
+    ctx.stroke();
+  });
+  if(litter.length){
+    ctx.fillStyle="rgba(94,110,44,.5)";
+    ctx.beginPath();
+    litter.forEach(function(d){ ctx.moveTo(d[0]+3,d[1]); ctx.ellipse(d[0],d[1],3,1.7,d[2],0,Math.PI*2); });
+    ctx.fill();
+  }
+  if(grainDots.length){
+    ctx.fillStyle="rgba(255,252,238,.75)";
+    ctx.beginPath();
+    grainDots.forEach(function(d){ ctx.moveTo(d[0]+1.25,d[1]); ctx.arc(d[0],d[1],1.25,0,Math.PI*2); });
+    ctx.fill();
+  }
+  if(ripples.length){
+    ctx.strokeStyle="rgba(190,158,96,.55)"; ctx.lineWidth=1.9;
+    ctx.beginPath();
+    ripples.forEach(function(r){
+      ctx.moveTo(r[0],r[1]);
+      ctx.quadraticCurveTo(r[0]+20,r[1]-5.5,r[0]+40,r[1]);
+    });
+    ctx.stroke();
+  }
+  if(facets.length){
+    ctx.strokeStyle="rgba(58,64,72,.5)"; ctx.lineWidth=1.9;
+    ctx.beginPath();
+    facets.forEach(function(f){
+      ctx.moveTo(f[0],f[1]);
+      ctx.lineTo(f[0]+f[2]*0.6,f[1]+4);
+      ctx.lineTo(f[0]+f[2],f[1]+10);
+    });
+    ctx.stroke();
+  }
+  if(caustics.length){
+    var ca=0.2+0.1*Math.sin(time*1.7);
+    ctx.strokeStyle="rgba(225,248,255,"+ca+")"; ctx.lineWidth=2.1;
+    ctx.beginPath();
+    caustics.forEach(function(c){
+      ctx.moveTo(c[0]-c[2]*0.5,c[1]);
+      ctx.quadraticCurveTo(c[0],c[1]-4.6,c[0]+c[2]*0.5,c[1]);
+    });
+    ctx.stroke();
+  }
+  var petalCols=["#ff9fbc","#ffd166","#ffffff"];
+  petals.forEach(function(list,ci){
+    if(!list.length) return;
+    ctx.fillStyle=petalCols[ci];
+    ctx.beginPath();
+    list.forEach(function(f){
+      for(var q=0;q<5;q++){
+        var a=q/5*Math.PI*2, px=f[0]+Math.cos(a)*3.1, py=f[1]+Math.sin(a)*3.1;
+        ctx.moveTo(px+2.5,py); ctx.arc(px,py,2.5,0,Math.PI*2);
+      }
+    });
+    ctx.fill();
+  });
+  if(centres.length){
+    ctx.fillStyle="#f2a541";
+    ctx.beginPath();
+    centres.forEach(function(f){ ctx.moveTo(f[0]+2,f[1]); ctx.arc(f[0],f[1],2,0,Math.PI*2); });
+    ctx.fill();
+  }
+}
 function render(time){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.imageSmoothingEnabled=true;
@@ -4031,9 +4215,9 @@ function render(time){
   /* open sea: a deep gradient with slow-moving light patches,
      stretching past the island in every direction */
   var seaGrad=ctx.createLinearGradient(0,0,VW*0.35,VH);
-  seaGrad.addColorStop(0,"#2c639c");
-  seaGrad.addColorStop(0.55,"#25598e");
-  seaGrad.addColorStop(1,"#1e4c7c");
+  seaGrad.addColorStop(0,"#1d6aa8");
+  seaGrad.addColorStop(0.55,"#155487");
+  seaGrad.addColorStop(1,"#0e4069");
   ctx.fillStyle=seaGrad; ctx.fillRect(0,0,VW,VH);
   ctx.save(); ctx.translate(-camX,-camY);
   var cell=300;
@@ -4078,9 +4262,10 @@ function render(time){
     ctx.quadraticCurveTo(wx-3,wy-4.4,wx+4,wy);
     ctx.quadraticCurveTo(wx+9,wy+3,wx+14,wy-0.6);
     ctx.stroke();
-    if(Math.sin(time*2.1+ph*3)>0.93)
+    if(Math.sin(time*2.1+ph*3)>0.82)
       sparkle(wx+16,wy-8,5,"255,255,255",0.75);
   }
+  drawGroundDetail(camX,camY,time);
   /* fishing spots: widening elliptical ripples + a fish shadow */
   fishSpots.forEach(function(f){
     if(f.x<camX-90||f.x>camX+VW+90||f.y<camY-90||f.y>camY+VH+90) return;
@@ -4227,13 +4412,13 @@ function render(time){
   var dark=darkness();
   if(dark<0.6){
     var sun=ctx.createLinearGradient(0,0,VW*0.4,VH);
-    sun.addColorStop(0,"rgba(255,222,160,"+(0.13*(1-dark/0.62))+")");
+    sun.addColorStop(0,"rgba(255,222,160,"+(0.22*(1-dark/0.62))+")");
     sun.addColorStop(0.55,"rgba(255,222,160,0)");
     ctx.fillStyle=sun; ctx.fillRect(0,0,VW,VH);
   }
   var vg=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*0.42,VW/2,VH/2,Math.max(VW,VH)*0.78);
   vg.addColorStop(0,"rgba(12,34,44,0)");
-  vg.addColorStop(1,"rgba(12,34,44,0.2)");
+  vg.addColorStop(1,"rgba(8,28,40,0.3)");
   ctx.fillStyle=vg; ctx.fillRect(0,0,VW,VH);
   drawNight(camX,camY,time);
   // sea-mist event: the whole view whites out a little
