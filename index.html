@@ -719,8 +719,13 @@ document.getElementById("craftTitle").innerHTML = icon("hammer",20) + "製造";
    value noise — irregular coastline, biome patches (forest / meadow /
    dry savanna / swamp), ridged mountain ranges with snow, ponds.
    Nothing is laid out in neat zones; where things are is discovered. */
-var TILE = 48, COLS = 96, ROWS = 64;
-var WORLD = { w: COLS * TILE, h: ROWS * TILE };
+var TILE = 48, COLS = 96, ROWS = 64; /* the island itself, unchanged */
+var ISLAND = { w: COLS * TILE, h: ROWS * TILE };
+/* The map around it: 4.5x in each direction, so about 20x the area.
+   The island sits in the map's top-left corner; the rest is open
+   sea to sail across (and, later, to fill with new places). */
+var MAP_COLS = 432, MAP_ROWS = 288;
+var WORLD = { w: MAP_COLS * TILE, h: MAP_ROWS * TILE };
 function mulberry(seed){ return function(){ seed|=0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed>>>15, 1|seed); t = t + Math.imul(t ^ t>>>7, 61|t) ^ t; return ((t ^ t>>>14)>>>0)/4294967296; }; }
 function hash2(x,y,seed){
   var h = Math.imul(x|0,374761393) + Math.imul(y|0,668265263) + Math.imul(seed|0,1442695041);
@@ -810,8 +815,8 @@ var landTiles = tiles.filter(function(t){ return t.level>=0; });
 var beachTiles = tiles.filter(function(t){ return t.type==="sand"; });
 
 /* ---- camp + dock: found on the south coast, not placed by hand ---- */
-var CAMP = { x: WORLD.w/2, y: WORLD.h/2 };
-var DOCK = { x: WORLD.w/2, y0: WORLD.h-200, y1: WORLD.h-60, w: 56 };
+var CAMP = { x: ISLAND.w/2, y: ISLAND.h/2 };
+var DOCK = { x: ISLAND.w/2, y0: ISLAND.h-200, y1: ISLAND.h-60, w: 56 };
 (function placeCampAndDock(){
   var best=null, bestScore=-1e9;
   for(var i=10;i<COLS-10;i++) for(var j=ROWS-18;j<ROWS-4;j++){
@@ -1026,12 +1031,13 @@ var minimapCanvas=document.createElement("canvas");
   });
 })();
 
-/* ---- fog of war: the island is unknown until walked ---- */
-var FOG_COLS=COLS, FOG_ROWS=ROWS;
+/* ---- fog of war: the map is unknown until walked / sailed ---- */
+var FOG_COLS=MAP_COLS, FOG_ROWS=MAP_ROWS;
 var fogCanvas=document.createElement("canvas");
-fogCanvas.width=COLS*4; fogCanvas.height=ROWS*4;
+fogCanvas.width=MAP_COLS*4; fogCanvas.height=MAP_ROWS*4;
 var fogCtx=fogCanvas.getContext("2d");
 var fogCells=null, fogLandTotal=0, fogRevealedLand=0, lastReveal={x:-9999,y:-9999};
+var fogDirty=true; /* minimap's tinted fog copy needs a refresh */
 var fogEdgeMask=document.createElement("canvas");
 fogEdgeMask.width=fogCanvas.width; fogEdgeMask.height=fogCanvas.height;
 (function(){
@@ -1039,12 +1045,13 @@ fogEdgeMask.width=fogCanvas.width; fogEdgeMask.height=fogCanvas.height;
   var img=mg.createImageData(fogEdgeMask.width,fogEdgeMask.height);
   for(var y=0;y<fogEdgeMask.height;y++) for(var x=0;x<fogEdgeMask.width;x++){
     var d=Math.min(x,y,fogEdgeMask.width-1-x,fogEdgeMask.height-1-y);
-    var a=clampN(d/30,0,1);
+    var a=clampN(d/6,0,1);
     img.data[(y*fogEdgeMask.width+x)*4+3]=Math.round(255*a*a*(3-2*a));
   }
   mg.putImageData(img,0,0);
 })();
 function revealFog(x,y,r){
+  fogDirty=true;
   var sc=fogCanvas.width/WORLD.w;
   var fx=x*sc, fy=y*sc, fr=r*sc;
   var g=fogCtx.createRadialGradient(fx,fy,fr*0.32,fx,fy,fr);
@@ -1073,7 +1080,7 @@ function resetFog(){
   fogCtx.fillStyle="rgba(206,224,232,0.86)";
   fogCtx.fillRect(0,0,fogCanvas.width,fogCanvas.height);
   var frnd=mulberry(777);
-  for(var i=0;i<150;i++){
+  for(var i=0;i<900;i++){
     var bx=frnd()*fogCanvas.width, by=frnd()*fogCanvas.height, br=14+frnd()*52;
     var bg=fogCtx.createRadialGradient(bx,by,0,bx,by,br);
     var tone=frnd()>0.5?"255,255,255":"160,190,205";
@@ -1878,6 +1885,8 @@ function pollGamepad(dt){
 /* ================= Canvas rendering ================= */
 var canvas=$("game"), ctx=canvas.getContext("2d");
 var mm=$("minimap"), mmx=mm.getContext("2d");
+var minimapFogCanvas=document.createElement("canvas");
+minimapFogCanvas.width=mm.width; minimapFogCanvas.height=mm.height;
 var VW=0, VH=0, DPR=1;
 var forcedLandscape=false;
 var lastViewportKey="";
@@ -1991,7 +2000,7 @@ if(window.matchMedia){
 }
 
 function zoneName(){
-  return (S.px<-160||S.py<-160||S.px>WORLD.w+160||S.py>WORLD.h+160) ? "未知海域" : "未知小島";
+  return (S.px<-160||S.py<-160||S.px>ISLAND.w+160||S.py>ISLAND.h+160) ? "未知海域" : "未知小島";
 }
 function walkable(x,y){
   if(Math.abs(x-DOCK.x)<DOCK.w/2 && y>DOCK.y0-14 && y<DOCK.y1) return true;
@@ -2498,8 +2507,12 @@ function render(time){
     ctx.fillRect(ox+TILE-1,oy,1,TILE);
     ctx.fillRect(ox,oy+TILE-1,TILE,1);
   }
-  // block terrain
-  ctx.drawImage(terrainCanvas,0,0,WORLD.w,WORLD.h);
+  // block terrain: the island in the map's top-left corner,
+  // drawing only the slice on screen
+  var tx0=Math.max(0,Math.floor(camX)), ty0=Math.max(0,Math.floor(camY));
+  var tx1=Math.min(ISLAND.w,Math.ceil(camX+VW)), ty1=Math.min(ISLAND.h,Math.ceil(camY+VH));
+  if(tx1>tx0 && ty1>ty0)
+    ctx.drawImage(terrainCanvas,tx0/2,ty0/2,(tx1-tx0)/2,(ty1-ty0)/2,tx0,ty0,tx1-tx0,ty1-ty0);
   // animated pixel waves on visible water + fishing ripples
   ctx.fillStyle="rgba(255,255,255,.4)";
   for(var j=tj0;j<=tj1;j++) for(var i=ti0;i<=ti1;i++){
@@ -2577,8 +2590,11 @@ function render(time){
     ctx.fillStyle="rgba(255,255,255,.34)";
     ctx.fillRect(cxp,cyp,230,44); ctx.fillRect(cxp+50,cyp-26,140,30); ctx.fillRect(cxp+76,cyp+40,150,28);
   }
-  // fog over the unexplored island (lifts permanently where you walk)
-  ctx.drawImage(fogCanvas,0,0,WORLD.w,WORLD.h);
+  // fog over the unexplored map (lifts permanently where you go)
+  var fx0=Math.max(0,Math.floor(camX)), fy0=Math.max(0,Math.floor(camY));
+  var fx1=Math.min(WORLD.w,Math.ceil(camX+VW)), fy1=Math.min(WORLD.h,Math.ceil(camY+VH));
+  if(fx1>fx0 && fy1>fy0)
+    ctx.drawImage(fogCanvas,fx0/12,fy0/12,(fx1-fx0)/12,(fy1-fy0)/12,fx0,fy0,fx1-fx0,fy1-fy0);
   // mouse click marker (above the fog)
   if(mouseTarget && S.started){
     var mpulse=1+Math.sin(time*6)*0.14;
@@ -2619,25 +2635,36 @@ function drawMinimap(){
   var w=mm.width,h=mm.height;
   mmx.imageSmoothingEnabled=false;
   mmx.clearRect(0,0,w,h);
-  mmx.drawImage(minimapCanvas,0,0,w,h);
+  mmx.fillStyle="#2b5ea7"; mmx.fillRect(0,0,w,h);
+  /* the island, in the top-left corner of the map */
+  mmx.drawImage(minimapCanvas,0,0,w*ISLAND.w/WORLD.w,h*ISLAND.h/WORLD.h);
   var sx=w/WORLD.w, sy=h/WORLD.h;
   mmx.fillStyle="#8a5a33";
-  mmx.fillRect((DOCK.x-10)*sx,DOCK.y0*sy,20*sx,(DOCK.y1-DOCK.y0)*sy);
+  mmx.fillRect((DOCK.x-10)*sx,DOCK.y0*sy,Math.max(2,20*sx),Math.max(3,(DOCK.y1-DOCK.y0)*sy));
   if(S.boatBuilt){ mmx.fillStyle="#1565a0"; mmx.fillRect(clampN(S.boatX*sx,4.5,w-4.5)-4.5,clampN(S.boatY*sy,4.5,h-4.5)-4.5,9,9); }
-  // fog over everywhere you have not been yet
+  // fog over everywhere you have not been yet: a dark-tinted copy
+  // of the fog, refreshed only when new ground is revealed
   if(fogCells){
-    var cw=w/FOG_COLS, ch=h/FOG_ROWS;
-    mmx.fillStyle="rgba(34,54,68,0.92)";
-    for(var j=0;j<FOG_ROWS;j++) for(var i=0;i<FOG_COLS;i++){
-      if(!fogCells[j*FOG_COLS+i]) mmx.fillRect(i*cw-0.5,j*ch-0.5,cw+1,ch+1);
+    if(fogDirty){
+      fogDirty=false;
+      var fg=minimapFogCanvas.getContext("2d");
+      fg.globalCompositeOperation="source-over";
+      fg.clearRect(0,0,w,h);
+      fg.drawImage(fogCanvas,0,0,w,h);
+      fg.globalCompositeOperation="source-in";
+      fg.fillStyle="rgba(34,54,68,0.8)";
+      fg.fillRect(0,0,w,h);
+      fg.globalCompositeOperation="source-over";
     }
-    mmx.fillStyle="rgba(200,226,238,0.75)";
-    mmx.font="900 11px 'Noto Sans TC',sans-serif"; mmx.textAlign="center";
-    for(var j2=0;j2<FOG_ROWS;j2++) for(var i2=0;i2<FOG_COLS;i2++){
-      if(!fogCells[j2*FOG_COLS+i2] && hash2(i2,j2,1234)<0.045){
-        var t=tileAt(i2,j2);
-        if(t && t.level>=0) mmx.fillText("?",(i2+0.5)*cw,(j2+0.5)*ch+4);
-      }
+    mmx.drawImage(minimapFogCanvas,0,0,w,h);
+    /* island coastline silhouette through the fog, top-left */
+    if(typeof landOutline!=="undefined" && landOutline){
+      mmx.strokeStyle="rgba(255,243,214,0.6)"; mmx.lineWidth=1.4;
+      mmx.beginPath();
+      landOutline.forEach(function(sg){
+        mmx.moveTo(sg[0]*sx,sg[1]*sy); mmx.lineTo(sg[2]*sx,sg[3]*sy);
+      });
+      mmx.stroke();
     }
   }
   // found mystery marks stay on the map; unfound ones stay unknown
@@ -2689,7 +2716,7 @@ var landOutline=[];
     n=tileAt(t.i-1,t.j); if(!n||n.level<0) landOutline.push([x,y,x,y+TILE]);
     n=tileAt(t.i+1,t.j); if(!n||n.level<0) landOutline.push([x+TILE,y,x+TILE,y+TILE]);
   });
-  $("mapSize").textContent="陸地約 "+(maxI-minI+1)+" × "+(maxJ-minJ+1)+" 格 · 海域無邊際";
+  $("mapSize").textContent="地圖 "+MAP_COLS+" × "+MAP_ROWS+" 格 · 陸地約 "+(maxI-minI+1)+" × "+(maxJ-minJ+1)+" 格";
 })();
 /* dark-tinted copy of the fog, refreshed each time the map opens
    (the game is paused while it is open, so the fog cannot change) */
@@ -2706,7 +2733,7 @@ function updateMapFog(){
   g.globalCompositeOperation="source-over";
 }
 function mapBounds(){
-  var mx=WORLD.w*0.13, my=WORLD.h*0.15;
+  var mx=TILE*3, my=TILE*3;
   return {
     x0:Math.min(-mx,S.px-760), x1:Math.max(WORLD.w+mx,S.px+760),
     y0:Math.min(-my,S.py-760), y1:Math.max(WORLD.h+my,S.py+760)
@@ -2868,9 +2895,13 @@ function drawBigMap(time){
       g.fillRect(SX(oi*TILE),SY(oj*TILE),TILE*sc+1,TILE*sc+1);
     }
   }
-  /* island terrain, fogged where unexplored, coastline over the fog */
-  g.drawImage(terrainCanvas,SX(0),SY(0),WORLD.w*sc,WORLD.h*sc);
+  /* island terrain in the top-left corner, fog over the whole
+     unexplored map, coastline over the fog */
+  g.drawImage(terrainCanvas,SX(0),SY(0),ISLAND.w*sc,ISLAND.h*sc);
   g.drawImage(mapFogCanvas,SX(0),SY(0),WORLD.w*sc,WORLD.h*sc);
+  /* the edge of the known map */
+  g.strokeStyle="rgba(255,255,255,0.5)"; g.lineWidth=2;
+  g.strokeRect(SX(0),SY(0),WORLD.w*sc,WORLD.h*sc);
   g.strokeStyle="rgba(52,38,16,0.62)";
   g.lineWidth=clampN(sc*7,1.2,3);
   g.beginPath();
