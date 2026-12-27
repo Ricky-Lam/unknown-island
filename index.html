@@ -55,7 +55,8 @@
      Only the scrollable panel / sheets keep vertical panning (pan-y still
      excludes pinch-zoom and double-tap zoom). */
   #stage, #stage * { touch-action: none; }
-  #panel, #panel *, .sheet, .sheet * { touch-action: pan-y; overscroll-behavior: contain; }
+  #stage #panel, #stage #panel *, #stage .sheet, #stage .sheet * { touch-action: pan-y; overscroll-behavior: contain; }
+  #stage #hotwireOverlay .sheet, #stage #hotwireOverlay .sheet * { touch-action: none; }
   html:fullscreen, html:-webkit-full-screen,
   body:fullscreen, body:-webkit-full-screen { background: #2b5ea7; }
   button { font-family: inherit; cursor: pointer; }
@@ -791,14 +792,10 @@
   @media (prefers-reduced-motion: reduce) {
     .iconBtn, .recipe, .bigBtn { transition: none; }
   }
-  /* ===== Money / wanted / trade / guns ===== */
+  /* ===== Money / trade / guns ===== */
   #coinRow { display:flex; align-items:center; gap:7px; margin-top:7px; font-weight:900; font-size:13.5px; color:#7a5410; }
   #coinRow svg { width:18px; height:18px; color:#d99a16; }
   #coinAmt { font-variant-numeric:tabular-nums; }
-  #wantedStars { margin-left:auto; display:none; gap:1px; color:#c0392b; }
-  #wantedStars.show { display:inline-flex; }
-  #wantedStars svg { width:16px; height:16px; }
-  #wantedStars .off { color:rgba(120,90,60,.28); }
   #completionRow { display:flex; align-items:center; gap:7px; margin-top:6px; font-weight:900; font-size:12.5px; color:#2c5a3c; }
   #completionLabel { white-space:nowrap; letter-spacing:.04em; }
   #completionBar { flex:1; height:8px; min-width:44px; border-radius:999px; background:rgba(70,95,70,.22); overflow:hidden; box-shadow:inset 0 1px 3px rgba(40,60,40,.32); }
@@ -876,19 +873,53 @@
   .contractBody { font-weight:700; font-size:14.5px; color:#4a3410; margin:4px 0 9px; line-height:1.55; }
   .contractBtns { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
   .contractHint { font-weight:800; font-size:13px; color:#6b5a3e; }
-  #journalOverlay { z-index:28; }
-  .skillRow { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-weight:900; font-size:14px; color:#33473a; }
-  .skillRow .skName { flex:0 0 74px; }
-  .skillRow .skBar { flex:1; height:10px; border-radius:999px; background:rgba(70,95,70,.2); overflow:hidden; box-shadow:inset 0 1px 3px rgba(40,60,40,.3); }
+  /* Journal: compact and wide instead of tall — skills in two
+     columns, stats five across, milestones three across, so the
+     lower rows are on screen instead of cut off at the edge.
+     max-height:100% of the overlay (not dvh) keeps the sheet
+     inside the visible area even when the host chrome shrinks it. */
+  #journalOverlay { z-index:28; padding:10px; }
+  .sheet.journalSheet {
+    width:min(800px,100%); max-height:100%; padding:13px 18px 14px;
+    overflow-y:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin;
+    container-type:inline-size;
+  }
+  .journalSheet .shopHead { gap:8px; margin-bottom:2px; }
+  .journalSheet .shopHead h2 { font-size:20px; }
+  .journalSheet .shopHead h2 svg { width:22px; height:22px; }
+  .journalSheet .shopCoins { padding:3px 11px; font-size:13px; }
+  .journalSheet .bagClose { width:38px; height:38px; }
+  .journalSheet .shopSub { font-size:12.5px; margin:2px 0 8px; }
+  .journalSheet .shopCol h3 { font-size:13.5px; margin:0 0 5px; }
+  .skillGrid { display:grid; grid-template-columns:1fr 1fr; gap:5px 24px; }
+  .skillRow { display:flex; align-items:center; gap:8px; font-weight:900; font-size:13px; color:#33473a; }
+  .skillRow .skName { flex:0 0 40px; }
+  .skillRow .skBar { flex:1; min-width:0; height:8px; border-radius:999px; background:rgba(70,95,70,.2); overflow:hidden; box-shadow:inset 0 1px 3px rgba(40,60,40,.3); }
   .skillRow .skBar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#7ed957,#2e9e5b); }
-  .skillRow .skLv { flex:0 0 52px; text-align:right; font-variant-numeric:tabular-nums; }
-  .statGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:9px; margin:12px 0; }
-  .statCell { background:rgba(255,255,255,.78); border:1px solid rgba(130,105,60,.18); border-radius:16px; padding:10px 13px; }
-  .statCell .stName { font-size:12px; font-weight:900; color:#6b5a3e; letter-spacing:.06em; }
-  .statCell .stVal { font-size:19px; font-weight:900; color:#1d4630; font-variant-numeric:tabular-nums; }
-  .mileRow { display:flex; gap:9px; align-items:center; padding:7px 4px; font-weight:800; font-size:14px; color:#8a7a5c; border-bottom:1px dashed rgba(130,105,60,.22); }
+  .skillRow .skLv { flex:0 0 44px; text-align:right; font-variant-numeric:tabular-nums; }
+  .statGrid { display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin:10px 0; }
+  .statCell { background:rgba(255,255,255,.78); border:1px solid rgba(130,105,60,.18); border-radius:13px; padding:7px 10px; min-width:0; }
+  .statCell.wide { grid-column:span 2; }
+  .statCell .stName { font-size:11px; font-weight:900; color:#6b5a3e; letter-spacing:.06em; }
+  .statCell .stVal { font-size:16px; line-height:1.3; font-weight:900; color:#1d4630; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .mileGrid { display:grid; grid-template-columns:repeat(3,1fr); gap:0 18px; }
+  .mileRow { display:flex; gap:6px; align-items:center; padding:4.5px 2px; font-weight:800; font-size:12.5px; color:#8a7a5c; border-bottom:1px dashed rgba(130,105,60,.22); min-width:0; }
   .mileRow.done { color:#2c5a3c; }
   .mileRow .mileReward { margin-left:auto; color:#a8730f; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  /* Narrow sheet (small landscape phone): milestones two across
+     so each row stays on one line instead of wrapping. */
+  @container (max-width: 640px) {
+    .mileGrid { grid-template-columns:repeat(2,1fr); }
+  }
+  .journalSheet .contractCard { margin-top:10px; padding:10px 14px; }
+  .journalSheet .contractBody { font-size:13px; margin:2px 0 7px; }
+  @media (max-width: 640px) {
+    body:not(.force-landscape) .sheet.journalSheet { padding:12px 14px; }
+    body:not(.force-landscape) .skillGrid { grid-template-columns:1fr; gap:6px; }
+    body:not(.force-landscape) .statGrid { grid-template-columns:repeat(3,1fr); }
+    body:not(.force-landscape) .statCell.wide { grid-column:span 3; }
+    body:not(.force-landscape) .mileGrid { grid-template-columns:1fr; }
+  }
   @media (max-width: 640px) {
     .shopCols { grid-template-columns:1fr; gap:6px; }
     .shopHead h2 { font-size:20px; }
@@ -988,7 +1019,7 @@
     <div class="bar"><i id="xpFill"></i></div>
     <div class="barLabel"><span>體力</span><span id="enText">100</span></div>
     <div class="bar"><i id="enFill"></i></div>
-    <div id="coinRow"><span id="coinIco"></span><span id="coinAmt">0</span><span id="wantedStars" aria-label="通緝等級"></span></div>
+    <div id="coinRow"><span id="coinIco"></span><span id="coinAmt">0</span></div>
     <div id="completionRow" aria-label="整體完成百分比">
       <span id="completionLabel">完成度</span>
       <span id="completionBar"><i id="completionFill"></i></span>
@@ -1038,7 +1069,7 @@
 
 <!-- Journal: skills, milestones, businesses, save code -->
 <div class="overlay" id="journalOverlay" hidden>
-  <div class="sheet shopSheet" role="dialog" aria-modal="true" aria-label="旅程記錄">
+  <div class="sheet shopSheet journalSheet" role="dialog" aria-modal="true" aria-label="旅程記錄">
     <div class="shopHead">
       <h2 id="journalTitle"></h2>
       <span class="shopCoins" id="journalCoins"></span>
@@ -1049,7 +1080,7 @@
     <div class="contractCard" style="margin-top:14px">
       <div class="contractTitle">存檔碼</div>
       <div class="contractBody">複製存檔碼保存進度；下次貼上再撳「讀取」就可以繼續玩。</div>
-      <textarea id="saveCode" rows="3" aria-label="存檔碼"
+      <textarea id="saveCode" rows="2" aria-label="存檔碼"
         style="width:100%;border-radius:12px;border:1px solid rgba(130,105,60,.35);padding:9px 11px;font-size:12px;font-family:monospace;resize:vertical;background:rgba(255,255,255,.85)"></textarea>
       <div class="contractBtns" style="margin-top:9px">
         <button class="shopBtn" type="button" id="saveExport">產生存檔碼</button>
@@ -1080,7 +1111,7 @@
 <div class="overlay" id="hotwireOverlay" hidden>
   <div class="sheet hotwireSheet" id="hotwireSheet" role="dialog" aria-modal="true" aria-label="撬車小遊戲">
     <div class="hwHead"><h2 id="hotwireTitle">撬車</h2><span class="hwDiff" id="hotwireDiff"></span></div>
-    <p class="hwSub">指針入到<b>綠色區</b>嗰陣撳掣，兩下搞掂。撳錯兩次會響警報，警察會嚟。</p>
+    <p class="hwSub">指針入到<b>綠色區</b>嗰陣撳掣，兩下搞掂。撳錯兩次會響警報，撬車失敗。</p>
     <div class="hwStages"><span id="hwStage1">1 · 撬鎖</span><span class="hwArrow">→</span><span id="hwStage2">2 · 接線</span></div>
     <div class="hwBar" id="hotwireBar"><div class="hwZone" id="hotwireZone"></div><div class="hwNeedle" id="hotwireNeedle"></div></div>
     <p class="hwMsg" id="hotwireMsg" role="status"></p>
@@ -1201,7 +1232,6 @@ var ICONS = {
   armor: '<path d="M8 3h8l3 4-2 3v11H7V10L5 7z"/><path d="M12 7v13M7 14h10"/>',
   car: '<path d="M4 16l1.6-6A2 2 0 0 1 7.5 8.5h9A2 2 0 0 1 18.4 10L20 16"/><path d="M3 16h18v4h-2.5M3 20h2.5M8.5 20h7"/><circle cx="7" cy="20" r="1.8"/><circle cx="17" cy="20" r="1.8"/><path d="M12 8.5V16M5.6 13h12.8"/>',
   sail: '<path d="M12 3v13"/><path d="M12 3l7 10h-7z"/><path d="M12 6L6 14h6z"/><path d="M3 18h18l-2.4 3.4H5.6z"/>',
-  star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="currentColor" stroke="none"/>',
   shop: '<path d="M4 9l1.2-5h13.6L20 9"/><path d="M4 9a2.8 2.8 0 0 0 5.3 0 2.8 2.8 0 0 0 5.4 0 2.8 2.8 0 0 0 5.3 0"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M9.5 20v-5h5v5"/>',
   gamepad: '<path d="M7 8h10a5 5 0 0 1 4.9 6.2l-.7 2.6a3 3 0 0 1-5.3 1.4L14.6 16H9.4l-1.3 2.2a3 3 0 0 1-5.3-1.4l-.7-2.6A5 5 0 0 1 7 8z"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="15.8" cy="11.6" r=".9" fill="currentColor"/><circle cx="18" cy="14" r=".9" fill="currentColor"/>'
 };
@@ -1374,7 +1404,7 @@ var DOCK = { x: ISLAND.w/2, y0: ISLAND.h-200, y1: ISLAND.h-60, w: 56 };
 /* ================= Beyond the island: port, city, bridge town =================
    The world grows in stages. Sail east to a port town and trade what
    the island gives you for copper and iron gear; sail further south
-   to a modern city with cars, guns and police; then drive the sea
+   to a modern city with cars and guns; then drive the sea
    bridge east to a second town that pays premium prices. */
 var PLACES=[
   { id:"port", name:"海風港", kind:"port", cx:8200, cy:4300, rx:1550, ry:980, seed:3.1 },
@@ -1553,8 +1583,8 @@ addBuilding(8620,3660,280,200,"inn","海風旅館","#f2e0bc","#6a7d4a","旅館")
 addBuilding(9250,4700,270,195,"house","","#eee0c0","#96683a","");
 addBuilding(7450,4980,260,185,"house","","#f4e6cc","#7d8c5a","");
 addBuilding(8350,5000,280,195,"house","","#eeddbe","#a85f3d","");
-/* -- 臨海市: towers, police station, gun shop, car dealer, shops -- */
-addBuilding(11100,8620,360,330,"police","警局","#c8d2dc","#33506e","警局");
+/* -- 臨海市: towers, city hall, gun shop, car dealer, shops -- */
+addBuilding(11100,8620,360,330,"tower","市政大樓","#c8d2dc","#4a6a8a","市政大樓");
 addBuilding(12520,8620,340,300,"gunshop","槍械店","#d8cfc0","#4a3c30","槍械店");
 addBuilding(12520,9780,430,260,"dealer","車行","#cfd8de","#2e6e8c","車行");
 addBuilding(11100,9780,320,280,"store","便利店","#e4ecda","#3f8c5a","便利店");
@@ -1629,7 +1659,7 @@ var LAMPS=[];
     addBuilding(pl.cx-420,pl.cy-190,340,pl.kind==="city"?300:225,"shop",ex.shop,"#f2e3c2",ex.roof,ex.sign);
     addBuilding(pl.cx+460,pl.cy+330,320,pl.kind==="city"?290:215,"shop","雜貨舖","#f6e8c8","#3f8c5a","雜貨");
     if(pl.kind==="city"){
-      addBuilding(pl.cx+460,pl.cy-190,360,330,"police","警局","#c8d2dc","#33506e","警局");
+      addBuilding(pl.cx+460,pl.cy-190,360,330,"tower","市政大樓","#c8d2dc","#4a6a8a","市政大樓");
       addBuilding(pl.cx-460,pl.cy+330,330,300,"gunshop","槍械店","#d8cfc0","#4a3c30","槍械店");
     }
     var spots=[[-0.62,-0.34],[-0.2,-0.42],[0.24,-0.4],[0.64,-0.3],[-0.66,0.3],[-0.24,0.44],[0.2,0.46],[0.66,0.34],[-0.42,-0.62],[0.44,-0.64],[-0.44,0.66],[0.46,0.68]];
@@ -1707,8 +1737,7 @@ var CACHE_DEFS=[];
     CACHE_DEFS.push({x:(t.i+0.5)*TILE,y:(t.j+0.5)*TILE,place:"island",tier:1});
   });
 })();
-/* people: traders stand at their shops; everyone else wanders,
-   patrols, or (when you are wanted) comes for you */
+/* people: traders stand at their shops; everyone else wanders */
 var NPC_DEFS=[
   {role:"trader",shop:"fish",name:"魚販阿海",x:7620,y:4140,place:"port",shirt:"#3f7d8c",hat:"#e8c87a"},
   {role:"trader",shop:"general",name:"雜貨阿珍",x:8380,y:4140,place:"port",shirt:"#c85a8c",hat:"#f2e3c2"},
@@ -1743,12 +1772,6 @@ var NPC_DEFS=[
         shirt:shirts[Math.floor(rng()*shirts.length)],
         skin:skins[Math.floor(rng()*skins.length)],seed:rng()*10});
     }
-    var cops=pl.kind==="city"?5:(pl.kind==="town"?2:1);
-    for(var c=0;c<cops;c++){
-      NPC_DEFS.push({role:"police",name:"警察",place:pl.id,
-        x:pl.cx+(rng()-0.5)*pl.rx, y:pl.cy+(rng()-0.5)*pl.ry*0.8,
-        shirt:"#2c4a72",skin:skins[Math.floor(rng()*skins.length)],seed:rng()*10});
-    }
   });
 })();
 var CAR_DEFS=[
@@ -1759,8 +1782,8 @@ var CAR_DEFS=[
   {x:13120,y:9620,ang:-Math.PI/2,color:"#3f8c5a",kind:"car",place:"city"},
   {x:12740,y:9910,ang:0,color:"#e8a33d",kind:"car",place:"city",dealer:true,vehicle:"car"},
   {x:12140,y:9910,ang:0,color:"#7d8a94",kind:"truck",place:"city",vehicle:"truck"},
-  {x:11260,y:8760,ang:0,color:"#2c4a72",kind:"police",place:"city",police:true},
-  {x:11460,y:8760,ang:0,color:"#2c4a72",kind:"police",place:"city",police:true},
+  {x:11260,y:8760,ang:0,color:"#5a7db8",kind:"car",place:"city"},
+  {x:11460,y:8760,ang:0,color:"#7d8a94",kind:"car",place:"city"},
   {x:16900,y:9320,ang:0,color:"#7d5aa8",kind:"car",place:"east"},
   {x:18100,y:9320,ang:Math.PI,color:"#4a8ca8",kind:"truck",place:"east"},
   {x:10400,y:8300,ang:0,color:"#c85a8c",kind:"car",place:"city",traffic:true,pathT:0},
@@ -1770,8 +1793,8 @@ var CAR_DEFS=[
   {x:5520,y:8680,ang:0,color:"#b85a3d",kind:"truck",place:"minetown"},
   {x:7480,y:11880,ang:0,color:"#3d7db8",kind:"car",place:"southport"},
   {x:18040,y:4100,ang:0,color:"#d63f5a",kind:"sports",place:"newcity",vehicle:"sports"},
-  {x:18660,y:4100,ang:Math.PI,color:"#2c4a72",kind:"police",place:"newcity",police:true},
-  {x:18860,y:4100,ang:Math.PI,color:"#2c4a72",kind:"police",place:"newcity",police:true},
+  {x:18660,y:4100,ang:Math.PI,color:"#4a8ca8",kind:"car",place:"newcity"},
+  {x:18860,y:4100,ang:Math.PI,color:"#8c6ab8",kind:"car",place:"newcity"},
   {x:17300,y:3380,ang:0,color:"#c85a8c",kind:"car",place:"newcity",traffic:true,pathT:0,loop:2},
   {x:19100,y:5020,ang:Math.PI,color:"#5a9a6a",kind:"car",place:"newcity",traffic:true,pathT:0.5,loop:2},
   {x:19460,y:4920,ang:-Math.PI/2,color:"#e8eef2",kind:"heli",place:"newcity",vehicle:"heli"},
@@ -2862,7 +2885,7 @@ function resetState(){
   S = {
     started:false, paused:false, time:0,
     px: SPAWN.x, py: SPAWN.y+10, dir:1, moving:false, walkPhase:0, swing:0, swingKind:"",
-    level:1, xp:0, energy:100, coins:0, wanted:0, crimeT:0, bustT:0, shootCd:0,
+    level:1, xp:0, energy:100, coins:0, shootCd:0,
     inv:{ wood:0, stone:0, shell:0, fish:0, pearl:0, meat:0, hide:0,
           copperOre:0, ironOre:0, silverOre:0, goldOre:0, gem:0,
           ammo:0, bread:0, workbench:0, campfire:0 },
@@ -2917,7 +2940,6 @@ function sfx(kind){
   else if(kind==="hit") beep(300,0.09,"triangle",0.14,140);
   else if(kind==="car"){ beep(140,0.3,"sawtooth",0.07,260); }
   else if(kind==="horn") beep(392,0.22,"square",0.07);
-  else if(kind==="siren"){ beep(760,0.22,"sine",0.09,980); setTimeout(function(){beep(980,0.22,"sine",0.09,760);},230); }
   else if(kind==="bell"){ beep(392,1.4,"sine",0.1); setTimeout(function(){beep(587,1.1,"sine",0.05);},60); }
   else if(kind==="mystery"){ beep(523,0.35,"sine",0.08); setTimeout(function(){beep(784,0.45,"sine",0.07);},180); setTimeout(function(){beep(1046,0.6,"sine",0.05);},380); }
 }
@@ -2984,10 +3006,6 @@ function refreshUI(){
   $("lvlBadge").textContent="Lv."+S.level;
   $("coinIco").innerHTML=icon("coin",18);
   $("coinAmt").textContent=S.coins;
-  var ws=$("wantedStars"), wh="";
-  for(var wi=0;wi<5;wi++) wh+='<span class="'+(wi<S.wanted?"":"off")+'">'+icon("star",16)+"</span>";
-  ws.innerHTML=wh;
-  ws.classList.toggle("show",S.wanted>0);
   var hasGun=!!bestGun();
   $("fireBtn").classList.toggle("show",hasGun && !S.onBoat);
   $("ammoText").textContent="子彈 "+S.inv.ammo;
@@ -3190,7 +3208,7 @@ $("mapBtn").innerHTML=icon("map",21);
 $("mapBtn").addEventListener("click", function(){ toggleMap(); $("mapBtn").blur(); });
 
 
-/* ================= Town life: NPCs, cars, trade, crime ================= */
+/* ================= Town life: NPCs, cars, trade ================= */
 var npcs, cars, oreNodes, tracers, treasureCaches;
 var shopOpen, currentShop, lastShotT=-9;
 var hotwireOpen=false, hotwire=null;
@@ -3200,13 +3218,13 @@ function resetTownLife(){
       x:d.x, y:d.y, homeX:d.x, homeY:d.y, tx:d.x, ty:d.y,
       shirt:d.shirt, skin:d.skin||"#f2c094", hat:d.hat||null,
       dir:1, phase:Math.random()*10, seed:d.seed||i*1.7,
-      hp:d.role==="police"?14:8, maxHp:d.role==="police"?14:8,
+      hp:8, maxHp:8,
       state:"idle", t:Math.random()*3, timer:0, shootCd:0, moving:false };
   });
   cars=CAR_DEFS.map(function(d,i){
     return { id:i, x:d.x, y:d.y, homeX:d.x, homeY:d.y, ang:d.ang, vx:0, vy:0,
       color:d.color, kind:d.kind, place:d.place, dealer:!!d.dealer, vehicle:d.vehicle||null, loop:d.loop||1,
-      police:!!d.police, traffic:!!d.traffic, pathT:d.pathT||0, wp:0,
+      traffic:!!d.traffic, pathT:d.pathT||0, wp:0,
       hp:30, owned:false, stolen:false, dead:false, hornCd:0 };
   });
   oreNodes=ORE_DEFS.map(function(d,i){
@@ -3227,17 +3245,6 @@ function addCoins(n,x,y){
   floatText(x!==undefined?x:S.px,(y!==undefined?y:S.py)-58,(n>=0?"+":"")+n+" 金幣","#ffd166");
   refreshUI();
 }
-function addWanted(n,reason){
-  var before=S.wanted;
-  S.wanted=clampN(S.wanted+n,0,5);
-  S.crimeT=0;
-  if(S.wanted>before){
-    var stars=""; for(var i=0;i<S.wanted;i++) stars+="★";
-    toast("<b>"+stars+"</b> "+(reason||"警察留意到你"),2800);
-    if(placeAt(S.px,S.py)) sfx("siren");
-  }
-  refreshUI();
-}
 function hurtPlayer(dmg,cause){
   if(S.tools.armor2) dmg=Math.ceil(dmg/3);
   else if(S.tools.armor) dmg=Math.ceil(dmg/2);
@@ -3246,7 +3253,7 @@ function hurtPlayer(dmg,cause){
   floatText(S.px,S.py-66,"-"+dmg+" 體力","#ff9d8a");
   if(S.energy<=0){
     var fine=Math.min(S.coins,Math.round(S.coins*0.1)+20);
-    S.coins-=fine; S.wanted=0; S.bustT=0; S.inCar=null; S.onBoat=false;
+    S.coins-=fine; S.inCar=null; S.onBoat=false;
     var pl=nearPlace(S.px,S.py,600);
     if(pl && pl.id==="city"){ S.px=10400; S.py=10460; toast("喺<b>醫院</b>醒返，俾咗 "+fine+" 金幣醫藥費",4200); }
     else if(pl){ S.px=pl.cx; S.py=pl.cy+120; toast("俾人救返起身，唔見咗 "+fine+" 金幣",4200); }
@@ -3255,13 +3262,6 @@ function hurtPlayer(dmg,cause){
     mouseTarget=null;
   }
   refreshUI();
-}
-function busted(){
-  var fine=Math.min(S.coins,40+S.wanted*35);
-  S.coins-=fine; S.wanted=0; S.bustT=0; S.inCar=null;
-  S.px=11100; S.py=8740; S.energy=maxEnergy(); mouseTarget=null;
-  toast("俾警察<b>拉咗</b>，罰款 "+fine+" 金幣",4200);
-  sfx("siren"); refreshUI();
 }
 /* ---- shops: sell the island's catch, buy your way up ---- */
 var SHOPS={
@@ -3580,11 +3580,8 @@ function damageNPC(n,dmg,byGun){
   if(n.state==="down") return;
   n.hp-=dmg;
   burst(n.x,n.y-34,"#e8b4a0",8);
-  if(n.role==="police") addWanted(byGun?2:1,"襲警！");
-  else addWanted(1,byGun?"開槍傷人！":"打人！");
   if(n.hp<=0){
     n.state="down"; n.timer=45; n.moving=false;
-    addWanted(1,"有人倒低咗！");
     var loot=5+Math.floor(Math.random()*22);
     addCoins(loot,n.x,n.y-20);
     gainXP(8);
@@ -3599,13 +3596,11 @@ function damageCar(c,dmg,byGun){
   if(c.dead) return;
   c.hp-=dmg;
   burst(c.x,c.y-18,"#ffb03a",10);
-  if(placeAt(c.x,c.y)||onBridge(c.x,c.y)) addWanted(1,"破壞車輛！");
   if(c.hp<=0){
     c.dead=true; c.vx=0; c.vy=0;
     burst(c.x,c.y-20,"#ff7a3d",34);
     sfx("shot");
     if(Math.hypot(c.x-S.px,c.y-S.py)<150) hurtPlayer(12,"爆炸");
-    addWanted(1,"部車爆咗！");
   }
   refreshUI();
 }
@@ -3654,7 +3649,6 @@ function shootGun(){
   if(bestKind==="animal") damageAnimal(best,dmg);
   else if(bestKind==="npc") damageNPC(best,dmg,true);
   else if(bestKind==="car") damageCar(best,dmg,true);
-  else if(placeAt(S.px,S.py)) addWanted(1,"喺街開槍！");
   refreshUI();
 }
 
@@ -3706,7 +3700,7 @@ function updateRace(dt){
    Anyone else's: tap when the needle is in the green to pick the
    lock, tap again to hotwire it. Two misses trip the alarm. */
 function vehicleName(c){
-  return {car:"私家車",truck:"貨車",sports:"跑車",police:"警車",heli:"直升機"}[c.kind]||"車";
+  return {car:"私家車",truck:"貨車",sports:"跑車",heli:"直升機"}[c.kind]||"車";
 }
 function needsHotwire(c){
   return !!c && !c.dead && !c.traffic && !c.owned && !c.stolen;
@@ -3722,14 +3716,11 @@ function enterCarDirect(c,hotwired){
   S.px=c.x; S.py=c.y;
   sfx("car");
   toast(hotwired?"著車！揸走啦":(c.kind==="heli"?"上直升機":"上車"),1600);
-  if(!c.owned && !c.stolen){
-    c.stolen=true;
-    addWanted(c.police?2:1,c.police?"偷警車！":(c.kind==="heli"?"偷直升機！":"偷車！"));
-  }
+  if(!c.owned && !c.stolen) c.stolen=true;
   refreshUI();
 }
 function hotwireParams(c,stage){
-  var base={car:[78,28],truck:[84,24],sports:[96,20],heli:[92,21],police:[104,17]}[c.kind]||[80,26];
+  var base={car:[78,28],truck:[84,24],sports:[96,20],heli:[92,21]}[c.kind]||[80,26];
   var driveBonus=Math.min(6,Math.max(0,((S.skills&&S.skills.drive?S.skills.drive.lv:1)-1)*1.5));
   var speed=base[0]+(stage-1)*12;
   if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) speed*=0.65;
@@ -3745,7 +3736,7 @@ function rollHotwireZone(){
 function renderHotwire(msg){
   var c=hotwire.car;
   $("hotwireTitle").textContent=c.kind==="heli"?"偷直升機":"撬"+vehicleName(c);
-  $("hotwireDiff").textContent=c.police||c.kind==="sports"?"好棘手":
+  $("hotwireDiff").textContent=c.kind==="sports"?"好棘手":
     (c.kind==="truck"||c.kind==="heli")?"棘手":"普通";
   $("hwStage1").className=hotwire.stage>1?"done":"on";
   $("hwStage2").className=hotwire.stage>1?"on":"";
@@ -3818,8 +3809,7 @@ function attemptHotwire(){
   sheet.classList.remove("shake"); void sheet.offsetWidth; sheet.classList.add("shake");
   if(hotwire.misses>=2){
     closeHotwire();
-    sfx("siren");
-    addWanted(1,"警報響起，撬車俾人發現！");
+    toast("警報響起，撬車失敗",2400);
     refreshUI();
   }else{
     rollHotwireZone();
@@ -3968,14 +3958,14 @@ function renderJournal(){
     +" · 發現城鎮 "+milestoneValue({stat:"places"})+"/8"
     +" · 里程碑 "+doneCount+"/"+MILESTONES.length
     +(dailyIncome()>0?" · 生意每日收入 "+dailyIncome()+" 金幣":"");
-  var html='<div class="shopCol"><h3>技能</h3>';
+  var html='<div class="shopCol"><h3>技能</h3><div class="skillGrid">';
   Object.keys(SKILL_NAMES).forEach(function(k){
     var sk=S.skills[k], pct=Math.min(100,sk.xp/skillNeed(sk.lv)*100);
     html+='<div class="skillRow"><span class="skName">'+SKILL_NAMES[k]+'</span>'
       +'<span class="skBar"><i style="width:'+pct+'%"></i></span>'
       +'<span class="skLv">Lv.'+sk.lv+"</span></div>";
   });
-  html+="</div>";
+  html+="</div></div>";
   var st=S.stats2;
   var cells=[
     ["累計賺到",st.coinsEarned+" 金幣"],["完成合約",st.contracts+" 張"],
@@ -3989,9 +3979,10 @@ function renderJournal(){
     return BUY_INFO[id].name+" Lv."+bizLevel(id);}).join("、")]);
   if(S.contract) cells.push(["進行中合約",S.contract.qty+" "+ITEM_NAMES[S.contract.item]+" → "+S.contract.targetName]);
   html+='<div class="statGrid">'+cells.map(function(c){
-    return '<div class="statCell"><div class="stName">'+c[0]+'</div><div class="stVal">'+c[1]+"</div></div>";
+    var wide=(c[0]==="生意"||c[0]==="進行中合約")?" wide":"";
+    return '<div class="statCell'+wide+'"><div class="stName">'+c[0]+'</div><div class="stVal">'+c[1]+"</div></div>";
   }).join("")+"</div>";
-  html+='<div class="shopCol"><h3>里程碑</h3>';
+  html+='<div class="shopCol"><h3>里程碑</h3><div class="mileGrid">';
   MILESTONES.forEach(function(m){
     var v=milestoneValue(m), done=!!S.milestones[m.id];
     var show=m.div?Math.floor(v/m.div):v, tgt=m.div?m.target/m.div:m.target;
@@ -3999,7 +3990,7 @@ function renderJournal(){
       +"（"+Math.min(show,tgt)+"/"+tgt+(m.unit||"")+"）</span>"
       +'<span class="mileReward">+'+m.reward+"</span></div>";
   });
-  html+="</div>";
+  html+="</div></div>";
   $("journalBody").innerHTML=html;
 }
 function openJournal(){
@@ -4070,7 +4061,7 @@ function importSave(){
     S.contract=data.contract||null;
     S.placedBenches=data.placedBenches||[];
     S.placedFires=data.placedFires||[];
-    S.onBoat=false; S.inCar=null; S.wanted=0; S.started=true;
+    S.onBoat=false; S.inCar=null; S.started=true;
     if(data.cars) data.cars.forEach(function(cd,i){
       if(cars[i]&&typeof cd.x==="number"){
         cars[i].x=cd.x; cars[i].y=cd.y; cars[i].ang=cd.ang||0;
@@ -5150,22 +5141,9 @@ function updateTownLife(dt){
     if(o.shake>0) o.shake-=dt;
     if(o.state==="gone"){ o.timer-=dt; if(o.timer<=0){ o.state="alive"; o.hp=0; o.maxHp=0; } }
   });
-  /* wanted cools down when nobody is watching */
-  if(S.wanted>0){
-    S.crimeT+=dt;
-    var watched=npcs.some(function(n){
-      return n.role==="police"&&n.state!=="down"&&Math.hypot(n.x-S.px,n.y-S.py)<760;
-    });
-    if(S.crimeT>40 && !watched){
-      S.wanted--; S.crimeT=0;
-      toast(S.wanted>0?"通緝降到 <b>"+S.wanted+" 星</b>":"警察唔再追你",2800);
-      refreshUI();
-    }
-  }
   /* people */
-  var bustNear=false;
   npcs.forEach(function(n){
-    if(Math.hypot(n.x-S.px,n.y-S.py)>2600 && n.role!=="police"){ n.moving=false; return; }
+    if(Math.hypot(n.x-S.px,n.y-S.py)>2600){ n.moving=false; return; }
     if(n.state==="down"){
       n.timer-=dt; n.moving=false;
       if(n.timer<=0){ n.state="idle"; n.hp=n.maxHp; n.x=n.homeX; n.y=n.homeY; n.t=1; }
@@ -5177,20 +5155,6 @@ function updateTownLife(dt){
       n.moving=false;
       if(pd<260) n.dir=S.px>=n.x?1:-1;
       n.phase+=dt*2;
-      return;
-    }
-    if(n.role==="police" && S.wanted>0 && pd<2400){
-      /* chase: on foot, or ram the car you are driving */
-      var speed=295+S.wanted*22;
-      npcWalkTo(n,S.px,S.py,speed,dt);
-      if(pd<62 && (S.inCar===null||S.inCar===undefined)) bustNear=true;
-      if(S.wanted>=3 && pd>150 && pd<460 && n.shootCd<=0 && (S.inCar===null||S.inCar===undefined)){
-        n.shootCd=1.5+Math.random()*0.7;
-        tracers.push({x1:n.x+n.dir*22,y1:n.y-42,x2:S.px,y2:S.py-34,t:0,life:0.13});
-        sfx("shot");
-        if(Math.random()<(S.moving?0.42:0.68)) hurtPlayer(7,"警察");
-        else floatText(S.px,S.py-70,"射唔中","#cfe8ff");
-      }
       return;
     }
     n.t-=dt;
@@ -5209,35 +5173,13 @@ function updateTownLife(dt){
       n.t=2.5+Math.random()*3.5;
     }
     if(n.state==="move"){
-      if(npcWalkTo(n,n.tx,n.ty,n.role==="police"?150:118,dt)) n.state="idle";
+      if(npcWalkTo(n,n.tx,n.ty,118,dt)) n.state="idle";
     }else{ n.moving=false; n.phase+=dt*2; }
   });
-  if(bustNear){
-    S.bustT+=dt;
-    if(S.bustT>0.9){ busted(); return; }
-  }else S.bustT=Math.max(0,S.bustT-dt*2);
-  /* cars: traffic loops, police cars chase, parked cars wait */
+  /* cars: traffic loops, parked cars wait */
   cars.forEach(function(c){
     if(c.dead || c.id===S.inCar) return;
     if(c.hornCd>0) c.hornCd-=dt;
-    if(c.police && S.wanted>=2){
-      var dx=S.px-c.x, dy=S.py-c.y, d=Math.hypot(dx,dy);
-      if(d>90){
-        var want=Math.atan2(dy,dx);
-        var diff=((want-c.ang+Math.PI*3)%(Math.PI*2))-Math.PI;
-        c.ang+=clampN(diff,-2.4*dt,2.4*dt);
-        var sp=520+S.wanted*40;
-        var nx=c.x+Math.cos(c.ang)*sp*dt, ny=c.y+Math.sin(c.ang)*sp*dt;
-        if(canDrive(nx,ny,c.ang)){ c.x=nx; c.y=ny; c.vx=Math.cos(c.ang)*sp; c.vy=Math.sin(c.ang)*sp; }
-        else if(canDrive(nx,c.y,c.ang)) c.x=nx;
-        else if(canDrive(c.x,ny,c.ang)) c.y=ny;
-      }else if(S.inCar!==null && S.inCar!==undefined){
-        S.carVX*=0.94; S.carVY*=0.94;
-        S.bustT+=dt*0.7;
-        if(S.bustT>1.4){ busted(); return; }
-      }
-      return;
-    }
     if(!c.traffic) return;
     var loop=c.loop===2?TRAFFIC_LOOP2:TRAFFIC_LOOP;
     var wp=loop[c.wp%loop.length];
@@ -5259,7 +5201,7 @@ function updateTownLife(dt){
     if(canDrive(tnx,tny,c.ang)){ c.x=tnx; c.y=tny; }
     c.vx=Math.cos(c.ang)*tsp; c.vy=Math.sin(c.ang)*tsp;
   });
-  /* running people over is a crime, obviously */
+  /* running people over hurts them */
   if(S.inCar!==null && S.inCar!==undefined){
     var spd=Math.hypot(S.carVX,S.carVY);
     var flying=cars[S.inCar]&&cars[S.inCar].kind==="heli";
@@ -5377,7 +5319,7 @@ function update(dt){
     var car=cars[S.inCar];
     var tvx2=0, tvy2=0;
     if(len>0.12){
-      var vehBase=car?(car.kind==="sports"?790:car.kind==="heli"?900:car.kind==="truck"?530:car.kind==="police"?660:610):610;
+      var vehBase=car?(car.kind==="sports"?790:car.kind==="heli"?900:car.kind==="truck"?530:610):610;
       vehBase*=1+Math.min(0.18,S.skills.drive.lv*0.01);
       var cs=(keys["shift"]||padSprint)?vehBase*1.3:vehBase;
       tvx2=mx/Math.max(1,len)*cs; tvy2=my/Math.max(1,len)*cs;
@@ -7084,7 +7026,7 @@ function drawBuilding(b,time){
   ctx.fillStyle="rgba(255,255,255,.18)"; rrect(b.x-19,b.y-53,15,48,6); ctx.fill();
   ctx.fillStyle="#f2c94c"; circ(b.x+14,b.y-28,3.6);
   /* roof */
-  if(b.kind==="tower"||b.kind==="police"||b.kind==="hospital"||b.kind==="dealer"){
+  if(b.kind==="tower"||b.kind==="hospital"||b.kind==="dealer"){
     ctx.fillStyle=b.roof;
     rrect(b.x-b.w/2-9,top-20,b.w+18,30,11); ctx.fill();
     ctx.fillStyle="rgba(255,255,255,.22)";
@@ -7093,18 +7035,6 @@ function drawBuilding(b,time){
       ctx.fillStyle="#d64545";
       rrect(b.x-9,top-58,18,44,4); ctx.fill();
       rrect(b.x-22,top-45,44,18,4); ctx.fill();
-    }
-    if(b.kind==="police"){
-      ctx.fillStyle="#2c4a72"; rrect(b.x-58,top-52,116,34,9); ctx.fill();
-      ctx.fillStyle="#ffffff"; ctx.font="900 21px 'Noto Sans TC',sans-serif";
-      ctx.textAlign="center"; ctx.textBaseline="middle";
-      ctx.fillText("警 局",b.x,top-34);
-      var flash=Math.sin(time*7)>0;
-      if(S.wanted>0){
-        glowHalo(b.x-44,top-62,40,flash?"255,80,60":"90,140,255",0.65);
-        ctx.fillStyle=flash?"#ff5040":"#5a8cff"; circ(b.x-44,top-62,8);
-        ctx.fillStyle=flash?"#5a8cff":"#ff5040"; circ(b.x+44,top-62,8);
-      }
     }
   }else{
     /* pitched roof with rounded ridge */
@@ -7130,7 +7060,7 @@ function drawBuilding(b,time){
     ctx.stroke();
   }
   /* shop sign + awning */
-  if(b.sign && b.kind!=="police"){
+  if(b.sign){
     var sy=b.y-92;
     ctx.fillStyle="rgba(38,48,42,.92)";
     rrect(b.x-64,sy-21,128,42,11); ctx.fill();
@@ -7223,8 +7153,8 @@ function drawNPC(n,time){
   var legSwing=n.moving?Math.sin(n.phase)*0.6:0;
   limb(-9,-39-bob,23,8.5,0.26-legSwing*0.5,n.shirt);
   ctx.fillStyle=n.skin; circ(-9+Math.sin(0.26-legSwing*0.5)*23,-39-bob+Math.cos(0.26-legSwing*0.5)*23,4.5);
-  limb(-5,-18-bob*0.4,16,9.5,legSwing,n.role==="police"?"#24384e":"#4a4a55");
-  limb(5,-18-bob*0.4,16,9.5,-legSwing,n.role==="police"?"#2c445e":"#55555f");
+  limb(-5,-18-bob*0.4,16,9.5,legSwing,"#4a4a55");
+  limb(5,-18-bob*0.4,16,9.5,-legSwing,"#55555f");
   ctx.fillStyle="#33302c";
   ell(-5+Math.sin(legSwing)*16,-2.6-bob*0.4,6.8,3.5);
   ell(5-Math.sin(legSwing)*16,-2.6-bob*0.4,6.8,3.5);
@@ -7241,20 +7171,11 @@ function drawNPC(n,time){
     ctx.fillStyle="rgba(255,246,226,.92)";
     rrect(-8,-36-bob,16,17,4); ctx.fill();
   }
-  if(n.role==="police"){
-    ctx.fillStyle="#f2c94c"; circ(6,-38-bob,3.4);
-    ctx.fillStyle="#1c2e44"; rrect(-11,-24-bob,22,5.4,2.7); ctx.fill();
-  }
   limb(9,-40-bob,24,8.5,0.4+(n.moving?-legSwing*0.4:0),n.shirt);
   ctx.fillStyle=n.skin; circ(9+Math.sin(0.4)*24,-40-bob+Math.cos(0.4)*24,5);
   ctx.fillStyle=n.skin; circ(0,-55-bob,12.4);
   ctx.fillStyle="rgba(255,255,255,.35)"; ell(-4,-61-bob,4.6,3,-0.4);
-  if(n.role==="police"){
-    ctx.fillStyle="#2c4a72";
-    ctx.beginPath(); ctx.arc(0,-57-bob,12.8,Math.PI,Math.PI*2); ctx.closePath(); ctx.fill();
-    rrect(-3,-59-bob,19,5,2.5); ctx.fill();
-    ctx.fillStyle="#f2c94c"; circ(2,-64-bob,3);
-  }else if(n.hat){
+  if(n.hat){
     ctx.fillStyle=n.hat;
     ell(0,-63-bob,16,5.4);
     ctx.beginPath(); ctx.arc(0,-63-bob,10.5,Math.PI,Math.PI*2); ctx.closePath(); ctx.fill();
@@ -7277,7 +7198,7 @@ function drawNPC(n,time){
   if(!down && Math.hypot(n.x-S.px,n.y-S.py)<250 && n.role!=="ped"){
     ctx.font="900 13.5px 'Noto Sans TC',sans-serif";
     var tw=ctx.measureText(n.name).width+22;
-    ctx.fillStyle=n.role==="police"?"rgba(28,46,68,.88)":"rgba(38,54,44,.88)";
+    ctx.fillStyle="rgba(38,54,44,.88)";
     rrect(n.x-tw/2,n.y-104,tw,24,12); ctx.fill();
     ctx.fillStyle="#fff6e2"; ctx.textAlign="center"; ctx.textBaseline="middle";
     ctx.fillText(n.name,n.x,n.y-91);
@@ -7345,12 +7266,6 @@ function drawCar(c,time){
   rrect(-60,-29,120,17,9); ctx.fill();
   ctx.fillStyle="rgba(20,30,40,.22)";
   rrect(-60,13,120,16,8); ctx.fill();
-  if(c.kind==="police"&&!c.dead){
-    ctx.fillStyle="#eef2f5"; rrect(-26,-29,52,58,8); ctx.fill();
-    ctx.fillStyle="#2c4a72";
-    ctx.font="900 15px 'Noto Sans TC',sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.fillText("警",0,1);
-  }
   if(c.kind==="truck"){
     ctx.fillStyle="rgba(70,50,30,.85)";
     rrect(-58,-24,52,48,7); ctx.fill();
@@ -7398,15 +7313,6 @@ function drawCar(c,time){
   ell(58,-18,6,8); ell(58,18,6,8);
   ctx.fillStyle=c.dead?"#5a5a5a":"#e14b4b";
   ell(-58,-18,5,7.4); ell(-58,18,5,7.4);
-  if(c.kind==="police"&&!c.dead&&(S.wanted>=2)){
-    var flash=Math.sin(time*9)>0;
-    glowHalo(0,-14,44,flash?"255,80,60":"90,140,255",0.6);
-    ctx.fillStyle=flash?"#ff5040":"#7a2a22"; rrect(-13,-19,13,11,4); ctx.fill();
-    ctx.fillStyle=flash?"#2a4a8a":"#5a8cff"; rrect(0,-19,13,11,4); ctx.fill();
-  }else if(c.kind==="police"&&!c.dead){
-    ctx.fillStyle="#c0392b"; rrect(-13,-19,13,11,4); ctx.fill();
-    ctx.fillStyle="#2c5aa8"; rrect(0,-19,13,11,4); ctx.fill();
-  }
   if(c.dead){
     ctx.fillStyle="rgba(40,40,40,.55)";
     ell(-10,-8,26,15,0.4); ell(22,10,20,12,-0.3);
