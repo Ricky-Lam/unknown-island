@@ -1395,28 +1395,118 @@ var PIERS=[
   { x0:16120, x1:16640, y0:4112, y1:4288 }, /* newcity west pier */
   { x0:16708, x1:16892, y0:10420, y1:10980 }/* fogisle north pier */
 ];
-function placeEdge(place,ang){
-  return 1 + 0.055*Math.sin(ang*3+place.seed) + 0.04*Math.sin(ang*5+place.seed*2.3)
-           + 0.025*Math.sin(ang*8+place.seed*4.1);
+/* Every place is a real island, generated like the home island:
+   an irregular coastline (angular harmonics + headland lobes, each
+   island rotated a little differently), a height field with hills
+   and a mountain sector, moisture/temperature biomes, beaches and
+   foam — baked into a terrain canvas further below, once all the
+   buildings and roads exist so the coast can grow around them.
+   The town core (q < ~1 in the island's local frame) is always
+   land; bays cut in to q≈1.06 and headlands reach q≈1.45. */
+var PLACE_CHAR={
+  /* rot: island tilt · hill/mtn: relief · mtnDir: where the high
+     ground sits (world angle) · urban: paved core · moist: biome
+     wetness bias · rock/snow: elevation where rock / snow starts */
+  port:     {rot: 0.16, hill:0.34, mtn:0.42, mtnDir:-0.7, urban:0.22, moist:0.04, dry:0.00, rock:0.66, snow:1.30},
+  city:     {rot:-0.10, hill:0.30, mtn:0.38, mtnDir: 2.6, urban:1.00, moist:0.00, dry:0.02, rock:0.70, snow:1.30},
+  east:     {rot: 0.22, hill:0.36, mtn:0.46, mtnDir:-1.1, urban:0.24, moist:0.02, dry:0.00, rock:0.62, snow:1.25},
+  northbay: {rot:-0.24, hill:0.32, mtn:0.40, mtnDir:-1.9, urban:0.20, moist:0.08, dry:0.00, rock:0.66, snow:1.30},
+  minetown: {rot: 0.30, hill:0.46, mtn:0.78, mtnDir:-1.5, urban:0.20, moist:-0.10, dry:0.14, rock:0.40, snow:0.92},
+  southport:{rot:-0.18, hill:0.33, mtn:0.40, mtnDir: 0.9, urban:0.22, moist:0.06, dry:0.00, rock:0.66, snow:1.30},
+  newcity:  {rot: 0.12, hill:0.30, mtn:0.42, mtnDir:-0.4, urban:1.00, moist:0.02, dry:0.02, rock:0.68, snow:1.30},
+  fogisle:  {rot:-0.32, hill:0.42, mtn:0.62, mtnDir: 0.2, urban:0.20, moist:0.14, dry:0.00, rock:0.52, snow:1.02}
+};
+var COAST_N=720;
+function angDiff(a,b){
+  var d=a-b;
+  while(d>Math.PI)d-=Math.PI*2;
+  while(d<-Math.PI)d+=Math.PI*2;
+  return d;
+}
+PLACES.forEach(function(pl){
+  var ch=PLACE_CHAR[pl.id]||{rot:0,hill:0.34,mtn:0.42,mtnDir:0,urban:0.35,moist:0,dry:0,rock:0.64,snow:1.3};
+  pl.char=ch; pl.rot=ch.rot;
+  pl.cosR=Math.cos(ch.rot); pl.sinR=Math.sin(ch.rot);
+  var rng=mulberry(Math.round(pl.seed*7919)+104729);
+  pl.phases=[rng()*6.283,rng()*6.283,rng()*6.283,rng()*6.283];
+  pl.headlands=[];
+  for(var i=0;i<3;i++)
+    pl.headlands.push({ang:rng()*6.283,amp:0.10+rng()*0.11,wid:0.30+rng()*0.20});
+  pl.coast=new Float32Array(COAST_N);
+  for(var k=0;k<COAST_N;k++){
+    var th=k/COAST_N*Math.PI*2;
+    var n=0.42*Math.sin(th*2+pl.phases[0])+0.30*Math.sin(th*3+pl.phases[1])
+         +0.18*Math.sin(th*5+pl.phases[2])+0.10*Math.sin(th*8+pl.phases[3]);
+    var r=1.06+0.30*(0.5+0.5*n);
+    pl.headlands.forEach(function(hd){
+      var d=angDiff(th,hd.ang);
+      r+=hd.amp*Math.exp(-(d*d)/(2*hd.wid*hd.wid));
+    });
+    pl.coast[k]=Math.min(1.46,r);
+  }
+  /* mountain sector strength by local angle, for the terrain bake */
+  pl.sector=new Float32Array(COAST_N);
+  var mLocal=Math.atan2(Math.sin(ch.mtnDir-ch.rot)*pl.rx,Math.cos(ch.mtnDir-ch.rot)*pl.ry);
+  for(var k2=0;k2<COAST_N;k2++){
+    var d2=angDiff(k2/COAST_N*Math.PI*2,mLocal);
+    pl.sector[k2]=Math.exp(-(d2*d2)/(2*0.62*0.62));
+  }
+  pl.islets=[]; pl.canvas=null; pl.miniCanvas=null; pl.bbox=null; pl.coastPts=null;
+});
+function coastRadius(pl,theta){
+  var t=theta/(Math.PI*2)*COAST_N;
+  t=((t%COAST_N)+COAST_N)%COAST_N;
+  var i0=Math.floor(t), i1=(i0+1)%COAST_N, f=t-i0;
+  return pl.coast[i0]+(pl.coast[i1]-pl.coast[i0])*f;
+}
+/* world -> island-local frame: u,v in units of rx,ry (rotated) */
+function placeLocal(pl,x,y){
+  var dx=x-pl.cx, dy=y-pl.cy;
+  var lx=dx*pl.cosR+dy*pl.sinR, ly=-dx*pl.sinR+dy*pl.cosR;
+  var u=lx/pl.rx, v=ly/pl.ry;
+  return {u:u,v:v,q:Math.hypot(u,v),theta:Math.atan2(v,u)};
 }
 function placeDist(place,x,y){
-  var dx=(x-place.cx)/place.rx, dy=(y-place.cy)/place.ry;
-  var d=Math.hypot(dx,dy);
-  if(d<0.0001) return 0;
-  return d/placeEdge(place,Math.atan2(dy,dx));
+  var dx=x-place.cx, dy=y-place.cy;
+  var lx=dx*place.cosR+dy*place.sinR, ly=-dx*place.sinR+dy*place.cosR;
+  var u=lx/place.rx, v=ly/place.ry;
+  var q=Math.hypot(u,v);
+  var best=q<0.0001?0:q/coastRadius(place,Math.atan2(v,u));
+  for(var i=0;i<place.islets.length;i++){
+    var is=place.islets[i];
+    var iu=(x-is.x)/(is.ru*place.rx), iv=(y-is.y)/(is.ru*place.ry);
+    var iq=Math.hypot(iu,iv);
+    if(iq>1.6) continue;
+    var t=Math.atan2(iv,iu)/(Math.PI*2)*180;
+    t=((t%180)+180)%180;
+    var i0=Math.floor(t), f=t-i0;
+    var ir=is.coast[i0]+(is.coast[(i0+1)%180]-is.coast[i0])*f;
+    var id=iq/ir;
+    if(id<best) best=id;
+  }
+  return best;
 }
 function placeAt(x,y){
-  for(var i=0;i<PLACES.length;i++)
-    if(placeDist(PLACES[i],x,y)<=1) return PLACES[i];
+  for(var i=0;i<PLACES.length;i++){
+    var pl=PLACES[i];
+    if(Math.abs(x-pl.cx)>pl.rx*2.2||Math.abs(y-pl.cy)>pl.ry*2.2) continue;
+    if(placeDist(pl,x,y)<=1) return pl;
+  }
   return null;
 }
 function nearPlace(x,y,pad){
   for(var i=0;i<PLACES.length;i++){
     var pl=PLACES[i];
-    if(Math.hypot(x-pl.cx,y-pl.cy)<Math.max(pl.rx,pl.ry)+(pad||0)
+    if(Math.hypot(x-pl.cx,y-pl.cy)<Math.max(pl.rx,pl.ry)*1.5+(pad||0)
        && placeDist(pl,x,y)<=1+(pad||0)/Math.min(pl.rx,pl.ry)) return pl;
   }
   return null;
+}
+/* world point on the coast at angle theta, scaled toward the centre */
+function coastPoint(pl,theta,scale){
+  var r=coastRadius(pl,theta)*(scale===undefined?1:scale);
+  var lx=Math.cos(theta)*r*pl.rx, ly=Math.sin(theta)*r*pl.ry;
+  return [pl.cx+lx*pl.cosR-ly*pl.sinR, pl.cy+lx*pl.sinR+ly*pl.cosR];
 }
 function onBridge(x,y){
   return x>=BRIDGE.x0 && x<=BRIDGE.x1 && Math.abs(y-BRIDGE.y)<=BRIDGE.w/2;
@@ -2100,6 +2190,449 @@ function mix3(a,b,t){
   mg.imageSmoothingEnabled=true;
   if("imageSmoothingQuality" in mg) mg.imageSmoothingQuality="high";
   mg.drawImage(field,0,0,minimapCanvas.width,minimapCanvas.height);
+})();
+
+/* ================= Island terrain for every place =================
+   Finalise each coastline around the town that already stands on
+   it (headlands grow to cover outlying buildings and ore hills),
+   keep a water channel at every pier and under the sea bridge,
+   scatter a couple of offshore islets, then bake the island's
+   height / moisture / temperature fields into a terrain canvas
+   in the same style as the home island. */
+function thetaLocalOf(pl,worldAng){
+  var a=worldAng-pl.rot;
+  return Math.atan2(Math.sin(a)*pl.rx,Math.cos(a)*pl.ry);
+}
+function segDist(px,py,x0,y0,x1,y1){
+  var dx=x1-x0, dy=y1-y0, L2=dx*dx+dy*dy;
+  var t=L2?clampN(((px-x0)*dx+(py-y0)*dy)/L2,0,1):0;
+  return Math.hypot(px-(x0+dx*t),py-(y0+dy*t));
+}
+(function finalizeIslands(){
+  /* -- grow the coast around existing content -- */
+  var pts=[], critical=[];
+  BUILDINGS.forEach(function(b){
+    var dep=Math.min(b.h,300)*0.52;
+    pts.push([b.x-b.w/2,b.y+14],[b.x+b.w/2,b.y+14],
+             [b.x-b.w/2,b.y-dep],[b.x+b.w/2,b.y-dep]);
+    critical.push([b.x-b.w/2,b.y+14],[b.x+b.w/2,b.y+14],
+             [b.x-b.w/2,b.y-dep],[b.x+b.w/2,b.y-dep]);
+  });
+  ROADS.forEach(function(r){
+    var len=Math.hypot(r[2]-r[0],r[3]-r[1]), steps=Math.max(1,Math.ceil(len/110));
+    var px=len?-(r[3]-r[1])/len:0, py=len?(r[2]-r[0])/len:0;
+    for(var i=0;i<=steps;i++){
+      var x=r[0]+(r[2]-r[0])*i/steps, y=r[1]+(r[3]-r[1])*i/steps;
+      pts.push([x+px*r[4]/2,y+py*r[4]/2],[x-px*r[4]/2,y-py*r[4]/2]);
+      critical.push([x,y]);
+    }
+  });
+  STALLS.forEach(function(s){ pts.push([s.x,s.y]); });
+  LAMPS.forEach(function(s){ pts.push([s.x,s.y]); });
+  ORE_DEFS.forEach(function(s){ pts.push([s.x,s.y]); critical.push([s.x,s.y]); });
+  CACHE_DEFS.forEach(function(s){ pts.push([s.x,s.y]); });
+  TOWN_TREES.forEach(function(s){ pts.push([s.x,s.y]); });
+  NPC_DEFS.forEach(function(s){ pts.push([s.x,s.y]); });
+  CAR_DEFS.forEach(function(s){ pts.push([s.x,s.y]); });
+  function applyBumps(list){
+  list.forEach(function(p){
+    if(onBridge(p[0],p[1])||onPier(p[0],p[1])) return;
+    var best=null, bestQ=1e9;
+    PLACES.forEach(function(pl){
+      var loc=placeLocal(pl,p[0],p[1]);
+      if(loc.q<bestQ){ bestQ=loc.q; best={pl:pl,loc:loc}; }
+    });
+    if(!best||bestQ>1.34||bestQ<0.975) return;
+    var req=bestQ+0.045, pl2=best.pl;
+    var ci=Math.round(best.loc.theta/(Math.PI*2)*COAST_N);
+    for(var d=-100;d<=100;d++){
+      var dAng=d/COAST_N*Math.PI*2;
+      var bump=req*Math.exp(-Math.pow(dAng/0.55,4));
+      var idx=((ci+d)%COAST_N+COAST_N)%COAST_N;
+      if(bump>pl2.coast[idx]) pl2.coast[idx]=bump;
+    }
+  });
+  }
+  applyBumps(pts);
+  /* -- caps: neighbours, world edge, pier channels, bridge -- */
+  function applyCap(pl,theta,cap,sigma){
+    for(var k=0;k<COAST_N;k++){
+      var d=angDiff(k/COAST_N*Math.PI*2,theta);
+      var capK=cap+(1.46-cap)*(1-Math.exp(-(d*d)/(2*sigma*sigma)));
+      if(capK<pl.coast[k]) pl.coast[k]=capK;
+    }
+    (pl.capDirs=pl.capDirs||[]).push(theta);
+  }
+  PLACES.forEach(function(pl){
+    PLACES.forEach(function(other){
+      if(other===pl) return;
+      var dist=Math.hypot(other.cx-pl.cx,other.cy-pl.cy);
+      var dir=Math.atan2(other.cy-pl.cy,other.cx-pl.cx);
+      function effR(p,ang){
+        var th=thetaLocalOf(p,ang);
+        var pt=coastPoint(p,th,1/coastRadius(p,th));
+        return Math.hypot(pt[0]-p.cx,pt[1]-p.cy);
+      }
+      var f=(dist-620)/(effR(pl,dir)+effR(other,dir+Math.PI));
+      if(f>=1.46) return;
+      var th=thetaLocalOf(pl,dir), cap=Math.max(0.97,f);
+      for(var k=0;k<COAST_N;k++){
+        var d=angDiff(k/COAST_N*Math.PI*2,th);
+        var w=sstep(0.30,0.94,Math.cos(d));
+        var capK=1.46+(cap-1.46)*w;
+        if(capK<pl.coast[k]) pl.coast[k]=capK;
+      }
+    });
+    for(var k=0;k<COAST_N;k++){
+      var th=k/COAST_N*Math.PI*2;
+      var p1=coastPoint(pl,th,1/pl.coast[k]);
+      var ox=p1[0]-pl.cx, oy=p1[1]-pl.cy, rMax=1.46;
+      if(ox>1) rMax=Math.min(rMax,(WORLD.w-110-pl.cx)/ox);
+      if(ox<-1) rMax=Math.min(rMax,(110-pl.cx)/ox);
+      if(oy>1) rMax=Math.min(rMax,(WORLD.h-110-pl.cy)/oy);
+      if(oy<-1) rMax=Math.min(rMax,(110-pl.cy)/oy);
+      if(rMax<pl.coast[k]) pl.coast[k]=Math.max(1.02,rMax);
+    }
+  });
+  PIERS.forEach(function(pr){
+    var pcx=(pr.x0+pr.x1)/2, pcy=(pr.y0+pr.y1)/2;
+    var best=null, bd=1e18;
+    PLACES.forEach(function(pl){
+      var d=Math.hypot(pl.cx-pcx,pl.cy-pcy);
+      if(d<bd){ bd=d; best=pl; }
+    });
+    var horiz=(pr.x1-pr.x0)>(pr.y1-pr.y0);
+    var e0=horiz?[pr.x0,pcy]:[pcx,pr.y0], e1=horiz?[pr.x1,pcy]:[pcx,pr.y1];
+    var q0=placeLocal(best,e0[0],e0[1]).q, q1=placeLocal(best,e1[0],e1[1]).q;
+    var cap=Math.min(q0,q1)+0.45*Math.abs(q1-q0);
+    applyCap(best,placeLocal(best,pcx,pcy).theta,cap,0.34);
+  });
+  PLACES.forEach(function(pl){
+    if(pl.id==="city") applyCap(pl,placeLocal(pl,pl.cx+1000,pl.cy).theta,1.05,0.38);
+    if(pl.id==="east") applyCap(pl,placeLocal(pl,pl.cx-1000,pl.cy).theta,1.05,0.38);
+    for(var k=0;k<COAST_N;k++) if(pl.coast[k]<0.88) pl.coast[k]=0.88;
+  });
+  /* a neighbour cap must never strand a building, road or ore in
+     the sea: grow those headlands back (pier/bridge channels are
+     far enough from such points that they stay clear) */
+  applyBumps(critical);
+
+  /* -- offshore islets, clear of piers, the bridge and neighbours -- */
+  var allIslets=[];
+  PLACES.forEach(function(pl){
+    var rng=mulberry(Math.round(pl.seed*31337)+555);
+    var neighbourThetas=PLACES.filter(function(o){return o!==pl;}).map(function(o){
+      return thetaLocalOf(pl,Math.atan2(o.cy-pl.cy,o.cx-pl.cx));
+    });
+    var placed=0;
+    for(var tries=0;tries<90&&placed<2;tries++){
+      var theta=rng()*Math.PI*2, bad=false;
+      (pl.capDirs||[]).forEach(function(cd){ if(Math.abs(angDiff(theta,cd))<0.62) bad=true; });
+      neighbourThetas.forEach(function(nt){ if(Math.abs(angDiff(theta,nt))<0.5) bad=true; });
+      if(bad) continue;
+      var R=coastRadius(pl,theta), ru=0.12+rng()*0.05;
+      var qc=R+0.32+rng()*0.10;
+      var c=coastPoint(pl,theta,qc/R);
+      var margin=ru*Math.max(pl.rx,pl.ry)+150;
+      if(c[0]<margin||c[1]<margin||c[0]>WORLD.w-margin||c[1]>WORLD.h-margin) continue;
+      if(segDist(c[0],c[1],BRIDGE.x0,BRIDGE.y,BRIDGE.x1,BRIDGE.y)<480) continue;
+      PIERS.forEach(function(pr){
+        if(Math.hypot(c[0]-(pr.x0+pr.x1)/2,c[1]-(pr.y0+pr.y1)/2)<460) bad=true;
+      });
+      PLACES.forEach(function(other){
+        if(other===pl) return;
+        var dir=Math.atan2(c[1]-other.cy,c[0]-other.cx);
+        var th=thetaLocalOf(other,dir);
+        var pt=coastPoint(other,th,1);
+        var reach=Math.hypot(pt[0]-other.cx,pt[1]-other.cy);
+        if(Math.hypot(c[0]-other.cx,c[1]-other.cy)<reach+ru*pl.rx+270) bad=true;
+      });
+      allIslets.forEach(function(is){
+        if(Math.hypot(c[0]-is.x,c[1]-is.y)<(ru+is.ru)*1700+260) bad=true;
+      });
+      if(bad) continue;
+      var ph=[rng()*6.283,rng()*6.283];
+      var coast=new Float32Array(180);
+      for(var k=0;k<180;k++){
+        var th2=k/180*Math.PI*2;
+        var n=0.55*Math.sin(th2*2+ph[0])+0.45*Math.sin(th2*3+ph[1]);
+        coast[k]=0.84+0.34*(0.5+0.5*n);
+      }
+      var islet={x:c[0],y:c[1],ru:ru,coast:coast};
+      pl.islets.push(islet); allIslets.push(islet); placed++;
+      /* a cache and a few palms make the islet worth the sail */
+      if(placed===1) CACHE_DEFS.push({x:c[0],y:c[1],place:pl.id,tier:2});
+      for(var ti=0;ti<3;ti++){
+        var ta=rng()*Math.PI*2, td=ru*0.45*rng();
+        TOWN_TREES.push({
+          x:c[0]+Math.cos(ta)*td*pl.rx, y:c[1]+Math.sin(ta)*td*pl.ry,
+          kind:pl.id==="minetown"?"pine":"palm", s:0.85+rng()*0.35,
+          hp:0,maxHp:0,state:"alive",timer:0,shake:0,seed:rng()*10
+        });
+      }
+    }
+  });
+
+  /* -- wild trees on the outer island, beyond the town streets -- */
+  PLACES.forEach(function(pl){
+    var rng=mulberry(Math.round(pl.seed*99991)+2468);
+    var want=pl.kind==="city"?16:32, placed=0;
+    for(var tries=0;tries<420&&placed<want;tries++){
+      var theta=rng()*Math.PI*2, R=coastRadius(pl,theta);
+      var q=0.78+rng()*Math.max(0.05,R*0.96-0.78);
+      var p=coastPoint(pl,theta,q/R), s=q/R;
+      if(roadAt(p[0],p[1])||buildingBlocked(p[0],p[1])) continue;
+      var bad=false;
+      BUILDINGS.forEach(function(b){ if(Math.hypot(b.x-p[0],b.y-p[1])<200) bad=true; });
+      STALLS.forEach(function(st){ if(Math.hypot(st.x-p[0],st.y-p[1])<140) bad=true; });
+      ORE_DEFS.forEach(function(o){ if(Math.hypot(o.x-p[0],o.y-p[1])<140) bad=true; });
+      CACHE_DEFS.forEach(function(ch){ if(Math.hypot(ch.x-p[0],ch.y-p[1])<120) bad=true; });
+      TOWN_TREES.forEach(function(t){ if(Math.hypot(t.x-p[0],t.y-p[1])<150) bad=true; });
+      if(bad) continue;
+      var sIdx=((Math.round(theta/(Math.PI*2)*COAST_N)%COAST_N)+COAST_N)%COAST_N;
+      var kind;
+      if(s>0.87&&pl.kind!=="city"&&pl.id!=="minetown") kind="palm";
+      else if(pl.sector[sIdx]>0.45||rng()<0.35) kind="pine";
+      else kind="oak";
+      TOWN_TREES.push({x:p[0],y:p[1],kind:kind,s:0.85+rng()*0.4,
+        hp:0,maxHp:0,state:"alive",timer:0,shake:0,seed:rng()*10});
+      placed++;
+    }
+  });
+
+  /* -- coast outline points, for maps and the animated shoreline -- */
+  PLACES.forEach(function(pl){
+    pl.coastPts=[];
+    var ring=[];
+    for(var k=0;k<180;k++) ring.push(coastPoint(pl,k/180*Math.PI*2,1));
+    pl.coastPts.push(ring);
+    pl.islets.forEach(function(is){
+      var r2=[];
+      for(var k=0;k<72;k++){
+        var th=k/72*Math.PI*2;
+        var t=th/(Math.PI*2)*180, i0=Math.floor(t)%180, f=t-Math.floor(t);
+        var rr=is.coast[i0]+(is.coast[(i0+1)%180]-is.coast[i0])*f;
+        r2.push([is.x+Math.cos(th)*rr*is.ru*pl.rx, is.y+Math.sin(th)*rr*is.ru*pl.ry]);
+      }
+      pl.coastPts.push(r2);
+    });
+  });
+})();
+
+/* tileable value-noise textures, sampled by the island bake */
+function makeNoiseTex(seed){
+  var tex=new Float32Array(256*256);
+  var periods=[4,8,16,32,64], amps=[0.5,0.25,0.125,0.0625,0.03125];
+  for(var y=0;y<256;y++) for(var x=0;x<256;x++){
+    var v=0, tot=0;
+    for(var o=0;o<5;o++){
+      var p=periods[o], gx=x/256*p, gy=y/256*p;
+      var ix=Math.floor(gx), iy=Math.floor(gy), fx=gx-ix, fy=gy-iy;
+      var ux=fx*fx*(3-2*fx), uy=fy*fy*(3-2*fy);
+      var a=hash2(ix%p,iy%p,seed+o*131), b=hash2((ix+1)%p,iy%p,seed+o*131);
+      var c=hash2(ix%p,(iy+1)%p,seed+o*131), d=hash2((ix+1)%p,(iy+1)%p,seed+o*131);
+      v+=amps[o]*(a+(b-a)*ux+(c-a)*uy+(a-b-c+d)*ux*uy); tot+=amps[o];
+    }
+    tex[y*256+x]=v/tot;
+  }
+  return tex;
+}
+var NOISE_A=makeNoiseTex(1717), NOISE_B=makeNoiseTex(4243);
+function sampleNoise(tex,x,y){
+  x%=256; if(x<0)x+=256; y%=256; if(y<0)y+=256;
+  var ix=Math.floor(x), iy=Math.floor(y), fx=x-ix, fy=y-iy;
+  var jx=(ix+1)%256, jy=(iy+1)%256;
+  var a=tex[iy*256+ix], b=tex[iy*256+jx], c=tex[jy*256+ix], d=tex[jy*256+jx];
+  return a+(b-a)*fx+(c-a)*fy+(a-b-c+d)*fx*fy;
+}
+(function bakePlaceTerrain(){
+  var FS=6; /* world px per field pixel, upscaled smooth like home */
+  PLACES.forEach(function(pl){
+    var ch=pl.char, coast=pl.coast, sector=pl.sector;
+    var x0=1e18,y0=1e18,x1=-1e18,y1=-1e18;
+    pl.coastPts.forEach(function(ring){ ring.forEach(function(p){
+      if(p[0]<x0)x0=p[0]; if(p[0]>x1)x1=p[0];
+      if(p[1]<y0)y0=p[1]; if(p[1]>y1)y1=p[1];
+    }); });
+    x0=Math.max(0,Math.floor(x0-380)); y0=Math.max(0,Math.floor(y0-380));
+    x1=Math.min(WORLD.w,Math.ceil(x1+380)); y1=Math.min(WORLD.h,Math.ceil(y1+380));
+    pl.bbox={x0:x0,y0:y0,x1:x1,y1:y1};
+    var w=Math.ceil((x1-x0)/FS), h=Math.ceil((y1-y0)/FS);
+    var elev=new Float32Array(w*h), sArr=new Float32Array(w*h), qArr=new Float32Array(w*h);
+    var offA=pl.seed*37.7, offB=pl.seed*91.3, offM=pl.seed*53.1, offT=pl.seed*17.9;
+    var cosR=pl.cosR, sinR=pl.sinR, invRx=1/pl.rx, invRy=1/pl.ry;
+    var px,py,x,y,i;
+    for(py=0;py<h;py++){
+      y=y0+(py+0.5)*FS;
+      var dy=y-pl.cy;
+      for(px=0;px<w;px++){
+        x=x0+(px+0.5)*FS; i=py*w+px;
+        var dx=x-pl.cx;
+        var u=(dx*cosR+dy*sinR)*invRx, v=(-dx*sinR+dy*cosR)*invRy;
+        var q=Math.sqrt(u*u+v*v);
+        qArr[i]=q;
+        var s=9, theta=0, nHill=-1;
+        if(q<1.78){
+          theta=Math.atan2(v,u);
+          var ct=theta*114.59156; /* COAST_N / 2pi */
+          ct%=COAST_N; if(ct<0)ct+=COAST_N;
+          var ci=Math.floor(ct), cf=ct-ci;
+          var R=coast[ci]+(coast[(ci+1)%COAST_N]-coast[ci])*cf;
+          s=q/R;
+        }
+        var eMain=-9;
+        if(s<1.3){
+          if(s>=1){
+            eMain=-(s-1)*1.45;
+          }else{
+            nHill=sampleNoise(NOISE_A,x*0.052+offA,y*0.052+offA*0.7);
+            var ridgeN=sampleNoise(NOISE_B,x*0.06+offB,y*0.06+offB*0.6);
+            ridgeN=0.5+(ridgeN-0.5)*1.8; if(ridgeN<0)ridgeN=0; else if(ridgeN>1)ridgeN=1;
+            var ridge=1-Math.abs(2*ridgeN-1);
+            var tIdx=Math.round(theta*114.59156)%COAST_N;
+            if(tIdx<0)tIdx+=COAST_N;
+            var hills=(nHill-0.5)*1.8*ch.hill*sstep(0.35,0.75,s)*(1-sstep(0.90,1.0,s));
+            var mtn=sector[tIdx]*sstep(0.45,0.80,s)*(1-sstep(0.90,1.0,s))
+                   *ch.mtn*(0.35+0.65*ridge*ridge);
+            var e=Math.pow(1-s,0.68)*0.92+hills+mtn;
+            var flat=1-sstep(0.52,0.95,q);
+            eMain=e+(0.36-e)*flat*0.85;
+          }
+        }
+        var eBest=eMain, sBest=s;
+        for(var ii=0;ii<pl.islets.length;ii++){
+          var is=pl.islets[ii];
+          var iu=(x-is.x)/(is.ru*pl.rx), iv=(y-is.y)/(is.ru*pl.ry);
+          var iq2=iu*iu+iv*iv;
+          if(iq2>=3.17) continue;
+          var iq=Math.sqrt(iq2);
+          var it=Math.atan2(iv,iu)*28.64789; /* 180 / 2pi */
+          it%=180; if(it<0)it+=180;
+          var ii0=Math.floor(it), iff=it-ii0;
+          var ir=is.coast[ii0]+(is.coast[(ii0+1)%180]-is.coast[ii0])*iff;
+          var isS=iq/ir, eIs;
+          if(isS>=1) eIs=-(isS-1)*1.45;
+          else{
+            if(nHill<0) nHill=sampleNoise(NOISE_A,x*0.052+offA,y*0.052+offA*0.7);
+            eIs=Math.pow(1-isS,0.7)*0.52+(nHill-0.5)*0.10*(1-isS);
+          }
+          if(eIs>eBest){ eBest=eIs; sBest=isS; }
+        }
+        elev[i]=eBest; sArr[i]=sBest;
+      }
+    }
+    var canvas=document.createElement("canvas");
+    canvas.width=w; canvas.height=h;
+    var g=canvas.getContext("2d");
+    var img=g.createImageData(w,h), data=img.data;
+    for(py=0;py<h;py++){
+      y=y0+(py+0.5)*FS;
+      for(px=0;px<w;px++){
+        x=x0+(px+0.5)*FS; i=py*w+px;
+        var s=sArr[i], o=i*4;
+        if(s>1.22){ data[o+3]=0; continue; }
+        var e=elev[i], q=qArr[i];
+        var grain=sampleNoise(NOISE_B,x*0.22+offB,y*0.22+offB*0.4);
+        var dhx=elev[py*w+(px+1<w?px+1:px)]-elev[py*w+(px>0?px-1:px)];
+        var dhy=elev[(py+1<h?py+1:py)*w+px]-elev[(py>0?py-1:py)*w+px];
+        var shade=1+(-dhx*5.5-dhy*4.2);
+        if(shade<0.58)shade=0.58; else if(shade>1.28)shade=1.28;
+        var r,gg,b,alpha=255,t;
+        if(s>1){
+          var depth=e<0?-e:0;
+          t=sstep(0,0.10,depth);
+          r=132+(64-132)*t; gg=212+(160-212)*t; b=208+(196-208)*t;
+          t=sstep(0.10,0.30,depth);
+          r+=(30-r)*t; gg+=(108-gg)*t; b+=(164-b)*t;
+          var wv=0.95+grain*0.10;
+          r*=wv; gg*=wv; b*=0.98+grain*0.04;
+          alpha=Math.round(255*(1-sstep(1.04+grain*0.05,1.20,s)));
+        }else{
+          var moist=0.5+(sampleNoise(NOISE_B,x*0.045+offM,y*0.045+offM*0.8)-0.5)*1.9+ch.moist;
+          var temp=0.5+(sampleNoise(NOISE_A,x*0.038+offT,y*0.038)-0.5)*1.8+ch.dry;
+          /* grass by moisture: dry -> grass -> wet, forest patches */
+          t=sstep(0.36,0.52,moist);
+          r=148+(74-148)*t; gg=156+(156-156)*t; b=70+(62-70)*t;
+          t=sstep(0.52,0.66,moist);
+          r+=(38-r)*t; gg+=(118-gg)*t; b+=(52-b)*t;
+          t=sstep(0.55,0.42,moist)*sstep(0.42,0.30,moist)*0.5;
+          r+=(104-r)*t; gg+=(186-gg)*t; b+=(76-b)*t;
+          t=sstep(0.56,0.70,moist)*0.65;
+          r+=(34-r)*t; gg+=(104-gg)*t; b+=(44-b)*t;
+          if(temp>0.58){
+            t=Math.min(0.6,(temp-0.58)*1.1);
+            r+=(168-r)*t; gg+=(166-gg)*t; b+=(92-b)*t;
+          }
+          if(e<0.16&&moist>0.60){ r+=(66-r)*0.45; gg+=(116-gg)*0.45; b+=(62-b)*0.45; }
+          /* shore sand into grassland by elevation */
+          t=sstep(0.045,0.13,e);
+          r=226+(r-226)*t; gg=210+(gg-210)*t; b=158+(b-158)*t;
+          t=sstep(ch.rock-0.22,ch.rock-0.02,e)*0.55;
+          r+=(92-r)*t; gg+=(148-gg)*t; b+=(70-b)*t;
+          t=sstep(ch.rock,ch.rock+0.20,e);
+          var rockR=132+(92-132)*grain, rockG=136+(96-136)*grain, rockB=142+(104-142)*grain;
+          r+=(rockR-r)*t; gg+=(rockG-gg)*t; b+=(rockB-b)*t;
+          t=sstep(ch.snow,ch.snow+0.18,e);
+          if(t>0){
+            var snowR=244+(190-244)*grain*0.7, snowG=249+(212-249)*grain*0.7, snowB=249+(224-249)*grain*0.7;
+            r+=(snowR-r)*t; gg+=(snowG-gg)*t; b+=(snowB-b)*t;
+          }
+          /* worn dirt where low and dry */
+          if(e<0.42&&temp>0.56){
+            t=sstep(0.56,0.72,temp)*sstep(0.42,0.30,e)*0.45;
+            r+=(124-r)*t; gg+=(88-gg)*t; b+=(54-b)*t;
+          }
+          /* town ground: paved urban core, dirt plaza in the towns,
+             green park patches where the moisture runs high */
+          var urbanMask=ch.urban*(1-sstep(0.46+grain*0.14,0.82+grain*0.14,q));
+          if(ch.urban>0.5&&moist>0.60) urbanMask*=0.18;
+          if(urbanMask>0.01&&s<0.94){
+            var paveR=158+(136-158)*grain, paveG=164+(144-164)*grain, paveB=152+(134-152)*grain;
+            var gx=Math.abs(((x/96)%1+1)%1-0.5), gy=Math.abs(((y/96)%1+1)%1-0.5);
+            var joint=Math.max(sstep(0.455,0.5,gx),sstep(0.455,0.5,gy))*0.13;
+            paveR*=1-joint; paveG*=1-joint; paveB*=1-joint;
+            t=urbanMask*0.92;
+            r+=(paveR-r)*t; gg+=(paveG-gg)*t; b+=(paveB-b)*t;
+          }
+          var plaza=(1-ch.urban)*0.42*(1-sstep(0.14+grain*0.12,0.42+grain*0.12,q));
+          if(plaza>0.01){ r+=(218-r)*plaza; gg+=(198-gg)*plaza; b+=(152-b)*plaza; }
+          /* beach, narrower where high ground meets the sea */
+          var sandF=sstep(0.91+grain*0.035,0.975,s)*(1-sstep(0.35,0.62,e)*0.78);
+          if(sandF>0.01){
+            t=sstep(0.96,1.0,s);
+            r+=((240+(224-240)*t)-r)*sandF;
+            gg+=((218+(198-218)*t)-gg)*sandF;
+            b+=((166+(146-166)*t)-b)*sandF;
+          }
+          var lv=0.86+grain*0.26;
+          r*=lv; gg*=lv; b*=lv;
+        }
+        r*=shade; gg*=shade; b=b*(2-shade)*0.5+b*shade*0.5;
+        /* lacy foam right at the waterline, like the home island */
+        if(s>0.972&&s<1.025){
+          var foamBand=1-Math.abs(s-1)/0.025;
+          var lace=0.45+0.55*Math.sin(s*430+grain*18);
+          t=(foamBand>0?foamBand:0)*(lace>0?lace:0)*0.8;
+          if(t>0.8)t=0.8;
+          r+=(250-r)*t; gg+=(252-gg)*t; b+=(250-b)*t;
+          if(alpha<200) alpha=200;
+        }
+        data[o]=r<0?0:r>255?255:r;
+        data[o+1]=gg<0?0:gg>255?255:gg;
+        data[o+2]=b<0?0:b>255?255:b;
+        data[o+3]=alpha;
+      }
+    }
+    g.putImageData(img,0,0);
+    pl.canvas=canvas; pl.fs=FS;
+    var mini=document.createElement("canvas");
+    mini.width=192; mini.height=Math.max(8,Math.round(192*h/w));
+    var mg2=mini.getContext("2d");
+    mg2.imageSmoothingEnabled=true;
+    if("imageSmoothingQuality" in mg2) mg2.imageSmoothingQuality="high";
+    mg2.drawImage(canvas,0,0,mini.width,mini.height);
+    pl.miniCanvas=mini;
+  });
 })();
 
 /* ---- fog of war: the map is unknown until walked / sailed ---- */
@@ -6196,67 +6729,156 @@ function drawGroundDetail(camX,camY,time){
   }
 }
 
-/* ---- the towns and city, drawn in the same smooth style ---- */
+/* ---- the island towns, drawn in the same smooth style ---- */
 function placePath(pl,scale){
+  /* the real coastline (and islets), scaled toward the centre */
   ctx.beginPath();
-  for(var i=0;i<=72;i++){
-    var a=i/72*Math.PI*2, e=placeEdge(pl,a)*scale;
-    var x=pl.cx+Math.cos(a)*pl.rx*e, y=pl.cy+Math.sin(a)*pl.ry*e;
-    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-  }
-  ctx.closePath();
+  (pl.coastPts||[]).forEach(function(ring){
+    ring.forEach(function(p,i){
+      var x=pl.cx+(p[0]-pl.cx)*scale, y=pl.cy+(p[1]-pl.cy)*scale;
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    });
+    ctx.closePath();
+  });
 }
 function drawPlacesGround(camX,camY,time){
   PLACES.forEach(function(pl){
-    if(pl.cx+pl.rx*1.2<camX||pl.cx-pl.rx*1.2>camX+VW||pl.cy+pl.ry*1.2<camY||pl.cy-pl.ry*1.2>camY+VH) return;
-    /* shallows, beach, then the town ground itself */
-    placePath(pl,1.09);
-    ctx.fillStyle="rgba(120,205,220,.4)"; ctx.fill();
-    placePath(pl,1.025);
-    ctx.fillStyle=vgrad(pl.cy-pl.ry,pl.cy+pl.ry,[[0,"#eeddab"],[1,"#dfc48e"]]); ctx.fill();
-    placePath(pl,0.955);
-    if(pl.kind==="city")
-      ctx.fillStyle=vgrad(pl.cy-pl.ry,pl.cy+pl.ry,[[0,"#aeb6a8"],[0.5,"#9aa392"],[1,"#8b9484"]]);
-    else
-      ctx.fillStyle=vgrad(pl.cy-pl.ry,pl.cy+pl.ry,[[0,"#79b657"],[0.55,"#68a84b"],[1,"#579544"]]);
+    var bb=pl.bbox;
+    if(!bb||bb.x1<camX||bb.x0>camX+VW||bb.y1<camY||bb.y0>camY+VH) return;
+    /* baked island terrain: height field, biomes, beach, shallows */
+    var ix0=Math.max(bb.x0,camX-4), iy0=Math.max(bb.y0,camY-4);
+    var ix1=Math.min(bb.x1,camX+VW+4), iy1=Math.min(bb.y1,camY+VH+4);
+    if(ix1>ix0&&iy1>iy0)
+      ctx.drawImage(pl.canvas,
+        (ix0-bb.x0)/pl.fs,(iy0-bb.y0)/pl.fs,(ix1-ix0)/pl.fs,(iy1-iy0)/pl.fs,
+        ix0,iy0,ix1-ix0,iy1-iy0);
+    /* animated foam curling along the real shoreline */
+    ctx.lineCap="round"; ctx.lineJoin="round";
+    ctx.strokeStyle="rgba(248,253,252,"+(0.34+Math.sin(time*1.6+pl.seed)*0.13)+")";
+    ctx.lineWidth=3.2;
+    ctx.setLineDash([30,38]); ctx.lineDashOffset=-time*26;
+    placePath(pl,1.0); ctx.stroke();
+    ctx.strokeStyle="rgba(248,253,252,.16)"; ctx.lineWidth=6;
+    ctx.setLineDash([52,64]); ctx.lineDashOffset=time*17;
+    placePath(pl,1.012); ctx.stroke();
+    ctx.setLineDash([]);
+    /* irregular town green / plaza at the heart of the island */
+    var blobR=pl.kind==="city"?300:320;
+    ctx.beginPath();
+    for(var bi=0;bi<=40;bi++){
+      var ba=bi/40*Math.PI*2;
+      var br=blobR*(0.82+0.16*Math.sin(ba*3+pl.seed*2.1)+0.10*Math.sin(ba*5+pl.seed*4.3));
+      var bx=pl.cx+Math.cos(ba)*br, by=pl.cy+Math.sin(ba)*br*0.72;
+      if(bi===0) ctx.moveTo(bx,by); else ctx.lineTo(bx,by);
+    }
+    ctx.closePath();
+    ctx.fillStyle=pl.kind==="city"?"rgba(111,174,84,.4)":"rgba(226,205,160,.32)";
     ctx.fill();
-    /* ground texture: grass tufts or paving joints, clipped to land */
-    ctx.save(); placePath(pl,0.955); ctx.clip();
-    var cell=150;
-    for(var gy=Math.floor((pl.cy-pl.ry)/cell);gy<=Math.floor((pl.cy+pl.ry)/cell);gy++)
-    for(var gx=Math.floor((pl.cx-pl.rx)/cell);gx<=Math.floor((pl.cx+pl.rx)/cell);gx++){
-      var hx=gx*cell+hash2(gx,gy,881)*cell, hy=gy*cell+hash2(gx,gy,883)*cell;
-      if(hx<camX-80||hx>camX+VW+80||hy<camY-80||hy>camY+VH+80) continue;
-      if(pl.kind==="city"){
-        ctx.fillStyle=hash2(gx,gy,887)>0.5?"rgba(255,255,255,.07)":"rgba(40,55,45,.08)";
-        ell(hx,hy,52,30,hash2(gx,gy,889)*3);
-      }else{
-        ctx.strokeStyle="rgba(46,116,40,.5)"; ctx.lineWidth=2; ctx.lineCap="round";
-        ctx.beginPath();
-        for(var b=-2;b<=2;b++){
-          ctx.moveTo(hx+b*4,hy+3);
-          ctx.quadraticCurveTo(hx+b*5,hy-6,hx+b*7,hy-12-Math.abs(b));
-        }
-        ctx.stroke();
-        if(hash2(gx,gy,891)>0.72){
-          ctx.fillStyle=["#ff9fbc","#ffd166","#ffffff"][Math.floor(hash2(gx,gy,893)*3)%3];
-          circ(hx+16,hy-8,3.2); circ(hx+23,hy-4,2.6);
-        }
+  });
+  /* live ground detail on the islands, batched like the home
+     island's: blades, flowers, sand grain, rock facets */
+  var cell=54;
+  var blades=[[],[],[]], petals=[[],[],[]], centres=[], grains=[], facets=[], pebbles=[];
+  for(var gy=Math.floor(camY/cell)-1;gy<=Math.floor((camY+VH)/cell)+1;gy++)
+  for(var gx=Math.floor(camX/cell)-1;gx<=Math.floor((camX+VW)/cell)+1;gx++){
+    var hx=gx*cell+hash2(gx,gy,881)*cell, hy=gy*cell+hash2(gx,gy,883)*cell;
+    var pl=null;
+    for(var pi=0;pi<PLACES.length;pi++){
+      var cand=PLACES[pi];
+      if(cand.bbox&&hx>cand.bbox.x0&&hx<cand.bbox.x1&&hy>cand.bbox.y0&&hy<cand.bbox.y1){ pl=cand; break; }
+    }
+    if(!pl) continue;
+    var d=placeDist(pl,hx,hy);
+    if(d>0.985||d<0.02) continue;
+    if(roadAt(hx,hy)||buildingBlocked(hx,hy)) continue;
+    var loc=placeLocal(pl,hx,hy);
+    var urban=pl.char.urban*(1-sstep(0.48,0.84,loc.q));
+    var h1=hash2(gx,gy,891), h2=hash2(gx,gy,893);
+    if(d>0.925){ /* beach: grain and pebbles */
+      for(var k=0;k<7;k++)
+        grains.push([hx+(hash2(gx*7+k,gy,897)-0.5)*46,hy+(hash2(gx,gy*7+k,899)-0.5)*40]);
+      if(h1>0.62) pebbles.push([hx+10-h2*20,hy+6-h1*12,5+h2*6]);
+      continue;
+    }
+    var sIdx=((Math.round(loc.theta/(Math.PI*2)*COAST_N)%COAST_N)+COAST_N)%COAST_N;
+    if(pl.sector[sIdx]>0.5&&d>0.52&&d<0.92&&h1>0.42){ /* high ground */
+      facets.push([hx-16+h2*20,hy-8+h1*14,10+h2*16]);
+      if(h2>0.55) pebbles.push([hx+12,hy+10,6+h1*7]);
+      continue;
+    }
+    if(urban>0.55){ /* paved core: speckle + planters */
+      if(h1>0.5) grains.push([hx,hy]);
+      if(h1>0.86){
+        petals[Math.floor(h2*3)%3].push([hx+8,hy-6]);
+        centres.push([hx+8,hy-6]);
+      }
+      continue;
+    }
+    for(var b=0;b<6;b++){
+      var bx2=hx+(hash2(gx*13+b,gy*7,901)-0.5)*46;
+      var by2=hy+(hash2(gx*7,gy*13+b,903)-0.5)*40;
+      blades[b%3].push([bx2,by2,(hash2(b,gx+gy,905)-0.5)*6,6.5+hash2(b,gy,907)*6]);
+    }
+    if(h1>0.74){
+      var ci=Math.floor(h2*3)%3;
+      for(var f=0;f<3;f++){
+        petals[ci].push([hx-12+f*13+h2*6,hy-6+((f*7)%11)]);
+        centres.push([hx-12+f*13+h2*6,hy-6+((f*7)%11)]);
       }
     }
-    /* city park + plaza */
-    if(pl.kind==="city"){
-      ctx.fillStyle="#6fae54"; ell(11100,9200,300,215);
-      ctx.fillStyle="#7fbc60"; ell(11100,9200,255,178);
-      ctx.fillStyle="rgba(240,230,200,.85)"; ell(11100,9200,74,52);
-    }else{
-      ctx.fillStyle="rgba(232,214,170,.9)";
-      ell(pl.cx,pl.cy,330,215);
-      ctx.fillStyle="rgba(220,196,148,.9)";
-      ell(pl.cx,pl.cy,270,170);
-    }
-    ctx.restore();
+  }
+  ctx.lineCap="round";
+  ["rgba(24,92,36,.55)","rgba(52,140,48,.58)","rgba(116,196,84,.55)"].forEach(function(tone,ti){
+    if(!blades[ti].length) return;
+    ctx.strokeStyle=tone; ctx.lineWidth=1.6;
+    ctx.beginPath();
+    blades[ti].forEach(function(b){
+      ctx.moveTo(b[0],b[1]);
+      ctx.quadraticCurveTo(b[0]+b[2]*0.4,b[1]-b[3]*0.6,b[0]+b[2],b[1]-b[3]);
+    });
+    ctx.stroke();
   });
+  if(grains.length){
+    ctx.fillStyle="rgba(255,252,238,.7)";
+    ctx.beginPath();
+    grains.forEach(function(p){ ctx.moveTo(p[0]+1.3,p[1]); ctx.arc(p[0],p[1],1.3,0,Math.PI*2); });
+    ctx.fill();
+  }
+  if(pebbles.length){
+    pebbles.forEach(function(p){
+      var pg=ctx.createRadialGradient(p[0]-p[2]*0.3,p[1]-p[2]*0.4,1,p[0],p[1],p[2]);
+      pg.addColorStop(0,"#c2c6ca"); pg.addColorStop(1,"#7d848c");
+      ctx.fillStyle=pg; ell(p[0],p[1],p[2],p[2]*0.62,0.2);
+    });
+  }
+  if(facets.length){
+    ctx.strokeStyle="rgba(58,64,72,.5)"; ctx.lineWidth=1.9;
+    ctx.beginPath();
+    facets.forEach(function(f){
+      ctx.moveTo(f[0],f[1]);
+      ctx.lineTo(f[0]+f[2]*0.6,f[1]+4);
+      ctx.lineTo(f[0]+f[2],f[1]+10);
+    });
+    ctx.stroke();
+  }
+  ["#ff9fbc","#ffd166","#ffffff"].forEach(function(col,ci){
+    if(!petals[ci].length) return;
+    ctx.fillStyle=col;
+    ctx.beginPath();
+    petals[ci].forEach(function(p){
+      for(var qq=0;qq<5;qq++){
+        var a=qq/5*Math.PI*2, fx=p[0]+Math.cos(a)*3.1, fy=p[1]+Math.sin(a)*3.1;
+        ctx.moveTo(fx+2.5,fy); ctx.arc(fx,fy,2.5,0,Math.PI*2);
+      }
+    });
+    ctx.fill();
+  });
+  if(centres.length){
+    ctx.fillStyle="#f2a541";
+    ctx.beginPath();
+    centres.forEach(function(p){ ctx.moveTo(p[0]+2,p[1]); ctx.arc(p[0],p[1],2,0,Math.PI*2); });
+    ctx.fill();
+  }
   /* piers */
   PIERS.forEach(function(pr){
     if(pr.x1<camX-60||pr.x0>camX+VW+60||pr.y1<camY-60||pr.y0>camY+VH+60) return;
@@ -7071,10 +7693,9 @@ function drawMinimap(){
   mmx.drawImage(minimapCanvas,0,0,w*ISLAND.w/WORLD.w,h*ISLAND.h/WORLD.h);
   var sx=w/WORLD.w, sy=h/WORLD.h;
   PLACES.forEach(function(pl){
-    mmx.fillStyle="#e6d5a2";
-    mmx.beginPath(); mmx.ellipse(pl.cx*sx,pl.cy*sy,pl.rx*sx,pl.ry*sy,0,0,Math.PI*2); mmx.fill();
-    mmx.fillStyle=pl.kind==="city"?"#9aa392":"#68a84b";
-    mmx.beginPath(); mmx.ellipse(pl.cx*sx,pl.cy*sy,pl.rx*0.94*sx,pl.ry*0.94*sy,0,0,Math.PI*2); mmx.fill();
+    if(!pl.miniCanvas||!pl.bbox) return;
+    mmx.drawImage(pl.miniCanvas,pl.bbox.x0*sx,pl.bbox.y0*sy,
+      (pl.bbox.x1-pl.bbox.x0)*sx,(pl.bbox.y1-pl.bbox.y0)*sy);
   });
   mmx.strokeStyle="#8a939c"; mmx.lineWidth=Math.max(1.6,BRIDGE.w*sy);
   mmx.beginPath(); mmx.moveTo(BRIDGE.x0*sx,BRIDGE.y*sy); mmx.lineTo(BRIDGE.x1*sx,BRIDGE.y*sy); mmx.stroke();
@@ -7113,7 +7734,14 @@ function drawMinimap(){
   /* town / city silhouettes through the fog; names once discovered */
   PLACES.forEach(function(pl){
     mmx.strokeStyle="rgba(255,243,214,0.55)"; mmx.lineWidth=1.4;
-    mmx.beginPath(); mmx.ellipse(pl.cx*sx,pl.cy*sy,pl.rx*sx,pl.ry*sy,0,0,Math.PI*2); mmx.stroke();
+    mmx.beginPath();
+    (pl.coastPts||[]).forEach(function(ring){
+      ring.forEach(function(p,i){
+        if(i===0) mmx.moveTo(p[0]*sx,p[1]*sy); else mmx.lineTo(p[0]*sx,p[1]*sy);
+      });
+      mmx.closePath();
+    });
+    mmx.stroke();
     if(S.discovered[pl.id])
       mapDot(mmx,pl.cx*sx,pl.cy*sy,4.6,pl.kind==="city"?"#7d8aa0":"#e8b34b","rgba(60,45,15,.8)");
   });
@@ -7360,19 +7988,16 @@ function drawBigMap(time){
      unexplored map, coastline over the fog */
   g.drawImage(terrainCanvas,SX(0),SY(0),ISLAND.w*sc,ISLAND.h*sc);
   PLACES.forEach(function(pl){
-    g.fillStyle="#e6d5a2";
-    g.beginPath(); g.ellipse(SX(pl.cx),SY(pl.cy),pl.rx*sc,pl.ry*sc,0,0,Math.PI*2); g.fill();
-    g.fillStyle=pl.kind==="city"?"#9aa392":"#68a84b";
-    g.beginPath(); g.ellipse(SX(pl.cx),SY(pl.cy),pl.rx*0.94*sc,pl.ry*0.94*sc,0,0,Math.PI*2); g.fill();
-    if(pl.kind==="city"){
-      g.strokeStyle="rgba(76,82,88,.85)"; g.lineWidth=Math.max(1.4,190*sc); g.lineCap="round";
-      [10400,11800,13200].forEach(function(x){
-        g.beginPath(); g.moveTo(SX(x),SY(7900)); g.lineTo(SX(x),SY(10500)); g.stroke();
-      });
-      [8300,9200,10100].forEach(function(y){
-        g.beginPath(); g.moveTo(SX(9900),SY(y)); g.lineTo(SX(13700),SY(y)); g.stroke();
-      });
-    }
+    if(!pl.canvas||!pl.bbox) return;
+    g.drawImage(pl.canvas,SX(pl.bbox.x0),SY(pl.bbox.y0),
+      (pl.bbox.x1-pl.bbox.x0)*sc,(pl.bbox.y1-pl.bbox.y0)*sc);
+  });
+  /* every island's streets, under the fog like the terrain */
+  g.lineCap="round";
+  ROADS.forEach(function(r){
+    g.strokeStyle=r[5]==="asphalt"?"rgba(66,72,78,.9)":"rgba(178,148,102,.9)";
+    g.lineWidth=Math.max(1.1,r[4]*sc*0.82);
+    g.beginPath(); g.moveTo(SX(r[0]),SY(r[1])); g.lineTo(SX(r[2]),SY(r[3])); g.stroke();
   });
   g.strokeStyle="#8a939c"; g.lineWidth=Math.max(1.6,BRIDGE.w*sc); g.lineCap="round";
   g.beginPath(); g.moveTo(SX(BRIDGE.x0),SY(BRIDGE.y)); g.lineTo(SX(BRIDGE.x1),SY(BRIDGE.y)); g.stroke();
@@ -7381,7 +8006,14 @@ function drawBigMap(time){
   PLACES.forEach(function(pl){
     g.strokeStyle="rgba(255,243,214,0.5)";
     g.lineWidth=clampN(sc*7,1.2,3);
-    g.beginPath(); g.ellipse(SX(pl.cx),SY(pl.cy),pl.rx*sc,pl.ry*sc,0,0,Math.PI*2); g.stroke();
+    g.beginPath();
+    (pl.coastPts||[]).forEach(function(ring){
+      ring.forEach(function(p,i){
+        if(i===0) g.moveTo(SX(p[0]),SY(p[1])); else g.lineTo(SX(p[0]),SY(p[1]));
+      });
+      g.closePath();
+    });
+    g.stroke();
   });
   /* the edge of the known map */
   g.strokeStyle="rgba(255,255,255,0.38)"; g.lineWidth=2;
