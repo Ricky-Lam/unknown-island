@@ -907,6 +907,72 @@
   body.force-landscape .shopRow { padding:6px 9px; margin-bottom:6px; }
   body.force-landscape .shopRow .sic { flex-basis:32px; height:32px; }
   body.force-landscape .shopBtn { min-height:31px; padding:4px 12px; }
+  /* ===== Hotwire minigame: steal a car in two quick taps ===== */
+  #hotwireOverlay { z-index: 29; background: rgba(10,26,40,.58); }
+  #hotwireOverlay, #hotwireOverlay * { touch-action: none; }
+  .sheet.hotwireSheet { width: min(520px, 100%); text-align: left; padding: 22px 24px 18px; }
+  .hwHead { display: flex; align-items: center; gap: 10px; }
+  .hwHead h2 { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: .06em; color: #1d4630; }
+  .hwDiff {
+    margin-left: auto; font-size: 12.5px; font-weight: 900; color: #8a5f10;
+    background: rgba(255,201,60,.24); border: 1px solid rgba(217,154,22,.45);
+    border-radius: 999px; padding: 4px 12px; white-space: nowrap;
+  }
+  .hwSub { margin: 7px 0 14px; font-size: 14.5px; font-weight: 700; line-height: 1.55; color: #5a4630; }
+  .hwSub b { color: #1e7a46; }
+  .hwStages { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+  .hwStages span:not(.hwArrow) {
+    font-size: 14px; font-weight: 900; color: #8a7a5c; padding: 6px 15px; border-radius: 999px;
+    background: rgba(130,105,60,.12); border: 1px solid rgba(130,105,60,.2);
+  }
+  .hwStages span.on { color: #fff; background: linear-gradient(180deg,#57b368,#2e7d4f); border-color: rgba(255,255,255,.5); box-shadow: 0 6px 14px rgba(46,125,79,.35); }
+  .hwStages span.done { color: #1e7a46; background: rgba(87,179,104,.18); border-color: rgba(46,125,79,.4); }
+  .hwArrow { font-weight: 900; color: #b09a6a; }
+  .hwBar {
+    position: relative; height: 46px; border-radius: 14px; overflow: hidden;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 2px, transparent 2px 10%),
+      linear-gradient(180deg, #33424e, #1e2a33);
+    box-shadow: inset 0 3px 10px rgba(0,0,0,.55), inset 0 -1px 0 rgba(255,255,255,.18), 0 8px 20px rgba(13,44,60,.25);
+  }
+  .hwZone {
+    position: absolute; top: 0; bottom: 0;
+    background: linear-gradient(180deg, #8bf0a4, #2e9e5b);
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.65), 0 0 18px rgba(87,220,130,.55);
+  }
+  .hwNeedle {
+    position: absolute; top: -2px; bottom: -2px; width: 7px; margin-left: -3.5px;
+    background: linear-gradient(180deg, #fff6d8, #ffb703);
+    border-radius: 4px; box-shadow: 0 0 0 1.5px rgba(90,50,0,.55), 0 0 14px rgba(255,183,3,.8);
+  }
+  .hwMsg { min-height: 22px; margin: 10px 0 4px; font-size: 14.5px; font-weight: 900; color: #b3541e; }
+  .hwBtns { display: flex; gap: 10px; align-items: stretch; margin-top: 6px; }
+  .hwAttempt { flex: 1; min-height: 64px; font-size: 22px; padding: 14px 20px; }
+  .hwCancel { margin-left: 0; min-height: 64px; }
+  .hwKeys { margin: 11px 0 0; font-size: 12px; font-weight: 700; color: #8a7a5c; text-align: center; }
+  @keyframes hwShake { 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-4px); } 90% { transform: translateX(2px); } }
+  .hotwireSheet.shake { animation: hwShake .34s ease; }
+  @media (orientation: landscape) and (max-height: 540px) {
+    .sheet.hotwireSheet { padding: 14px 20px 12px; }
+    .hwHead h2 { font-size: 21px; }
+    .hwSub { margin: 4px 0 9px; font-size: 13.5px; }
+    .hwStages { margin-bottom: 9px; }
+    .hwBar { height: 40px; }
+    .hwMsg { min-height: 19px; margin: 7px 0 2px; font-size: 13.5px; }
+    .hwAttempt, .hwCancel { min-height: 54px; }
+    .hwAttempt { font-size: 19px; }
+    .hwKeys { display: none; }
+  }
+  body.force-landscape .sheet.hotwireSheet { padding: 14px 20px 12px; }
+  body.force-landscape .hwHead h2 { font-size: 21px; }
+  body.force-landscape .hwSub { margin: 4px 0 9px; font-size: 13.5px; }
+  body.force-landscape .hwStages { margin-bottom: 9px; }
+  body.force-landscape .hwBar { height: 40px; }
+  body.force-landscape .hwMsg { min-height: 19px; margin: 7px 0 2px; font-size: 13.5px; }
+  body.force-landscape .hwAttempt, body.force-landscape .hwCancel { min-height: 54px; }
+  body.force-landscape .hwAttempt { font-size: 19px; }
+  body.force-landscape .hwKeys { display: none; }
+  @media (prefers-reduced-motion: reduce) { .hotwireSheet.shake { animation: none; } }
 </style>
 
 </head>
@@ -1007,6 +1073,22 @@
       <div class="shopCol"><h3>賣俾佢</h3><div id="shopSell"></div></div>
       <div class="shopCol"><h3>買入</h3><div id="shopBuy"></div></div>
     </div>
+  </div>
+</div>
+
+<!-- Hotwire: stealing a car is a two-tap minigame, a few seconds -->
+<div class="overlay" id="hotwireOverlay" hidden>
+  <div class="sheet hotwireSheet" id="hotwireSheet" role="dialog" aria-modal="true" aria-label="撬車小遊戲">
+    <div class="hwHead"><h2 id="hotwireTitle">撬車</h2><span class="hwDiff" id="hotwireDiff"></span></div>
+    <p class="hwSub">指針入到<b>綠色區</b>嗰陣撳掣，兩下搞掂。撳錯兩次會響警報，警察會嚟。</p>
+    <div class="hwStages"><span id="hwStage1">1 · 撬鎖</span><span class="hwArrow">→</span><span id="hwStage2">2 · 接線</span></div>
+    <div class="hwBar" id="hotwireBar"><div class="hwZone" id="hotwireZone"></div><div class="hwNeedle" id="hotwireNeedle"></div></div>
+    <p class="hwMsg" id="hotwireMsg" role="status"></p>
+    <div class="hwBtns">
+      <button class="bigBtn hwAttempt" id="hotwireBtn" type="button">撬鎖！</button>
+      <button class="ghostBtn hwCancel" id="hotwireCancel" type="button">收手</button>
+    </div>
+    <p class="hwKeys">鍵盤：空白鍵 / E　·　手掣：A　·　Esc 收手</p>
   </div>
 </div>
 
@@ -2539,7 +2621,7 @@ function renderBackpack(){
   });
 }
 function openBackpack(){
-  if(!S.started || S.paused || backpackOpen || mapOpen || shopOpen || journalOpen) return;
+  if(!S.started || S.paused || backpackOpen || mapOpen || shopOpen || journalOpen || hotwireOpen) return;
   ensureAudio();
   backpackOpen=true;
   $("backpackOverlay").hidden=false;
@@ -2578,6 +2660,7 @@ $("mapBtn").addEventListener("click", function(){ toggleMap(); $("mapBtn").blur(
 /* ================= Town life: NPCs, cars, trade, crime ================= */
 var npcs, cars, oreNodes, tracers, treasureCaches;
 var shopOpen, currentShop, lastShotT=-9;
+var hotwireOpen=false, hotwire=null;
 function resetTownLife(){
   npcs=NPC_DEFS.map(function(d,i){
     return { id:i, role:d.role, shop:d.shop||null, name:d.name, place:d.place,
@@ -2602,6 +2685,8 @@ function resetTownLife(){
   });
   tracers=[];
   shopOpen=false; currentShop=null;
+  hotwireOpen=false; hotwire=null;
+  var hwOv=document.getElementById("hotwireOverlay"); if(hwOv) hwOv.hidden=true;
 }
 function addCoins(n,x,y){
   S.coins=Math.max(0,S.coins+n);
@@ -2913,7 +2998,7 @@ function buyItem(id){
   renderShop(); refreshUI();
 }
 function openShop(shopId){
-  if(!S.started||S.paused||shopOpen||mapOpen||backpackOpen||journalOpen) return;
+  if(!S.started||S.paused||shopOpen||mapOpen||backpackOpen||journalOpen||hotwireOpen) return;
   ensureAudio();
   currentShop=shopId; shopOpen=true;
   $("shopOverlay").hidden=false;
@@ -2992,7 +3077,7 @@ function damageCar(c,dmg,byGun){
   refreshUI();
 }
 function shootGun(){
-  if(!S.started||S.paused||shopOpen||mapOpen||backpackOpen||S.onBoat) return;
+  if(!S.started||S.paused||shopOpen||mapOpen||backpackOpen||hotwireOpen||S.onBoat) return;
   var gun=bestGun();
   if(!gun) return;
   if(S.shootCd>0) return;
@@ -3083,19 +3168,138 @@ function updateRace(dt){
     }
   }
 }
+/* ---- stealing a vehicle: two quick taps, a few seconds ----
+   Your own vehicle (or one you already stole) you just get in.
+   Anyone else's: tap when the needle is in the green to pick the
+   lock, tap again to hotwire it. Two misses trip the alarm. */
+function vehicleName(c){
+  return {car:"私家車",truck:"貨車",sports:"跑車",police:"警車",heli:"直升機"}[c.kind]||"車";
+}
+function needsHotwire(c){
+  return !!c && !c.dead && !c.traffic && !c.owned && !c.stolen;
+}
 function enterCar(c){
   if(c.dead){ toast("部車壞咗"); sfx("fail"); return; }
   if(c.traffic){ toast("部車行緊，截唔到"); return; }
+  if(needsHotwire(c)){ openHotwire(c); return; }
+  enterCarDirect(c,false);
+}
+function enterCarDirect(c,hotwired){
   S.inCar=c.id; S.carVX=0; S.carVY=0; mouseTarget=null;
   S.px=c.x; S.py=c.y;
   sfx("car");
-  if(c.police) addWanted(2,"偷警車！");
-  else if(!c.owned && !c.stolen && placeAt(c.x,c.y)){
-    c.stolen=true; addWanted(1,"偷車！");
+  toast(hotwired?"著車！揸走啦":(c.kind==="heli"?"上直升機":"上車"),1600);
+  if(!c.owned && !c.stolen){
+    c.stolen=true;
+    addWanted(c.police?2:1,c.police?"偷警車！":(c.kind==="heli"?"偷直升機！":"偷車！"));
   }
-  toast(c.kind==="heli"?"上直升機":"上車",1600);
   refreshUI();
 }
+function hotwireParams(c,stage){
+  var base={car:[78,28],truck:[84,24],sports:[96,20],heli:[92,21],police:[104,17]}[c.kind]||[80,26];
+  var driveBonus=Math.min(6,Math.max(0,((S.skills&&S.skills.drive?S.skills.drive.lv:1)-1)*1.5));
+  var speed=base[0]+(stage-1)*12;
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) speed*=0.65;
+  return { speed:speed, width:Math.max(12,base[1]-(stage-1)*3+driveBonus) };
+}
+function rollHotwireZone(){
+  var p=hotwireParams(hotwire.car,hotwire.stage);
+  hotwire.speed=p.speed; hotwire.zoneW=p.width;
+  hotwire.zoneX=6+Math.random()*Math.max(1,88-p.width);
+  var zone=$("hotwireZone");
+  zone.style.left=hotwire.zoneX+"%"; zone.style.width=hotwire.zoneW+"%";
+}
+function renderHotwire(msg){
+  var c=hotwire.car;
+  $("hotwireTitle").textContent=c.kind==="heli"?"偷直升機":"撬"+vehicleName(c);
+  $("hotwireDiff").textContent=c.police||c.kind==="sports"?"好棘手":
+    (c.kind==="truck"||c.kind==="heli")?"棘手":"普通";
+  $("hwStage1").className=hotwire.stage>1?"done":"on";
+  $("hwStage2").className=hotwire.stage>1?"on":"";
+  $("hotwireBtn").textContent=hotwire.stage===1?"撬鎖！":"接線！";
+  $("hotwireMsg").textContent=msg||"";
+  $("hotwireNeedle").style.left=hotwire.pos+"%";
+}
+function openHotwire(c){
+  if(!S.started||S.paused||hotwireOpen||shopOpen||mapOpen||backpackOpen||journalOpen) return;
+  ensureAudio();
+  hotwire={car:c,stage:1,misses:0,pos:0,dir:1,last:0,raf:0,speed:80,zoneX:40,zoneW:26};
+  hotwireOpen=true;
+  $("hotwireOverlay").hidden=false;
+  setCraftNav(false);
+  mouseTarget=null; keys={};
+  joy.active=false; joy.dx=0; joy.dy=0;
+  joyKnob.style.transform="translate(-50%,-50%)";
+  rollHotwireZone();
+  renderHotwire("");
+  beep(520,0.07,"square",0.05,380);
+  hotwire.raf=requestAnimationFrame(hotwireTick);
+}
+function hotwireTick(now){
+  if(!hotwireOpen||!hotwire) return;
+  if(hotwire.last){
+    var dt=Math.min(0.05,(now-hotwire.last)/1000);
+    hotwire.pos+=hotwire.dir*hotwire.speed*dt;
+    if(hotwire.pos>=100){ hotwire.pos=100-(hotwire.pos-100); hotwire.dir=-1; }
+    else if(hotwire.pos<=0){ hotwire.pos=-hotwire.pos; hotwire.dir=1; }
+    $("hotwireNeedle").style.left=hotwire.pos+"%";
+  }
+  hotwire.last=now;
+  hotwire.raf=requestAnimationFrame(hotwireTick);
+}
+function closeHotwire(){
+  if(!hotwireOpen) return;
+  if(hotwire&&hotwire.raf) cancelAnimationFrame(hotwire.raf);
+  hotwireOpen=false; hotwire=null;
+  $("hotwireOverlay").hidden=true;
+  keys={};
+}
+function cancelHotwire(){
+  if(!hotwireOpen) return;
+  closeHotwire();
+  toast("收手，冇人發現",1800);
+  beep(440,0.09,"sine",0.06,330);
+}
+function attemptHotwire(){
+  if(!hotwireOpen||!hotwire) return;
+  ensureAudio();
+  var inZone=hotwire.pos>=hotwire.zoneX && hotwire.pos<=hotwire.zoneX+hotwire.zoneW;
+  if(inZone){
+    if(hotwire.stage===1){
+      hotwire.stage=2; hotwire.pos=100; hotwire.dir=-1; hotwire.last=0;
+      sfx("pick");
+      rollHotwireZone();
+      renderHotwire("門開咗！接線著車");
+    }else{
+      var c=hotwire.car;
+      closeHotwire();
+      sfx("craft");
+      gainSkill("drive",6); gainXP(8);
+      enterCarDirect(c,true);
+    }
+    return;
+  }
+  hotwire.misses++;
+  sfx("horn");
+  var sheet=$("hotwireSheet");
+  sheet.classList.remove("shake"); void sheet.offsetWidth; sheet.classList.add("shake");
+  if(hotwire.misses>=2){
+    closeHotwire();
+    sfx("siren");
+    addWanted(1,"警報響起，撬車俾人發現！");
+    refreshUI();
+  }else{
+    rollHotwireZone();
+    renderHotwire("警報嗶一聲！仲有一次機會");
+  }
+}
+$("hotwireBtn").addEventListener("pointerdown",function(e){
+  e.preventDefault(); lastInput="touch"; attemptHotwire();
+});
+$("hotwireCancel").addEventListener("click",function(){ cancelHotwire(); $("hotwireCancel").blur(); });
+$("hotwireOverlay").addEventListener("click",function(e){
+  if(e.target===$("hotwireOverlay")) cancelHotwire();
+});
 function exitCar(){
   var c=cars[S.inCar];
   if(c&&c.kind==="heli"&&!walkable(S.px,S.py)){
@@ -3266,7 +3470,7 @@ function renderJournal(){
   $("journalBody").innerHTML=html;
 }
 function openJournal(){
-  if(!S.started||S.paused||journalOpen||mapOpen||backpackOpen||shopOpen) return;
+  if(!S.started||S.paused||journalOpen||mapOpen||backpackOpen||shopOpen||hotwireOpen) return;
   ensureAudio();
   journalOpen=true;
   $("journalOverlay").hidden=false;
@@ -3384,7 +3588,7 @@ function currentTarget(){
   var trader=nearest(npcs,96,function(o){return o.role==="trader"&&o.state!=="down";});
   if(trader) cands.push({kind:"trader",obj:trader.obj,dist:trader.dist-34,btn:"交易"});
   var car=nearest(cars,118,function(o){return !o.dead&&!o.traffic;});
-  if(car) cands.push({kind:"car",obj:car.obj,dist:car.dist-20,btn:car.obj.kind==="heli"?"上直升機":"上車"});
+  if(car) cands.push({kind:"car",obj:car.obj,dist:car.dist-20,btn:needsHotwire(car.obj)?(car.obj.kind==="heli"?"偷直升機":"撬車"):(car.obj.kind==="heli"?"上直升機":"上車")});
   var cache=nearest(treasureCaches||[],78,function(o){return o.openedDay!==dayIndex();});
   if(cache) cands.push({kind:"cache",obj:cache.obj,dist:cache.dist-26,btn:"開寶箱"});
   var animal=nearest(animals,86,function(o){return o.state!=="dead";});
@@ -3776,6 +3980,10 @@ window.addEventListener("keydown", function(e){
   if(!e.repeat){
     if(!$("startOverlay").hidden){
       if(k==="enter" || k===" ") startGame();
+    }else if(hotwireOpen){
+      lastInput="keyboard";
+      if(k==="escape") cancelHotwire();
+      else if(k===" " || k==="e" || k==="f" || k==="enter") attemptHotwire();
     }else if(journalOpen){
       lastInput="keyboard";
       if(k==="escape" || k==="l") closeJournal();
@@ -4062,6 +4270,10 @@ function pollGamepad(dt){
 
   if(!$("startOverlay").hidden){
     if(edge(0) || edge(9)) startGame();
+  }else if(hotwireOpen){
+    lastInput="pad";
+    if(edge(0)) attemptHotwire();
+    else if(edge(1)) cancelHotwire();
   }else if(journalOpen){
     lastInput="pad";
     if(edge(1) || edge(3) || edge(9)) closeJournal();
@@ -4115,8 +4327,8 @@ function pollGamepad(dt){
       else if(edge(3)) openBackpack();
     }
   }
-  padMove.x = (craftNav || mapOpen || backpackOpen || shopOpen || journalOpen) ? 0 : dx;
-  padMove.y = (craftNav || mapOpen || backpackOpen || shopOpen || journalOpen) ? 0 : dy;
+  padMove.x = (craftNav || mapOpen || backpackOpen || shopOpen || journalOpen || hotwireOpen) ? 0 : dx;
+  padMove.y = (craftNav || mapOpen || backpackOpen || shopOpen || journalOpen || hotwireOpen) ? 0 : dy;
   padPrev=btns;
 }
 
@@ -4534,7 +4746,7 @@ function updateTownLife(dt){
 var lastNearBench=false;
 function update(dt){
   pollGamepad(dt);
-  if(!S.started || S.paused || mapOpen || backpackOpen || shopOpen || journalOpen) return;
+  if(!S.started || S.paused || mapOpen || backpackOpen || shopOpen || journalOpen || hotwireOpen) return;
   S.time+=dt;
   updateClock();
   if(S.feedbackCd>0) S.feedbackCd-=dt;
@@ -7022,7 +7234,7 @@ function resizeMapCanvas(){
   if(mapOpen) drawBigMap();
 }
 function openMap(){
-  if(!S.started || S.paused || mapOpen || shopOpen || journalOpen) return;
+  if(!S.started || S.paused || mapOpen || shopOpen || journalOpen || hotwireOpen) return;
   ensureAudio();
   mapOpen=true;
   $("mapOverlay").hidden=false;
