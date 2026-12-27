@@ -3265,6 +3265,7 @@ function resetState(){
   S = {
     started:false, paused:false, time:0,
     px: SPAWN.x, py: SPAWN.y+10, dir:1, moving:false, walkPhase:0, swing:0, swingKind:"",
+    swimming:false, swimWarned:false, swimXpT:0, swimUiT:0,
     level:1, xp:0, energy:100, coins:0, shootCd:0,
     inv:{ wood:0, stone:0, shell:0, fish:0, pearl:0, meat:0, hide:0,
           copperOre:0, ironOre:0, silverOre:0, goldOre:0, gem:0,
@@ -3274,10 +3275,10 @@ function resetState(){
     vehicles:{}, businesses:{}, contract:null, race:null, firing:false,
     day:1, lastDay:1, raceDay:0, raceCount:0, milestoneT:0,
     skills:{ fish:{lv:1,xp:0}, wood:{lv:1,xp:0}, mine:{lv:1,xp:0},
-             hunt:{lv:1,xp:0}, trade:{lv:1,xp:0}, drive:{lv:1,xp:0} },
+             hunt:{lv:1,xp:0}, trade:{lv:1,xp:0}, drive:{lv:1,xp:0}, swim:{lv:1,xp:0} },
     milestones:{},
     stats2:{ coinsEarned:0, fishCaught:0, hunted:0, oreMined:0, treesCut:0,
-             contracts:0, caches:0, races:0, driven:0, shots:0 },
+             contracts:0, caches:0, races:0, driven:0, shots:0, swum:0 },
     placedBenches:[], placedFires:[], feedbackCd:0,
     boatX: DOCK.x+96, boatY: DOCK.y1-52, boatVX:0, boatVY:0,
     stats:{ wood:0, stone:0, shell:0, fish:0, trees:0, rocks:0, crafted:0 },
@@ -3387,7 +3388,7 @@ function refreshUI(){
   $("coinIco").innerHTML=icon("coin",18);
   $("coinAmt").textContent=S.coins;
   var hasGun=!!bestGun();
-  $("fireBtn").classList.toggle("show",hasGun && !S.onBoat);
+  $("fireBtn").classList.toggle("show",hasGun && !S.onBoat && !S.swimming);
   $("ammoText").textContent="子彈 "+S.inv.ammo;
   refreshCompletion();
   $("xpText").textContent=S.xp+" / "+xpNeed();
@@ -3473,7 +3474,7 @@ function craft(id){
 /* ---- placing a workbench / campfire on the ground ---- */
 function placeItem(id){
   if(S.inv[id]<=0) return;
-  if(S.onBoat){ toast("喺陸地先放到"); sfx("fail"); return; }
+  if(S.onBoat||S.swimming){ toast("喺陸地先放到"); sfx("fail"); return; }
   var spots=[];
   for(var a=0;a<8;a++){
     var ang=(S.dir>0?0:Math.PI)+a*(Math.PI/4)*(a%2?1:-1)*Math.ceil(a/2);
@@ -3633,7 +3634,7 @@ function hurtPlayer(dmg,cause){
   floatText(S.px,S.py-66,"-"+dmg+" 體力","#ff9d8a");
   if(S.energy<=0){
     var fine=Math.min(S.coins,Math.round(S.coins*0.1)+20);
-    S.coins-=fine; S.inCar=null; S.onBoat=false;
+    S.coins-=fine; S.inCar=null; S.onBoat=false; S.swimming=false;
     var pl=nearPlace(S.px,S.py,600);
     if(pl && pl.id==="city"){ S.px=10400; S.py=10460; toast("喺<b>醫院</b>醒返，俾咗 "+fine+" 金幣醫藥費",4200); }
     else if(pl){ S.px=pl.cx; S.py=pl.cy+120; toast("俾人救返起身，唔見咗 "+fine+" 金幣",4200); }
@@ -3985,7 +3986,7 @@ function damageCar(c,dmg,byGun){
   refreshUI();
 }
 function shootGun(){
-  if(!S.started||S.paused||shopOpen||mapOpen||backpackOpen||hotwireOpen||S.onBoat) return;
+  if(!S.started||S.paused||shopOpen||mapOpen||backpackOpen||hotwireOpen||S.onBoat||S.swimming) return;
   var gun=bestGun();
   if(!gun) return;
   if(S.shootCd>0) return;
@@ -4092,7 +4093,7 @@ function enterCar(c){
   enterCarDirect(c,false);
 }
 function enterCarDirect(c,hotwired){
-  S.inCar=c.id; S.carVX=0; S.carVY=0; mouseTarget=null;
+  S.inCar=c.id; S.carVX=0; S.carVY=0; mouseTarget=null; S.swimming=false;
   S.px=c.x; S.py=c.y;
   sfx("car");
   toast(hotwired?"著車！揸走啦":(c.kind==="heli"?"上直升機":"上車"),1600);
@@ -4205,8 +4206,12 @@ $("hotwireOverlay").addEventListener("click",function(e){
 });
 function exitCar(){
   var c=cars[S.inCar];
-  if(c&&c.kind==="heli"&&!walkable(S.px,S.py)){
-    toast("下面係海，降落唔到",2200); sfx("fail"); return;
+  if(c&&c.kind==="heli"&&isWaterAt(S.px,S.py)){
+    S.inCar=null; S.carVX=0; S.carVY=0; mouseTarget=null;
+    S.swimming=true; c.vx=0; c.vy=0;
+    sfx("splash"); burst(S.px,S.py+10,"#bde8ff",18);
+    refreshUI();
+    return;
   }
   S.inCar=null; S.carVX=0; S.carVY=0; mouseTarget=null;
   if(c){
@@ -4220,7 +4225,7 @@ function exitCar(){
 
 
 /* ================= Long game: skills, milestones, journal ================= */
-var SKILL_NAMES={fish:"釣魚",wood:"伐木",mine:"採礦",hunt:"狩獵",trade:"貿易",drive:"駕駛"};
+var SKILL_NAMES={fish:"釣魚",wood:"伐木",mine:"採礦",hunt:"狩獵",trade:"貿易",drive:"駕駛",swim:"游泳"};
 function skillNeed(lv){ return Math.round(60*Math.pow(lv,1.55)); }
 function gainSkill(name,xp){
   if(!S.skills||!S.skills[name]) return;
@@ -4311,7 +4316,7 @@ function completionPct(){
   var skillSum=Object.keys(SKILL_NAMES).reduce(function(a,k){
     return a+Math.min(19,Math.max(0,((S.skills&&S.skills[k]&&S.skills[k].lv)||1)-1));
   },0);
-  pct+=skillSum/(19*6)*8;
+  pct+=skillSum/(19*7)*8;
   pct+=Math.min(39,Math.max(0,S.level-1))/39*7;
   var st=S.stats2||{};
   pct+=Math.min(1,(st.contracts||0)/80)*2;
@@ -4340,7 +4345,7 @@ function renderJournal(){
     +(dailyIncome()>0?" · 生意每日收入 "+dailyIncome()+" 金幣":"");
   var html='<div class="shopCol"><h3>技能</h3><div class="skillGrid">';
   Object.keys(SKILL_NAMES).forEach(function(k){
-    var sk=S.skills[k], pct=Math.min(100,sk.xp/skillNeed(sk.lv)*100);
+    var sk=S.skills[k]||{lv:1,xp:0}, pct=Math.min(100,sk.xp/skillNeed(sk.lv)*100);
     html+='<div class="skillRow"><span class="skName">'+SKILL_NAMES[k]+'</span>'
       +'<span class="skBar"><i style="width:'+pct+'%"></i></span>'
       +'<span class="skLv">Lv.'+sk.lv+"</span></div>";
@@ -4352,7 +4357,8 @@ function renderJournal(){
     ["釣到魚",st.fishCaught+" 條"],["獵物",st.hunted+" 隻"],
     ["礦石",st.oreMined+" 份"],["斬樹",st.treesCut+" 棵"],
     ["藏寶箱",st.caches+" 個"],["賽車",st.races+" 場"],
-    ["駕駛距離",Math.round(st.driven/1000)+" km"],["開槍",st.shots+" 發"]
+    ["駕駛距離",Math.round(st.driven/1000)+" km"],["開槍",st.shots+" 發"],
+    ["游水距離",Math.round((st.swum||0)/1000)+" km"]
   ];
   var biz=Object.keys(BIZ_INCOME).filter(function(id){return bizLevel(id)>0;});
   if(biz.length) cells.push(["生意",biz.map(function(id){
@@ -4435,7 +4441,9 @@ function importSave(){
     S.vehicles=data.vehicles||{}; S.ownedCar=!!S.vehicles.car;
     S.businesses=data.businesses||{};
     S.discovered=data.discovered||{};
-    if(data.skills) S.skills=data.skills;
+    if(data.skills){ S.skills=data.skills;
+      Object.keys(SKILL_NAMES).forEach(function(k){
+        if(!S.skills[k]) S.skills[k]={lv:1,xp:0}; }); }
     S.milestones=data.milestones||{};
     if(data.stats2) S.stats2=data.stats2;
     S.contract=data.contract||null;
@@ -4495,13 +4503,21 @@ function currentTarget(){
     var shore=nearestWalkable(S.px,S.py);
     if(shore && Math.hypot(shore.x-S.px,shore.y-S.py)<150)
       return { kind:"disembark", btn:"落船" };
+    if(S.moving) return { kind:"disembark", btn:"跳落水" };
     if(S.tools.rod||S.tools.proRod)
       return { kind:"fish", obj:{x:S.px+S.dir*84,y:S.py+26}, btn:"釣魚" };
-    return null;
+    return { kind:"disembark", btn:"跳落水" };
   }
   // board the boat wherever it is moored
   if(S.boatBuilt && Math.hypot(S.px-S.boatX,S.py-S.boatY)<150)
     return { kind:"board", btn:"上船" };
+  if(S.swimming){
+    if(S.event && Math.hypot(S.event.x-S.px,S.event.y-S.py)<92)
+      return { kind:"event", obj:S.event, btn:S.event.kind==="wisp"?"捉住":"打開" };
+    var veh=nearest(cars,118,function(o){return !o.dead&&!o.traffic;});
+    if(veh) return { kind:"car", obj:veh.obj, btn:needsHotwire(veh.obj)?(veh.obj.kind==="heli"?"偷直升機":"撬車"):(veh.obj.kind==="heli"?"上直升機":"上車") };
+    return null;
+  }
   if(Math.abs(S.px-DOCK.x)<70 && S.py>DOCK.y0-46)
     return { kind:"dock", btn:"碼頭" };
   var cands=[];
@@ -4721,17 +4737,22 @@ function doAction(){
   }
   if(kind==="dock"){ return; }
   if(kind==="board"){
-    S.onBoat=true; S.px=S.boatX; S.py=S.boatY;
+    S.onBoat=true; S.swimming=false; S.px=S.boatX; S.py=S.boatY;
     S.boatVX=0; S.boatVY=0; mouseTarget=null;
     sfx("splash"); burst(S.px,S.py+14,"#bde8ff",14);
     return;
   }
   if(kind==="disembark"){
     var shore2=nearestWalkable(S.px,S.py);
-    if(!shore2) return;
-    S.onBoat=false; S.boatX=S.px; S.boatY=S.py;
-    S.px=shore2.x; S.py=shore2.y; mouseTarget=null;
+    S.onBoat=false; S.boatX=S.px; S.boatY=S.py; mouseTarget=null;
+    if(shore2 && Math.hypot(shore2.x-S.px,shore2.y-S.py)<150){
+      S.px=shore2.x; S.py=shore2.y;
+    }else{
+      S.swimming=true; /* jump in and swim */
+      burst(S.px,S.py+10,"#bde8ff",16);
+    }
     sfx("splash");
+    refreshUI();
     return;
   }
   if(kind==="rest"){
@@ -5087,11 +5108,15 @@ function setMouseTarget(e){
   });
   if(Math.abs(wx-DOCK.x)<74 && wy>DOCK.y0-54 && wy<DOCK.y1+44)
     cands.push({kind:"dock",obj:DOCK,x:DOCK.x,y:DOCK.y1-36,d:30,range:16});
-  if(S.boatBuilt && Math.hypot(S.boatX-wx,S.boatY-wy)<92)
-    cands.push({kind:"dock",obj:DOCK,x:DOCK.x,y:DOCK.y1-36,d:24,range:16});
+  if(S.boatBuilt && Math.hypot(S.boatX-wx,S.boatY-wy)<92){
+    if(S.swimming) cands.push({kind:"board",obj:{x:S.boatX,y:S.boatY},x:S.boatX,y:S.boatY,d:24,range:120});
+    else cands.push({kind:"dock",obj:DOCK,x:DOCK.x,y:DOCK.y1-36,d:24,range:16});
+  }
   cands.sort(function(a,b){ return a.d-b.d; });
   if(cands.length){
     mouseTarget=cands[0];
+  }else if(isWaterAt(wx,wy)){
+    mouseTarget={kind:"move",x:wx,y:wy,range:10};
   }else{
     var p=nearestWalkable(wx,wy);
     mouseTarget=p ? {kind:"move",x:p.x,y:p.y,range:8} : null;
@@ -5372,6 +5397,7 @@ if(window.matchMedia){
 }
 
 function zoneName(){
+  if(S.swimming) return "游水";
   if(onBridge(S.px,S.py)) return "跨海大橋";
   var pl=placeAt(S.px,S.py);
   if(pl) return pl.name;
@@ -5398,8 +5424,18 @@ function canSail(x,y){
   }
   return true;
 }
+function isWaterAt(x,y){
+  if(Math.abs(x-DOCK.x)<DOCK.w/2 && y>DOCK.y0-14 && y<DOCK.y1) return false;
+  if(onBridge(x,y) || onPier(x,y)) return false;
+  if(placeAt(x,y) || continentAt(x,y) || roadAt(x,y)) return false;
+  var t=tileAtPx(x,y);
+  return !t || t.level<0;
+}
 function canStep(x,y){
+  if(buildingBlocked(x,y)) return false;
+  if(isWaterAt(x,y)) return true; /* step in and swim */
   if(!walkable(x,y)) return false;
+  if(isWaterAt(S.px,S.py)) return true; /* climb out onto any shore */
   if(placeAt(x,y)||continentAt(x,y)||roadAt(x,y)||onBridge(x,y)||onPier(x,y)||placeAt(S.px,S.py)||continentAt(S.px,S.py)||onBridge(S.px,S.py)) return true;
   var from=tileAtPx(S.px,S.py), to=tileAtPx(x,y);
   if(from && to && from.level>=0 && to.level>=0 && Math.abs(to.level-from.level)>2) return false;
@@ -5760,24 +5796,76 @@ function update(dt){
     }
   }
   S.moving = (S.onBoat||(S.inCar!==null&&S.inCar!==undefined)) ? S.moving : (len>0.12 && !S.fishing);
-  if(S.moving && !S.onBoat && (S.inCar===null||S.inCar===undefined)){
+  var wasSwimming=S.swimming;
+  var inVehicle=S.onBoat||(S.inCar!==null&&S.inCar!==undefined);
+  S.swimming=!inVehicle && isWaterAt(S.px,S.py);
+  var swimSprinting=false;
+  if(S.moving && !inVehicle){
     mx/=Math.max(1,len); my/=Math.max(1,len);
     var sprinting=keys["shift"]||padSprint;
-    var ground=tileAtPx(S.px,S.py);
-    var terrainFactor=1;
-    if(ground){
-      if(ground.type==="sand") terrainFactor=0.94;
-      else if(ground.type==="swamp") terrainFactor=0.88;
-      else if(ground.type==="stone"||ground.type==="snow") terrainFactor=0.86;
-      else if(ground.type==="hill") terrainFactor=0.93;
+    swimSprinting=sprinting;
+    var speed;
+    if(S.swimming){
+      var swimLv=(S.skills&&S.skills.swim)?S.skills.swim.lv:1;
+      speed=(sprinting?214:154)+Math.min(56,(swimLv-1)*4);
+    }else{
+      var ground=tileAtPx(S.px,S.py);
+      var terrainFactor=1;
+      if(ground){
+        if(ground.type==="sand") terrainFactor=0.94;
+        else if(ground.type==="swamp") terrainFactor=0.88;
+        else if(ground.type==="stone"||ground.type==="snow") terrainFactor=0.86;
+        else if(ground.type==="hill") terrainFactor=0.93;
+      }
+      if(roadAt(S.px,S.py)||onBridge(S.px,S.py)) terrainFactor=1.14;
+      speed=(sprinting?384:272)*terrainFactor;
     }
-    if(roadAt(S.px,S.py)||onBridge(S.px,S.py)) terrainFactor=1.14;
-    var speed=(sprinting?384:272)*terrainFactor;
+    var ox=S.px, oy=S.py;
     var nx=S.px+mx*speed*dt, ny=S.py+my*speed*dt;
     if(canStep(nx,S.py)) S.px=nx;
     if(canStep(S.px,ny)) S.py=ny;
     if(Math.abs(mx)>0.1) S.dir=mx>0?1:-1;
-    S.walkPhase+=dt*(sprinting?15:11);
+    S.walkPhase+=dt*(S.swimming?(sprinting?11:8):(sprinting?15:11));
+    if(S.swimming && S.stats2)
+      S.stats2.swum=(S.stats2.swum||0)+Math.hypot(S.px-ox,S.py-oy);
+  }
+  if(!inVehicle){
+    S.swimming=isWaterAt(S.px,S.py);
+    if(S.swimming!==wasSwimming){
+      sfx("splash");
+      burst(S.px,S.py+8,"#bde8ff",S.swimming?16:10);
+      refreshUI();
+    }
+    if(S.swimming){
+      var sLv=(S.skills&&S.skills.swim)?S.skills.swim.lv:1;
+      var drain=(S.moving?(swimSprinting?3.0:1.6):0.45)
+        *Math.max(0.45,1-(sLv-1)*0.04);
+      S.energy-=drain*dt;
+      if(S.moving){
+        S.swimXpT+=dt;
+        if(S.swimXpT>=2){ S.swimXpT=0; gainSkill("swim",2); }
+        if(Math.random()<dt*14)
+          particles.push({x:S.px-S.dir*22+(Math.random()-0.5)*16,y:S.py+10,
+            vx:-S.dir*26,vy:4,t:0,life:0.65,color:"rgba(223,244,255,.9)",r:2.6});
+      }
+      S.swimUiT-=dt;
+      if(S.swimUiT<=0){
+        S.swimUiT=0.25;
+        $("enText").textContent=Math.max(0,Math.round(S.energy))+" / "+maxEnergy();
+        $("enFill").style.width=Math.max(0,S.energy/maxEnergy()*100)+"%";
+      }
+      if(S.energy<25 && !S.swimWarned){
+        S.swimWarned=true;
+        toast("體力就嚟唔夠，快啲上岸",2600); sfx("fail");
+      }
+      if(S.energy>32) S.swimWarned=false;
+      if(S.energy<=0){
+        S.energy=0;
+        hurtPlayer(1,"溺水"); /* rescued back to shore / spawn */
+      }
+    }else{
+      S.swimWarned=false;
+    }
   }
   // fog lifts where you walk
   if(Math.hypot(S.px-lastReveal.x,S.py-lastReveal.y)>40){
@@ -6244,6 +6332,56 @@ function drawBoat(x,y,scale,time){
   ctx.restore();
 }
 function drawPlayer(time,dx,dy){
+  if(S.swimming && !S.onBoat){
+    var ph=S.walkPhase, sbob=Math.sin(S.moving?ph:time*2.4)*2.2;
+    ctx.save(); ctx.translate(S.px+(dx||0),S.py+(dy||0));
+    softShadow(2,6,26,8,0.26);
+    /* ripples spreading from the swimmer */
+    for(var ri=0;ri<2;ri++){
+      var rp=((time*0.55+ri*0.5)%1);
+      ctx.strokeStyle="rgba(255,255,255,"+(0.5*(1-rp)).toFixed(3)+")";
+      ctx.lineWidth=2.2;
+      ctx.beginPath();
+      ctx.ellipse(0,8,20+rp*30,7+rp*10,0,0,Math.PI*2);
+      ctx.stroke();
+    }
+    ctx.scale(S.dir,1);
+    /* submerged body, shoulders above the waterline */
+    ctx.fillStyle=vgrad(-16+sbob,10+sbob,[[0,"#2bb3a2"],[1,"#14665c"]]);
+    ctx.beginPath();
+    ctx.ellipse(-4,2+sbob,24,11,-0.12,0,Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle="rgba(190,230,245,.55)";
+    ctx.beginPath();
+    ctx.ellipse(-6,8+sbob,25,6.5,0,0,Math.PI);
+    ctx.fill();
+    /* freestyle arms, alternating strokes */
+    var a1=S.moving?Math.sin(ph):Math.sin(time*2.4)*0.35;
+    var a2=S.moving?Math.sin(ph+Math.PI):-Math.sin(time*2.4)*0.35;
+    limb(8,-8+sbob,23,8.5,-1.15+a1*1.25,"#17857a");
+    ctx.fillStyle="#eab086";
+    circ(8+Math.sin(-1.15+a1*1.25)*23,-8+sbob+Math.cos(-1.15+a1*1.25)*23,4.6);
+    limb(12,-10+sbob,24,9,-1.15+a2*1.25,"#1f9e8f");
+    ctx.fillStyle="#f2c094";
+    circ(12+Math.sin(-1.15+a2*1.25)*24,-10+sbob+Math.cos(-1.15+a2*1.25)*24,5);
+    /* head above water */
+    ctx.fillStyle=rgrad(8,-24+sbob,15,[[0,"#ffd9b0"],[0.6,"#f2c094"],[1,"#e0a878"]]);
+    circ(12,-18+sbob,12);
+    ctx.fillStyle=vgrad(-32+sbob,-16+sbob,[[0,"#9c6a3c"],[1,"#7a4d26"]]);
+    ctx.beginPath();
+    ctx.arc(12,-19.5+sbob,12.3,Math.PI*0.98,Math.PI*2.04);
+    ctx.quadraticCurveTo(19,-24+sbob,14,-22.5+sbob);
+    ctx.quadraticCurveTo(8,-26+sbob,3,-22+sbob);
+    ctx.quadraticCurveTo(0,-20+sbob,-0.3,-17+sbob);
+    ctx.closePath(); ctx.fill();
+    eye(17.4,-16.5+sbob,1.9);
+    ctx.strokeStyle="#b06a4a"; ctx.lineWidth=1.9; ctx.lineCap="round";
+    ctx.beginPath(); ctx.arc(17.6,-11.6+sbob,3.2,Math.PI*0.15,Math.PI*0.75); ctx.stroke();
+    ctx.fillStyle="rgba(244,150,130,.5)";
+    ell(21.2,-12.4+sbob,3,2);
+    ctx.restore();
+    return;
+  }
   var bob=S.moving&&!S.onBoat?Math.abs(Math.sin(S.walkPhase))*3.6:Math.sin(time*2.2)*1.1;
   ctx.save(); ctx.translate(S.px+(dx||0),S.py+(dy||0));
   softShadow(2,3,21,6.5,0.32);
