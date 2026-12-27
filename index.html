@@ -723,10 +723,6 @@
       linear-gradient(180deg, rgba(16,52,74,.05), rgba(13,44,64,.16));
   }
   #startOverlay .sheet { background: linear-gradient(165deg, rgba(255,254,248,.9), rgba(238,247,234,.84)); }
-  .sheet .tagline {
-    margin: -6px 0 18px; font-size: 15px; font-weight: 700;
-    letter-spacing: .34em; text-indent: .34em; color: #3f7d5a;
-  }
   .sheet {
     background: linear-gradient(165deg, rgba(255,254,248,.97), rgba(240,247,236,.94));
     border: 1px solid rgba(255,255,255,.8);
@@ -795,6 +791,122 @@
   @media (prefers-reduced-motion: reduce) {
     .iconBtn, .recipe, .bigBtn { transition: none; }
   }
+  /* ===== Money / wanted / trade / guns ===== */
+  #coinRow { display:flex; align-items:center; gap:7px; margin-top:7px; font-weight:900; font-size:13.5px; color:#7a5410; }
+  #coinRow svg { width:18px; height:18px; color:#d99a16; }
+  #coinAmt { font-variant-numeric:tabular-nums; }
+  #wantedStars { margin-left:auto; display:none; gap:1px; color:#c0392b; }
+  #wantedStars.show { display:inline-flex; }
+  #wantedStars svg { width:16px; height:16px; }
+  #wantedStars .off { color:rgba(120,90,60,.28); }
+  #completionRow { display:flex; align-items:center; gap:7px; margin-top:6px; font-weight:900; font-size:12.5px; color:#2c5a3c; }
+  #completionLabel { white-space:nowrap; letter-spacing:.04em; }
+  #completionBar { flex:1; height:8px; min-width:44px; border-radius:999px; background:rgba(70,95,70,.22); overflow:hidden; box-shadow:inset 0 1px 3px rgba(40,60,40,.32); }
+  #completionFill { display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#57c8e8,#2e9e5b); transition:width .5s ease; }
+  #completionPct { font-variant-numeric:tabular-nums; white-space:nowrap; color:#1d4630; }
+  @media (orientation: landscape) and (max-height: 540px) {
+    #completionRow { margin-top:4px; font-size:11.5px; }
+    #completionBar { height:7px; }
+  }
+  body.force-landscape #completionRow { margin-top:4px; font-size:11.5px; }
+  body.force-landscape #completionBar { height:7px; }
+  /* completion stays visible even in immersive mode */
+  body.immersive #completionRow { display:flex; }
+  #fireBtn {
+    position:fixed; z-index:7; right:126px;
+    bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width:74px; height:74px; border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.65);
+    background:radial-gradient(circle at 36% 28%, #ff9d7a, #e05252 58%, #b83232);
+    color:#fff; font-weight:900; font-size:15px; letter-spacing:.04em;
+    box-shadow:0 14px 32px rgba(160,40,40,.45), inset 0 2px 0 rgba(255,255,255,.6), inset 0 -6px 14px rgba(110,20,20,.35);
+    text-shadow:0 1px 4px rgba(90,10,10,.45); display:none; touch-action:none;
+  }
+  #fireBtn.show { display:block; }
+  #fireBtn:active { transform:scale(.94); }
+  #fireBtn small { display:block; font-size:11px; font-weight:900; opacity:.92; }
+  @media (orientation: landscape) and (max-height: 540px) {
+    #fireBtn { right:calc(112px + max(env(safe-area-inset-right),0px)); bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); width:66px; height:66px; font-size:14px; }
+    #coinRow { margin-top:4px; font-size:12px; }
+  }
+  body.force-landscape #fireBtn {
+    right:calc(112px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width:66px; height:66px; font-size:14px;
+  }
+  body.force-landscape #coinRow { margin-top:4px; font-size:12px; }
+  #shopOverlay { z-index:27; }
+  .sheet.shopSheet { width:min(720px,100%); text-align:left; }
+  .shopHead { display:flex; align-items:center; gap:10px; margin-bottom:4px; flex-wrap:wrap; }
+  .shopHead h2 { margin:0; font-size:24px; font-weight:900; letter-spacing:.05em; color:#1d4630; display:flex; align-items:center; gap:8px; }
+  .shopHead h2 svg { width:26px; height:26px; color:#b06a1e; }
+  .shopCoins { display:inline-flex; align-items:center; gap:6px; font-weight:900; color:#7a5410; background:rgba(255,201,60,.22); border:1px solid rgba(217,154,22,.4); border-radius:999px; padding:4px 13px; font-variant-numeric:tabular-nums; }
+  .shopCoins svg { width:17px; height:17px; color:#d99a16; }
+  .shopSub { font-size:13.5px; font-weight:700; color:#6b5a3e; margin:2px 0 12px; }
+  .shopCols { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .shopCol h3 { margin:0 0 9px; font-size:15px; font-weight:900; letter-spacing:.08em; color:#4a3410; }
+  .shopRow {
+    display:flex; align-items:center; gap:9px; padding:8px 10px; margin-bottom:8px;
+    background:rgba(255,255,255,.78); border:1px solid rgba(130,105,60,.18); border-radius:16px;
+    box-shadow:0 5px 16px rgba(60,80,50,.1), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .shopRow .sic { flex:0 0 38px; height:38px; border-radius:12px; display:grid; place-items:center; color:#ffe9b8;
+    background:linear-gradient(160deg,#43564a,#26362c); box-shadow:0 5px 12px rgba(30,50,40,.3), inset 0 1px 0 rgba(255,255,255,.28); }
+  .shopRow .sic svg { width:22px; height:22px; }
+  .shopRow .sbody { flex:1; min-width:0; }
+  .shopRow .sname { font-weight:900; font-size:14.5px; }
+  .shopRow .smeta { font-size:12px; font-weight:800; color:#6b5a3e; margin-top:1px; }
+  .shopRow .smeta .price { color:#a8730f; }
+  .shopBtns { display:flex; flex-direction:column; gap:5px; }
+  .shopBtn {
+    border:none; border-radius:999px; padding:6px 14px; min-height:34px; min-width:74px;
+    background:linear-gradient(180deg,#57b368,#2e7d4f); color:#fff; font-weight:900; font-size:13px;
+    box-shadow:0 6px 14px rgba(46,125,79,.35), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .shopBtn.alt { background:linear-gradient(180deg,#f0b64a,#d98a1e); box-shadow:0 6px 14px rgba(190,120,30,.35), inset 0 1px 0 rgba(255,255,255,.5); }
+  .shopBtn:disabled { opacity:.42; cursor:default; box-shadow:none; }
+  .shopEmpty { font-weight:700; color:#6b5a3e; font-size:13.5px; padding:10px 2px; }
+  .contractCard {
+    background:linear-gradient(155deg, rgba(255,243,214,.95), rgba(250,232,190,.9));
+    border:1px solid rgba(217,154,22,.45); border-radius:18px;
+    padding:12px 16px; margin-bottom:14px;
+    box-shadow:0 8px 22px rgba(150,105,25,.16), inset 0 1px 0 #fff;
+  }
+  .contractTitle { font-weight:900; font-size:14px; letter-spacing:.1em; color:#8a5f10; }
+  .contractBody { font-weight:700; font-size:14.5px; color:#4a3410; margin:4px 0 9px; line-height:1.55; }
+  .contractBtns { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .contractHint { font-weight:800; font-size:13px; color:#6b5a3e; }
+  #journalOverlay { z-index:28; }
+  .skillRow { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-weight:900; font-size:14px; color:#33473a; }
+  .skillRow .skName { flex:0 0 74px; }
+  .skillRow .skBar { flex:1; height:10px; border-radius:999px; background:rgba(70,95,70,.2); overflow:hidden; box-shadow:inset 0 1px 3px rgba(40,60,40,.3); }
+  .skillRow .skBar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#7ed957,#2e9e5b); }
+  .skillRow .skLv { flex:0 0 52px; text-align:right; font-variant-numeric:tabular-nums; }
+  .statGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:9px; margin:12px 0; }
+  .statCell { background:rgba(255,255,255,.78); border:1px solid rgba(130,105,60,.18); border-radius:16px; padding:10px 13px; }
+  .statCell .stName { font-size:12px; font-weight:900; color:#6b5a3e; letter-spacing:.06em; }
+  .statCell .stVal { font-size:19px; font-weight:900; color:#1d4630; font-variant-numeric:tabular-nums; }
+  .mileRow { display:flex; gap:9px; align-items:center; padding:7px 4px; font-weight:800; font-size:14px; color:#8a7a5c; border-bottom:1px dashed rgba(130,105,60,.22); }
+  .mileRow.done { color:#2c5a3c; }
+  .mileRow .mileReward { margin-left:auto; color:#a8730f; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  @media (max-width: 640px) {
+    .shopCols { grid-template-columns:1fr; gap:6px; }
+    .shopHead h2 { font-size:20px; }
+  }
+  @media (orientation: landscape) and (max-height: 540px) {
+    .shopSheet { padding:14px 18px 16px; }
+    .shopHead h2 { font-size:19px; }
+    .shopSub { margin-bottom:8px; }
+    .shopRow { padding:6px 9px; margin-bottom:6px; }
+    .shopRow .sic { flex-basis:32px; height:32px; }
+    .shopBtn { min-height:31px; padding:4px 12px; }
+  }
+  body.force-landscape .shopSheet { padding:14px 18px 16px; }
+  body.force-landscape .shopHead h2 { font-size:19px; }
+  body.force-landscape .shopSub { margin-bottom:8px; }
+  body.force-landscape .shopRow { padding:6px 9px; margin-bottom:6px; }
+  body.force-landscape .shopRow .sic { flex-basis:32px; height:32px; }
+  body.force-landscape .shopBtn { min-height:31px; padding:4px 12px; }
 </style>
 
 </head>
@@ -810,11 +922,18 @@
     <div class="bar"><i id="xpFill"></i></div>
     <div class="barLabel"><span>體力</span><span id="enText">100</span></div>
     <div class="bar"><i id="enFill"></i></div>
+    <div id="coinRow"><span id="coinIco"></span><span id="coinAmt">0</span><span id="wantedStars" aria-label="通緝等級"></span></div>
+    <div id="completionRow" aria-label="整體完成百分比">
+      <span id="completionLabel">完成度</span>
+      <span id="completionBar"><i id="completionFill"></i></span>
+      <span id="completionPct">0.0%</span>
+    </div>
   </div>
   <div id="topRight">
     <button class="card" id="minimapWrap" type="button" aria-label="打開地圖"><canvas id="minimap" width="296" height="188"></canvas></button>
     <div class="card" id="padStatus" role="status"></div>
     <button class="iconBtn" id="backpackBtn" type="button" aria-label="打開背包"></button>
+    <button class="iconBtn" id="journalBtn" type="button" aria-label="打開旅程記錄"></button>
     <button class="iconBtn" id="mapBtn" type="button" aria-label="打開地圖"></button>
     <button class="iconBtn" id="soundBtn" aria-label="開關音效"></button>
     <button class="iconBtn" id="fsBtn" aria-label="全屏幕"></button>
@@ -823,6 +942,7 @@
 
 <div id="mobileTabs">
   <button id="tabBag" type="button">背包</button>
+  <button id="tabJournal" type="button">記錄</button>
   <button id="tabCraft" type="button">製造</button>
   <button id="tabMap" type="button">地圖</button>
 </div>
@@ -837,6 +957,7 @@
 
 <div id="joyBase" aria-hidden="true"><div id="joyKnob"></div></div>
 <button id="actionBtn" type="button">行動</button>
+<button id="fireBtn" type="button">開槍<small id="ammoText"></small></button>
 
 <!-- Backpack -->
 <div class="overlay" id="backpackOverlay" hidden>
@@ -849,11 +970,50 @@
   </div>
 </div>
 
+<!-- Journal: skills, milestones, businesses, save code -->
+<div class="overlay" id="journalOverlay" hidden>
+  <div class="sheet shopSheet" role="dialog" aria-modal="true" aria-label="旅程記錄">
+    <div class="shopHead">
+      <h2 id="journalTitle"></h2>
+      <span class="shopCoins" id="journalCoins"></span>
+      <button class="bagClose" id="journalClose" type="button" aria-label="關閉記錄" style="margin-left:auto"></button>
+    </div>
+    <p class="shopSub" id="journalSub"></p>
+    <div id="journalBody"></div>
+    <div class="contractCard" style="margin-top:14px">
+      <div class="contractTitle">存檔碼</div>
+      <div class="contractBody">複製存檔碼保存進度；下次貼上再撳「讀取」就可以繼續玩。</div>
+      <textarea id="saveCode" rows="3" aria-label="存檔碼"
+        style="width:100%;border-radius:12px;border:1px solid rgba(130,105,60,.35);padding:9px 11px;font-size:12px;font-family:monospace;resize:vertical;background:rgba(255,255,255,.85)"></textarea>
+      <div class="contractBtns" style="margin-top:9px">
+        <button class="shopBtn" type="button" id="saveExport">產生存檔碼</button>
+        <button class="shopBtn alt" type="button" id="saveImport">讀取存檔碼</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Trade -->
+<div class="overlay" id="shopOverlay" hidden>
+  <div class="sheet shopSheet" role="dialog" aria-modal="true" aria-label="交易">
+    <div class="shopHead">
+      <h2 id="shopTitle"></h2>
+      <span class="shopCoins" id="shopCoins"></span>
+      <button class="bagClose" id="shopClose" type="button" aria-label="關閉交易" style="margin-left:auto"></button>
+    </div>
+    <p class="shopSub" id="shopSub"></p>
+    <div id="shopContract"></div>
+    <div class="shopCols">
+      <div class="shopCol"><h3>賣俾佢</h3><div id="shopSell"></div></div>
+      <div class="shopCol"><h3>買入</h3><div id="shopBuy"></div></div>
+    </div>
+  </div>
+</div>
+
 <!-- Start -->
 <div class="overlay" id="startOverlay">
   <div class="sheet">
     <h1>未知小島</h1>
-    <p class="tagline">高清光影版</p>
     <button class="bigBtn" id="startBtn" type="button">開始探索</button>
     <div id="a2hsHint" hidden>
       想<b>全螢幕</b>玩？撳 Safari 下面嘅分享掣
@@ -908,6 +1068,8 @@
       <span class="legend"><span class="sw" style="background:#8a5a33"></span>工作台</span>
       <span class="legend"><span class="sw" style="background:#1565a0"></span>小船</span>
       <span class="legend"><span class="sw" style="background:#57c8e8"></span>已發現</span>
+      <span class="legend"><span class="sw" style="background:#e8b34b"></span>城鎮</span>
+      <span class="legend"><span class="sw" style="background:#7d8aa0"></span>城市</span>
       <span id="mapSize"></span>
     </div>
   </div>
@@ -941,6 +1103,24 @@ var ICONS = {
   bench: '<path d="M3 10h18M5 10v9M19 10v9M5 15h14"/><path d="M8 10V6h8v4M12 6V3"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/>',
   moon: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+  coin: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><path d="M12 9.2v5.6M10.2 10.4c.5-.7 3.1-.7 3.6 0 .4.6-.2 1.1-1.8 1.4-1.6.3-2.2.8-1.8 1.4.5.7 3.1.7 3.6 0"/>',
+  meat: '<path d="M15.5 3.5c3 0 5 2 5 5 0 3.8-3.4 6-7 7.4L9 20.4a2.3 2.3 0 0 1-3.3-3.3l4.5-4.5c1.4-3.6 3.6-9.1 5.3-9.1z"/><circle cx="6.4" cy="19.6" r="1.7"/><circle cx="9.6" cy="16.4" r="0.1"/>',
+  hide: '<path d="M7 4c2 1.6 8 1.6 10 0l1.5 5c1.8.8 2.5 2.4 2 4.4L17 20c-2-1.4-8-1.4-10 0l-3.5-6.6c-.5-2 .2-3.6 2-4.4z"/>',
+  copperOre: '<path d="M4 17l3-8 7-3 6 5-2 6z"/><circle cx="10" cy="12" r="1.6" fill="currentColor"/><circle cx="15" cy="9.5" r="1.3" fill="currentColor"/><circle cx="13.5" cy="15" r="1.1" fill="currentColor"/>',
+  ironOre: '<path d="M4 17l3-8 7-3 6 5-2 6z"/><path d="M9 9l3 3M15 8l-2 4M8 15l4-1"/>',
+  silverOre: '<path d="M4 17l3-8 7-3 6 5-2 6z"/><path d="M8 14l4-5 4 4M9 17l3-3"/>',
+  goldOre: '<path d="M4 17l3-8 7-3 6 5-2 6z"/><circle cx="11" cy="12" r="2.2"/><path d="M11 9.8v4.4M9.6 11h2.8"/>',
+  gem: '<path d="M7 4h10l3 5-8 11L4 9z"/><path d="M4 9h16M12 20L8.5 9 12 4l3.5 5z"/>',
+  book: '<path d="M5 4a2 2 0 0 1 2-2h13v18H7a2 2 0 0 0-2 2z"/><path d="M5 18a2 2 0 0 1 2-2h13"/><path d="M9 6h7"/>',
+  bread: '<path d="M4 10a8 5.5 0 0 1 16 0c0 2-1 3.4-2.4 4.2V19a1.5 1.5 0 0 1-1.5 1.5H7.9A1.5 1.5 0 0 1 6.4 19v-4.8C5 13.4 4 12 4 10z"/><path d="M9 8.5l1.6 2M13.4 8.5L15 10.5"/>',
+  ammo: '<path d="M7 21v-8l2.5-7L12 3l2.5 3L17 13v8z"/><path d="M7 16h10M7 21h10"/>',
+  gun: '<path d="M3 8h13l1 3h-6l1.2 7H8L6.6 11H3z"/><path d="M17 8l4 1-1 3h-3M9 14.5c1.8 1.4 4 .8 4.6-1"/>',
+  rifle: '<path d="M2 13l9-2 2-3 3 1 6-1-1 3-6 1-1 4h-3l.6-3.4L4 15z"/><path d="M10 16l-1 5h3l1.4-4.4"/>',
+  armor: '<path d="M8 3h8l3 4-2 3v11H7V10L5 7z"/><path d="M12 7v13M7 14h10"/>',
+  car: '<path d="M4 16l1.6-6A2 2 0 0 1 7.5 8.5h9A2 2 0 0 1 18.4 10L20 16"/><path d="M3 16h18v4h-2.5M3 20h2.5M8.5 20h7"/><circle cx="7" cy="20" r="1.8"/><circle cx="17" cy="20" r="1.8"/><path d="M12 8.5V16M5.6 13h12.8"/>',
+  sail: '<path d="M12 3v13"/><path d="M12 3l7 10h-7z"/><path d="M12 6L6 14h6z"/><path d="M3 18h18l-2.4 3.4H5.6z"/>',
+  star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="currentColor" stroke="none"/>',
+  shop: '<path d="M4 9l1.2-5h13.6L20 9"/><path d="M4 9a2.8 2.8 0 0 0 5.3 0 2.8 2.8 0 0 0 5.4 0 2.8 2.8 0 0 0 5.3 0"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M9.5 20v-5h5v5"/>',
   gamepad: '<path d="M7 8h10a5 5 0 0 1 4.9 6.2l-.7 2.6a3 3 0 0 1-5.3 1.4L14.6 16H9.4l-1.3 2.2a3 3 0 0 1-5.3-1.4l-.7-2.6A5 5 0 0 1 7 8z"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="15.8" cy="11.6" r=".9" fill="currentColor"/><circle cx="18" cy="14" r=".9" fill="currentColor"/>'
 };
 function icon(name, size) {
@@ -1107,6 +1287,326 @@ var DOCK = { x: ISLAND.w/2, y0: ISLAND.h-200, y1: ISLAND.h-60, w: 56 };
   landTiles = tiles.filter(function(t){ return t.level>=0; });
   beachTiles = tiles.filter(function(t){ return t.type==="sand"; });
 })();
+
+
+/* ================= Beyond the island: port, city, bridge town =================
+   The world grows in stages. Sail east to a port town and trade what
+   the island gives you for copper and iron gear; sail further south
+   to a modern city with cars, guns and police; then drive the sea
+   bridge east to a second town that pays premium prices. */
+var PLACES=[
+  { id:"port", name:"海風港", kind:"port", cx:8200, cy:4300, rx:1550, ry:980, seed:3.1 },
+  { id:"city", name:"臨海市", kind:"city", cx:11800, cy:9200, rx:2150, ry:1500, seed:7.7 },
+  { id:"east", name:"橋頭鎮", kind:"town", cx:17200, cy:9200, rx:1550, ry:1080, seed:12.3 },
+  { id:"northbay", name:"北灣漁村", kind:"port", cx:12800, cy:2600, rx:1400, ry:900, seed:5.9 },
+  { id:"minetown", name:"礦山鎮", kind:"town", cx:5600, cy:8600, rx:1400, ry:1000, seed:9.4 },
+  { id:"southport", name:"南港", kind:"port", cx:7600, cy:11800, rx:1500, ry:950, seed:15.2 },
+  { id:"newcity", name:"東岸市", kind:"city", cx:18200, cy:4200, rx:1900, ry:1300, seed:18.6 },
+  { id:"fogisle", name:"霧島村", kind:"town", cx:16800, cy:11800, rx:1500, ry:1000, seed:21.8 }
+];
+var BRIDGE={ x0:13580, x1:15920, y:9200, w:236 };
+var PIERS=[
+  { x0:6400, x1:6920, y0:4212, y1:4388 },   /* port west pier */
+  { x0:11708, x1:11892, y0:7420, y1:7960 }, /* city north harbour */
+  { x0:12708, x1:12892, y0:3380, y1:3920 }, /* northbay south pier */
+  { x0:7508, x1:7692, y0:10420, y1:10980 }, /* southport north pier */
+  { x0:16120, x1:16640, y0:4112, y1:4288 }, /* newcity west pier */
+  { x0:16708, x1:16892, y0:10420, y1:10980 }/* fogisle north pier */
+];
+function placeEdge(place,ang){
+  return 1 + 0.055*Math.sin(ang*3+place.seed) + 0.04*Math.sin(ang*5+place.seed*2.3)
+           + 0.025*Math.sin(ang*8+place.seed*4.1);
+}
+function placeDist(place,x,y){
+  var dx=(x-place.cx)/place.rx, dy=(y-place.cy)/place.ry;
+  var d=Math.hypot(dx,dy);
+  if(d<0.0001) return 0;
+  return d/placeEdge(place,Math.atan2(dy,dx));
+}
+function placeAt(x,y){
+  for(var i=0;i<PLACES.length;i++)
+    if(placeDist(PLACES[i],x,y)<=1) return PLACES[i];
+  return null;
+}
+function nearPlace(x,y,pad){
+  for(var i=0;i<PLACES.length;i++){
+    var pl=PLACES[i];
+    if(Math.hypot(x-pl.cx,y-pl.cy)<Math.max(pl.rx,pl.ry)+(pad||0)
+       && placeDist(pl,x,y)<=1+(pad||0)/Math.min(pl.rx,pl.ry)) return pl;
+  }
+  return null;
+}
+function onBridge(x,y){
+  return x>=BRIDGE.x0 && x<=BRIDGE.x1 && Math.abs(y-BRIDGE.y)<=BRIDGE.w/2;
+}
+function onPier(x,y){
+  return PIERS.some(function(pr){ return x>=pr.x0&&x<=pr.x1&&y>=pr.y0&&y<=pr.y1; });
+}
+/* roads: [x0,y0,x1,y1,width,type] — dirt lanes in the towns, asphalt
+   grid in the city, the bridge deck joins the city's middle road */
+var ROADS=[
+  [6780,4300,9620,4300,168,"dirt"],[8200,3620,8200,5020,150,"dirt"],
+  [7420,4300,7420,4920,120,"dirt"],[8980,3760,8980,4300,120,"dirt"],
+  [10400,7820,10400,10620,196,"asphalt"],[11800,7760,11800,10680,210,"asphalt"],
+  [13200,7820,13200,10620,196,"asphalt"],
+  [9820,8300,13780,8300,196,"asphalt"],[9760,9200,15920,9200,216,"asphalt"],
+  [9820,10100,13780,10100,196,"asphalt"],
+  [15860,9200,18640,9200,176,"asphalt"],[17200,8360,17200,10080,150,"dirt"],
+  [16340,9200,16340,9920,118,"dirt"],[18060,8520,18060,9200,118,"dirt"]
+];
+function roadAt(x,y){
+  for(var i=0;i<ROADS.length;i++){
+    var r=ROADS[i];
+    if(r[0]===r[2]){ if(Math.abs(x-r[0])<=r[4]/2 && y>=Math.min(r[1],r[3]) && y<=Math.max(r[1],r[3])) return r; }
+    else if(Math.abs(y-r[1])<=r[4]/2 && x>=Math.min(r[0],r[2]) && x<=Math.max(r[0],r[2])) return r;
+  }
+  return null;
+}
+/* buildings: x,y is the middle of the front (south) base */
+var BUILDINGS=[];
+function addBuilding(x,y,w,h,kind,name,wall,roof,sign){
+  BUILDINGS.push({x:x,y:y,w:w,h:h,kind:kind,name:name||"",wall:wall,roof:roof,
+    sign:sign||"",seed:hash2(Math.round(x),Math.round(y),4242)*10});
+}
+/* -- 海風港: houses, market, smithy, shipwright, warehouse -- */
+addBuilding(7160,4060,300,190,"warehouse","倉庫","#c9a877","#8a5a33","倉庫");
+addBuilding(7620,4030,270,210,"shop","魚檔","#f2e3c2","#3f7d8c","魚檔");
+addBuilding(8380,4030,300,220,"shop","雜貨舖","#f6e8c8","#b0563a","雜貨");
+addBuilding(8880,4560,320,230,"smith","鐵匠舖","#d8c4a4","#5d4a3a","鐵匠舖");
+addBuilding(7180,4580,300,210,"shop","船匠工坊","#e8d9b8","#7a5a34","船匠");
+addBuilding(7900,4620,280,200,"house","","#f4e6cc","#a85f3d","");
+addBuilding(9380,4060,280,200,"house","","#eeddbe","#8c6a44","");
+addBuilding(7700,3680,260,190,"house","","#f6ecd4","#b0563a","");
+addBuilding(8620,3660,280,200,"inn","海風旅館","#f2e0bc","#6a7d4a","旅館");
+addBuilding(9250,4700,270,195,"house","","#eee0c0","#96683a","");
+addBuilding(7450,4980,260,185,"house","","#f4e6cc","#7d8c5a","");
+addBuilding(8350,5000,280,195,"house","","#eeddbe","#a85f3d","");
+/* -- 臨海市: towers, police station, gun shop, car dealer, shops -- */
+addBuilding(11100,8620,360,330,"police","警局","#c8d2dc","#33506e","警局");
+addBuilding(12520,8620,340,300,"gunshop","槍械店","#d8cfc0","#4a3c30","槍械店");
+addBuilding(12520,9780,430,260,"dealer","車行","#cfd8de","#2e6e8c","車行");
+addBuilding(11100,9780,320,280,"store","便利店","#e4ecda","#3f8c5a","便利店");
+addBuilding(10400,8000,300,420,"tower","","#b9c6d4","#5a6e82","");
+addBuilding(11800,7980,320,460,"tower","","#c4b8a8","#6e5a44","");
+addBuilding(13200,8000,300,400,"tower","","#aec2c8","#46687a","");
+addBuilding(10400,8900,290,380,"tower","","#c9bfae","#74604a","");
+addBuilding(13200,8900,290,440,"tower","","#b4c2cc","#506a7c","");
+addBuilding(10400,10360,310,360,"hospital","醫院","#eef2f0","#b84a4a","醫院");
+addBuilding(11800,10420,330,480,"tower","","#bfcbd8","#5a6e82","");
+addBuilding(13200,10360,300,390,"tower","","#cbbca4","#7a6248","");
+addBuilding(11100,7950,270,340,"tower","","#b8c8be","#4e7264","");
+addBuilding(12520,7950,270,370,"tower","","#c2b4c8","#66547a","");
+/* -- 橋頭鎮 -- */
+addBuilding(16600,8920,320,220,"shop","貿易行","#f2e3c2","#8c5a2e","貿易行");
+addBuilding(17840,8920,290,205,"inn","橋頭旅館","#f4e6cc","#6a7d4a","旅館");
+addBuilding(16620,9560,280,200,"house","","#eeddbe","#a85f3d","");
+addBuilding(17860,9560,300,210,"shop","雜貨舖","#f6e8c8","#3f7d8c","雜貨");
+addBuilding(17200,8620,270,195,"house","","#f6ecd4","#96683a","");
+addBuilding(16340,10020,260,185,"house","","#eee0c0","#7d8c5a","");
+addBuilding(18080,10000,270,190,"house","","#f4e6cc","#b0563a","");
+function buildingBlocked(x,y){
+  for(var i=0;i<BUILDINGS.length;i++){
+    var b=BUILDINGS[i];
+    if(Math.abs(x-b.x)<b.w/2+12 && y>b.y-Math.min(b.h,300)*0.52 && y<b.y+18) return b;
+  }
+  return null;
+}
+/* market stalls, crates, lamps, town trees */
+var STALLS=[
+  {x:7960,y:4180,c:"#d65a4a"},{x:8200,y:4160,c:"#3f8c7a"},{x:8440,y:4180,c:"#e8a33d"},
+  {x:8080,y:4460,c:"#5a7db8"},{x:8320,y:4460,c:"#c85a8c"},
+  {x:16960,y:9060,c:"#d65a4a"},{x:17440,y:9060,c:"#3f8c7a"}
+];
+var LAMPS=[];
+(function(){
+  var spots=[[7000,4300],[7600,4300],[8200,4300],[8800,4300],[9400,4300],[8200,3900],[8200,4700]];
+  [10400,11800,13200].forEach(function(x){ [8300,8750,9200,9650,10100].forEach(function(y){ spots.push([x+118,y]); }); });
+  [8300,9200,10100].forEach(function(y){ [11100,12500].forEach(function(x){ spots.push([x,y+118]); }); });
+  for(var bx=14000;bx<=15600;bx+=400){ spots.push([bx,9200-104]); spots.push([bx,9200+104]); }
+  [[16400,9200],[17200,9200],[18000,9200],[17200,8700],[17200,9700]].forEach(function(p){ spots.push(p); });
+  spots.forEach(function(p){ LAMPS.push({x:p[0],y:p[1]}); });
+})();
+
+/* ---- the further shore: streets and buildings for each new place ---- */
+(function(){
+  var extra={
+    northbay:{shop:"魚市場",sign:"魚市場",roof:"#3f7d8c"},
+    minetown:{shop:"礦務行",sign:"礦務行",roof:"#6a4a34"},
+    southport:{shop:"船廠",sign:"船廠",roof:"#2e6e8c"},
+    newcity:{shop:"名車行",sign:"名車行",roof:"#8c2e4a"},
+    fogisle:{shop:"寶石行",sign:"寶石行",roof:"#5a4a8c"}
+  };
+  var walls=["#f4e6cc","#eeddbe","#f6ecd4","#eee0c0","#e8dcc4"];
+  var roofs=["#a85f3d","#8c6a44","#b0563a","#7d8c5a","#96683a","#3f7d8c"];
+  PLACES.forEach(function(pl){
+    var ex=extra[pl.id]; if(!ex) return;
+    var rng=mulberry(Math.round(pl.seed*1000)+77);
+    var roadType=pl.kind==="city"?"asphalt":"dirt";
+    ROADS.push([pl.cx-pl.rx*0.82,pl.cy,pl.cx+pl.rx*0.82,pl.cy,pl.kind==="city"?200:160,roadType]);
+    ROADS.push([pl.cx,pl.cy-pl.ry*0.8,pl.cx,pl.cy+pl.ry*0.8,pl.kind==="city"?200:150,roadType]);
+    if(pl.kind==="city"){
+      ROADS.push([pl.cx-900,pl.cy-820,pl.cx-900,pl.cy+820,180,"asphalt"]);
+      ROADS.push([pl.cx+900,pl.cy-820,pl.cx+900,pl.cy+820,180,"asphalt"]);
+      ROADS.push([pl.cx-1400,pl.cy-820,pl.cx+1400,pl.cy-820,180,"asphalt"]);
+      ROADS.push([pl.cx-1400,pl.cy+820,pl.cx+1400,pl.cy+820,180,"asphalt"]);
+    }else{
+      ROADS.push([pl.cx-pl.rx*0.45,pl.cy,pl.cx-pl.rx*0.45,pl.cy+pl.ry*0.62,118,"dirt"]);
+      ROADS.push([pl.cx+pl.rx*0.45,pl.cy-pl.ry*0.62,pl.cx+pl.rx*0.45,pl.cy,118,"dirt"]);
+    }
+    /* main shop north of the main street, second shop south */
+    addBuilding(pl.cx-420,pl.cy-190,340,pl.kind==="city"?300:225,"shop",ex.shop,"#f2e3c2",ex.roof,ex.sign);
+    addBuilding(pl.cx+460,pl.cy+330,320,pl.kind==="city"?290:215,"shop","雜貨舖","#f6e8c8","#3f8c5a","雜貨");
+    if(pl.kind==="city"){
+      addBuilding(pl.cx+460,pl.cy-190,360,330,"police","警局","#c8d2dc","#33506e","警局");
+      addBuilding(pl.cx-460,pl.cy+330,330,300,"gunshop","槍械店","#d8cfc0","#4a3c30","槍械店");
+    }
+    var spots=[[-0.62,-0.34],[-0.2,-0.42],[0.24,-0.4],[0.64,-0.3],[-0.66,0.3],[-0.24,0.44],[0.2,0.46],[0.66,0.34],[-0.42,-0.62],[0.44,-0.64],[-0.44,0.66],[0.46,0.68]];
+    spots.forEach(function(q,i){
+      var bx=pl.cx+q[0]*pl.rx+(rng()-0.5)*90, by=pl.cy+q[1]*pl.ry+(rng()-0.5)*60;
+      if(placeDist(pl,bx,by)>0.92||buildingBlocked(bx,by)) return;
+      if(pl.kind==="city"&&i%2===0)
+        addBuilding(bx,by,280+rng()*60,340+rng()*140,"tower","",
+          ["#b9c6d4","#c4b8a8","#aec2c8","#c9bfae"][i%4],["#5a6e82","#6e5a44","#46687a"][i%3],"");
+      else
+        addBuilding(bx,by,260+rng()*50,185+rng()*35,i===5?"inn":"house",i===5?"旅館":"",
+          walls[i%walls.length],roofs[i%roofs.length],i===5?"旅館":"");
+    });
+    STALLS.push({x:pl.cx-140,y:pl.cy-120,c:"#d65a4a"});
+    STALLS.push({x:pl.cx+150,y:pl.cy-120,c:"#3f8c7a"});
+    for(var lx=-2;lx<=2;lx++) LAMPS.push({x:pl.cx+lx*520,y:pl.cy-104});
+    for(var ly=-1;ly<=1;ly++) LAMPS.push({x:pl.cx+104,y:pl.cy+ly*520});
+  });
+})();
+var TOWN_TREES=[];
+(function(){
+  var rng=mulberry(13579);
+  PLACES.forEach(function(pl){
+    var want=pl.kind==="city"?16:26, placed=0;
+    for(var tries=0;tries<300 && placed<want;tries++){
+      var a=rng()*Math.PI*2, d=0.45+rng()*0.5;
+      var x=pl.cx+Math.cos(a)*pl.rx*d, y=pl.cy+Math.sin(a)*pl.ry*d;
+      if(placeDist(pl,x,y)>0.96 || roadAt(x,y) || buildingBlocked(x,y)) continue;
+      var bad=false;
+      BUILDINGS.forEach(function(b){ if(Math.hypot(b.x-x,b.y-y)<230) bad=true; });
+      STALLS.forEach(function(st){ if(Math.hypot(st.x-x,st.y-y)<150) bad=true; });
+      TOWN_TREES.forEach(function(t){ if(Math.hypot(t.x-x,t.y-y)<170) bad=true; });
+      if(bad) continue;
+      TOWN_TREES.push({x:x,y:y,kind:pl.kind==="city"?"oak":(rng()<0.4?"palm":"oak"),
+        s:0.85+rng()*0.35,hp:0,maxHp:0,state:"alive",timer:0,shake:0,seed:rng()*10});
+      placed++;
+    }
+  });
+})();
+/* ore nodes in the hills behind the towns */
+var ORE_DEFS=[
+  {kind:"copperOre",x:9320,y:3720},{kind:"copperOre",x:9520,y:3980},
+  {kind:"copperOre",x:9180,y:3460},{kind:"ironOre",x:9560,y:3640},
+  {kind:"ironOre",x:17680,y:8380},{kind:"ironOre",x:18040,y:8620},
+  {kind:"copperOre",x:16880,y:8420},{kind:"ironOre",x:18420,y:8960},
+  {kind:"copperOre",x:4920,y:7960},{kind:"ironOre",x:5160,y:7740},
+  {kind:"ironOre",x:6120,y:7880},{kind:"silverOre",x:6460,y:8160},
+  {kind:"silverOre",x:4720,y:8340},{kind:"goldOre",x:6280,y:7640},
+  {kind:"ironOre",x:12480,y:1960},{kind:"copperOre",x:13640,y:2140},
+  {kind:"silverOre",x:7060,y:11160},{kind:"ironOre",x:8280,y:11240},
+  {kind:"goldOre",x:17680,y:11180},{kind:"gem",x:18060,y:11460},
+  {kind:"gem",x:15760,y:11320},{kind:"silverOre",x:16180,y:11040},
+  {kind:"goldOre",x:19060,y:3380},{kind:"silverOre",x:17340,y:3320}
+];
+/* hidden caches: four in every place, a few on the home island.
+   They refill each new day, so the long voyage keeps paying. */
+var CACHE_DEFS=[];
+(function(){
+  var rng=mulberry(97531);
+  PLACES.forEach(function(pl){
+    var placed=0;
+    for(var tries=0;tries<240&&placed<4;tries++){
+      var a=rng()*Math.PI*2,d=0.55+rng()*0.4;
+      var x=pl.cx+Math.cos(a)*pl.rx*d,y=pl.cy+Math.sin(a)*pl.ry*d;
+      if(placeDist(pl,x,y)>0.95||roadAt(x,y)||buildingBlocked(x,y)) continue;
+      var bad=false;
+      CACHE_DEFS.forEach(function(c){ if(Math.hypot(c.x-x,c.y-y)<420) bad=true; });
+      if(bad) continue;
+      CACHE_DEFS.push({x:x,y:y,place:pl.id,tier:pl.kind==="city"?3:(placed+1)});
+      placed++;
+    }
+  });
+  beachTiles.forEach(function(t,i){
+    if(CACHE_DEFS.length>=36||i%37!==0) return;
+    CACHE_DEFS.push({x:(t.i+0.5)*TILE,y:(t.j+0.5)*TILE,place:"island",tier:1});
+  });
+})();
+/* people: traders stand at their shops; everyone else wanders,
+   patrols, or (when you are wanted) comes for you */
+var NPC_DEFS=[
+  {role:"trader",shop:"fish",name:"魚販阿海",x:7620,y:4140,place:"port",shirt:"#3f7d8c",hat:"#e8c87a"},
+  {role:"trader",shop:"general",name:"雜貨阿珍",x:8380,y:4140,place:"port",shirt:"#c85a8c",hat:"#f2e3c2"},
+  {role:"trader",shop:"smith",name:"鐵匠鐵伯",x:8880,y:4680,place:"port",shirt:"#6a4a34",hat:"#4a3c30"},
+  {role:"trader",shop:"ship",name:"船匠阿帆",x:7180,y:4690,place:"port",shirt:"#2e6e8c",hat:"#e8c87a"},
+  {role:"trader",shop:"gun",name:"槍店老闆",x:12520,y:8740,place:"city",shirt:"#3c3c44",hat:"#22222a"},
+  {role:"trader",shop:"dealer",name:"車行阿豪",x:12340,y:9910,place:"city",shirt:"#e8a33d",hat:"#f2e3c2"},
+  {role:"trader",shop:"store",name:"便利店店員",x:11100,y:9900,place:"city",shirt:"#3f8c5a",hat:"#ffffff"},
+  {role:"trader",shop:"east",name:"貿易行老闆",x:16600,y:9040,place:"east",shirt:"#8c5a2e",hat:"#e8c87a"},
+  {role:"trader",shop:"store",name:"雜貨阿蘭",x:17860,y:9670,place:"east",shirt:"#5a7db8",hat:"#f2e3c2"},
+  {role:"trader",shop:"fish2",name:"魚市場老闆",x:12380,y:2520,place:"northbay",shirt:"#3f7d8c",hat:"#e8c87a"},
+  {role:"trader",shop:"store",name:"雜貨阿May",x:13260,y:3060,place:"northbay",shirt:"#c85a8c",hat:"#f2e3c2"},
+  {role:"trader",shop:"mine",name:"礦務行老闆",x:5180,y:8420,place:"minetown",shirt:"#6a4a34",hat:"#4a3c30"},
+  {role:"trader",shop:"store",name:"雜貨阿強",x:6060,y:8960,place:"minetown",shirt:"#5a7db8",hat:"#f2e3c2"},
+  {role:"trader",shop:"ship2",name:"船廠老闆",x:7180,y:11620,place:"southport",shirt:"#2e6e8c",hat:"#e8c87a"},
+  {role:"trader",shop:"south",name:"南港貿易商",x:8060,y:12160,place:"southport",shirt:"#8c5a2e",hat:"#f2e3c2"},
+  {role:"trader",shop:"luxury",name:"名車行老闆",x:17780,y:4020,place:"newcity",shirt:"#8c2e4a",hat:"#22222a"},
+  {role:"trader",shop:"gun2",name:"槍械店老闆",x:17740,y:4560,place:"newcity",shirt:"#3c3c44",hat:"#22222a"},
+  {role:"trader",shop:"store",name:"便利店店員",x:18660,y:4560,place:"newcity",shirt:"#3f8c5a",hat:"#ffffff"},
+  {role:"trader",shop:"gem",name:"寶石行老闆",x:16380,y:11620,place:"fogisle",shirt:"#5a4a8c",hat:"#e8c87a"},
+  {role:"trader",shop:"fog",name:"霧島貿易商",x:17260,y:12160,place:"fogisle",shirt:"#3f8c7a",hat:"#f2e3c2"}
+];
+(function(){
+  var rng=mulberry(24680);
+  var shirts=["#d65a4a","#3f8c7a","#5a7db8","#e8a33d","#c85a8c","#6a9a4a","#8c6ab8","#4a8ca8"];
+  var skins=["#f2c094","#e0a878","#c98a5e","#ffd9b0"];
+  PLACES.forEach(function(pl){
+    var n=pl.kind==="city"?11:(pl.kind==="port"?7:6);
+    for(var i=0;i<n;i++){
+      NPC_DEFS.push({role:"ped",name:"居民",place:pl.id,
+        x:pl.cx+(rng()-0.5)*pl.rx*1.1, y:pl.cy+(rng()-0.5)*pl.ry*1.1,
+        shirt:shirts[Math.floor(rng()*shirts.length)],
+        skin:skins[Math.floor(rng()*skins.length)],seed:rng()*10});
+    }
+    var cops=pl.kind==="city"?5:(pl.kind==="town"?2:1);
+    for(var c=0;c<cops;c++){
+      NPC_DEFS.push({role:"police",name:"警察",place:pl.id,
+        x:pl.cx+(rng()-0.5)*pl.rx, y:pl.cy+(rng()-0.5)*pl.ry*0.8,
+        shirt:"#2c4a72",skin:skins[Math.floor(rng()*skins.length)],seed:rng()*10});
+    }
+  });
+})();
+var CAR_DEFS=[
+  {x:7600,y:4420,ang:0,color:"#b85a3d",kind:"truck",place:"port"},
+  {x:10900,y:9120,ang:0,color:"#3d7db8",kind:"car",place:"city"},
+  {x:12760,y:9120,ang:Math.PI,color:"#c8ccd2",kind:"car",place:"city"},
+  {x:11720,y:8780,ang:Math.PI/2,color:"#d65a4a",kind:"car",place:"city"},
+  {x:13120,y:9620,ang:-Math.PI/2,color:"#3f8c5a",kind:"car",place:"city"},
+  {x:12740,y:9910,ang:0,color:"#e8a33d",kind:"car",place:"city",dealer:true,vehicle:"car"},
+  {x:12140,y:9910,ang:0,color:"#7d8a94",kind:"truck",place:"city",vehicle:"truck"},
+  {x:11260,y:8760,ang:0,color:"#2c4a72",kind:"police",place:"city",police:true},
+  {x:11460,y:8760,ang:0,color:"#2c4a72",kind:"police",place:"city",police:true},
+  {x:16900,y:9320,ang:0,color:"#7d5aa8",kind:"car",place:"east"},
+  {x:18100,y:9320,ang:Math.PI,color:"#4a8ca8",kind:"truck",place:"east"},
+  {x:10400,y:8300,ang:0,color:"#c85a8c",kind:"car",place:"city",traffic:true,pathT:0},
+  {x:13200,y:10100,ang:Math.PI,color:"#5a9a6a",kind:"car",place:"city",traffic:true,pathT:0.5},
+  {x:11800,y:10100,ang:0,color:"#e0e4e8",kind:"car",place:"city",traffic:true,pathT:0.25},
+  {x:12400,y:2680,ang:0,color:"#4a8ca8",kind:"truck",place:"northbay"},
+  {x:5520,y:8680,ang:0,color:"#b85a3d",kind:"truck",place:"minetown"},
+  {x:7480,y:11880,ang:0,color:"#3d7db8",kind:"car",place:"southport"},
+  {x:18040,y:4100,ang:0,color:"#d63f5a",kind:"sports",place:"newcity",vehicle:"sports"},
+  {x:18660,y:4100,ang:Math.PI,color:"#2c4a72",kind:"police",place:"newcity",police:true},
+  {x:18860,y:4100,ang:Math.PI,color:"#2c4a72",kind:"police",place:"newcity",police:true},
+  {x:17300,y:3380,ang:0,color:"#c85a8c",kind:"car",place:"newcity",traffic:true,pathT:0,loop:2},
+  {x:19100,y:5020,ang:Math.PI,color:"#5a9a6a",kind:"car",place:"newcity",traffic:true,pathT:0.5,loop:2},
+  {x:19460,y:4920,ang:-Math.PI/2,color:"#e8eef2",kind:"heli",place:"newcity",vehicle:"heli"},
+  {x:16680,y:11880,ang:0,color:"#7d5aa8",kind:"car",place:"fogisle"}
+];
+var TRAFFIC_LOOP=[[10400,8300],[13200,8300],[13200,10100],[10400,10100]];
+var TRAFFIC_LOOP2=[[17300,3380],[19100,3380],[19100,5020],[17300,5020]];
 
 /* ---- Unknown: mystery marks scattered far apart in fitting biomes ---- */
 var MYSTERIES = [
@@ -1616,8 +2116,9 @@ function scatterAnimals(rng){
       var far=true;
       animals.forEach(function(a){ if(Math.hypot(a.x-x,a.y-y)<130) far=false; });
       if(!far) continue;
+      var ahp={rabbit:2,deer:5,boar:7,goat:5,turtle:4,crab:2,bird:1}[spec.kind]||3;
       animals.push({
-        kind:spec.kind, name:spec.name, x:x, y:y, homeX:x, homeY:y,
+        kind:spec.kind, name:spec.name, x:x, y:y, homeX:x, homeY:y, hp:ahp, maxHp:ahp, timer:0,
         dir:rng()<0.5?-1:1, vx:0, vy:0, speed:spec.speed*(0.85+rng()*0.3),
         flee:spec.flee, state:"idle", t:rng()*3, phase:rng()*10, seed:rng()*10,
         tx:x, ty:y
@@ -1714,9 +2215,19 @@ var RECIPES = [
   { id:"boat", name:"木製小船", icon:"boat", cost:{wood:18, shell:4}, bench:true, boat:true }
 ];
 var ITEM_NAMES = { wood:"木材", stone:"碎石", shell:"貝殼", fish:"魚", pearl:"珍珠",
+  meat:"獵物肉", hide:"獸皮", copperOre:"銅礦", ironOre:"鐵礦", silverOre:"銀礦",
+  goldOre:"金礦", gem:"寶石", ammo:"子彈", bread:"麵包",
   workbench:"工作台", campfire:"營火" };
-var TOOL_NAMES = { woodAxe:"木斧", woodPick:"木鎬", rod:"釣竿", stoneAxe:"石斧", stonePick:"石鎬" };
-var TOOL_ICONS = { woodAxe:"axe", woodPick:"pick", rod:"rod", stoneAxe:"axe", stonePick:"pick" };
+var TOOL_NAMES = { woodAxe:"木斧", woodPick:"木鎬", rod:"釣竿", stoneAxe:"石斧", stonePick:"石鎬",
+  copperAxe:"銅斧", copperPick:"銅鎬", ironAxe:"鐵斧", ironPick:"鐵鎬",
+  steelAxe:"鋼斧", steelPick:"鋼鎬", titaniumAxe:"鈦金斧", titaniumPick:"鈦金鎬",
+  pistol:"手槍", smg:"衝鋒槍", rifle:"步槍", sniper:"狙擊槍",
+  armor:"防彈衣", armor2:"重型防彈衣", proRod:"專業釣竿" };
+var TOOL_ICONS = { woodAxe:"axe", woodPick:"pick", rod:"rod", stoneAxe:"axe", stonePick:"pick",
+  copperAxe:"axe", copperPick:"pick", ironAxe:"axe", ironPick:"pick",
+  steelAxe:"axe", steelPick:"pick", titaniumAxe:"axe", titaniumPick:"pick",
+  pistol:"gun", smg:"gun", rifle:"rifle", sniper:"rifle",
+  armor:"armor", armor2:"armor", proRod:"rod" };
 /* 30 minutes of day, then 30 minutes of night */
 var DAY_LEN=1800, NIGHT_LEN=1800;
 function dayPhase(){
@@ -1736,20 +2247,31 @@ function resetState(){
   S = {
     started:false, paused:false, time:0,
     px: SPAWN.x, py: SPAWN.y+10, dir:1, moving:false, walkPhase:0, swing:0, swingKind:"",
-    level:1, xp:0, energy:100,
-    inv:{ wood:0, stone:0, shell:0, fish:0, pearl:0, workbench:0, campfire:0 },
-    tools:{}, boatBuilt:false, onBoat:false,
+    level:1, xp:0, energy:100, coins:0, wanted:0, crimeT:0, bustT:0, shootCd:0,
+    inv:{ wood:0, stone:0, shell:0, fish:0, pearl:0, meat:0, hide:0,
+          copperOre:0, ironOre:0, silverOre:0, goldOre:0, gem:0,
+          ammo:0, bread:0, workbench:0, campfire:0 },
+    tools:{}, boatBuilt:false, onBoat:false, sailUpgraded:false, boatTier:0,
+    inCar:null, carVX:0, carVY:0, ownedCar:false, discovered:{},
+    vehicles:{}, businesses:{}, contract:null, race:null, firing:false,
+    day:1, lastDay:1, raceDay:0, raceCount:0, milestoneT:0,
+    skills:{ fish:{lv:1,xp:0}, wood:{lv:1,xp:0}, mine:{lv:1,xp:0},
+             hunt:{lv:1,xp:0}, trade:{lv:1,xp:0}, drive:{lv:1,xp:0} },
+    milestones:{},
+    stats2:{ coinsEarned:0, fishCaught:0, hunted:0, oreMined:0, treesCut:0,
+             contracts:0, caches:0, races:0, driven:0, shots:0 },
     placedBenches:[], placedFires:[], feedbackCd:0,
     boatX: DOCK.x+96, boatY: DOCK.y1-52, boatVX:0, boatVY:0,
     stats:{ wood:0, stone:0, shell:0, fish:0, trees:0, rocks:0, crafted:0 },
     fishing:null, restCd:0,
     mysteryFound:0, event:null, nextEventT:42, mistT:0
   };
+  resetTownLife();
   resetFog();
 }
 resetState();
 function maxEnergy(){ return 100 + (S.level-1)*10; }
-function xpNeed(){ return 40 + (S.level-1)*35; }
+function xpNeed(){ return 40 + (S.level-1)*55 + (S.level-1)*(S.level-1)*4; }
 
 /* ================= Audio ================= */
 var AC=null, muted=false;
@@ -1775,6 +2297,12 @@ function sfx(kind){
   else if(kind==="level"){ [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){beep(f,0.2,"sine",0.12);}, i*110); }); }
   else if(kind==="eat") beep(420,0.14,"sine",0.1,640);
   else if(kind==="fail") beep(220,0.2,"sine",0.09,160);
+  else if(kind==="coin"){ beep(1180,0.09,"sine",0.11); setTimeout(function(){beep(1560,0.16,"sine",0.11);},70); }
+  else if(kind==="shot"){ beep(220,0.13,"square",0.16,60); beep(1400,0.05,"sawtooth",0.08,300); }
+  else if(kind==="hit") beep(300,0.09,"triangle",0.14,140);
+  else if(kind==="car"){ beep(140,0.3,"sawtooth",0.07,260); }
+  else if(kind==="horn") beep(392,0.22,"square",0.07);
+  else if(kind==="siren"){ beep(760,0.22,"sine",0.09,980); setTimeout(function(){beep(980,0.22,"sine",0.09,760);},230); }
   else if(kind==="bell"){ beep(392,1.4,"sine",0.1); setTimeout(function(){beep(587,1.1,"sine",0.05);},60); }
   else if(kind==="mystery"){ beep(523,0.35,"sine",0.08); setTimeout(function(){beep(784,0.45,"sine",0.07);},180); setTimeout(function(){beep(1046,0.6,"sine",0.05);},380); }
 }
@@ -1839,6 +2367,16 @@ function updateClock(){
 }
 function refreshUI(){
   $("lvlBadge").textContent="Lv."+S.level;
+  $("coinIco").innerHTML=icon("coin",18);
+  $("coinAmt").textContent=S.coins;
+  var ws=$("wantedStars"), wh="";
+  for(var wi=0;wi<5;wi++) wh+='<span class="'+(wi<S.wanted?"":"off")+'">'+icon("star",16)+"</span>";
+  ws.innerHTML=wh;
+  ws.classList.toggle("show",S.wanted>0);
+  var hasGun=!!bestGun();
+  $("fireBtn").classList.toggle("show",hasGun && !S.onBoat);
+  $("ammoText").textContent="子彈 "+S.inv.ammo;
+  refreshCompletion();
   $("xpText").textContent=S.xp+" / "+xpNeed();
   $("xpFill").style.width=Math.min(100,S.xp/xpNeed()*100)+"%";
   $("enText").textContent=Math.round(S.energy)+" / "+maxEnergy();
@@ -1882,6 +2420,13 @@ function eatFish(){
   if(S.energy>=maxEnergy()){ toast("體力已滿"); return; }
   S.inv.fish--; S.energy=Math.min(maxEnergy(), S.energy+35);
   sfx("eat"); floatText(S.px,S.py-52,"+35 體力","#ffc93c"); refreshUI();
+}
+function eatItem(kind){
+  if(S.inv[kind]<=0) return;
+  if(S.energy>=maxEnergy()){ toast("體力已滿"); return; }
+  var gain=kind==="bread"?45:22;
+  S.inv[kind]--; S.energy=Math.min(maxEnergy(),S.energy+gain);
+  sfx("eat"); floatText(S.px,S.py-52,"+"+gain+" 體力","#ffc93c"); refreshUI();
 }
 function craft(id){
   var r=null;
@@ -1947,12 +2492,15 @@ function placeItem(id){
 var backpackOpen=false;
 function renderBackpack(){
   var html="", shown=0;
-  ["wood","stone","shell","fish","pearl","workbench","campfire"].forEach(function(k){
+  $("bagTitle").innerHTML=icon("backpack",26)+"背包"
+    +'<span class="shopCoins" style="margin-left:6px">'+icon("coin",17)+S.coins+"</span>";
+  ["wood","stone","shell","fish","meat","hide","pearl","copperOre","ironOre","silverOre","goldOre","gem","ammo","bread","workbench","campfire"].forEach(function(k){
     var n=S.inv[k];
     if(n<=0) return;
     shown++;
     var action="";
     if(k==="fish") action='<button type="button" data-bag-action="eat" '+(n>0?"":"disabled")+'>食魚</button>';
+    if(k==="bread"||k==="meat") action='<button type="button" data-bag-action="eat:'+k+'">食</button>';
     if(k==="workbench"||k==="campfire")
       action='<button type="button" data-bag-action="place:'+k+'" '+(n>0?"":"disabled")+'>放置</button>';
     html+='<div class="bagSlot">'+icon(k==="workbench"?"bench":k==="campfire"?"fire":k,30)
@@ -1968,22 +2516,30 @@ function renderBackpack(){
   });
   if(S.boatBuilt){
     shown++;
-    html+='<div class="bagSlot">'+icon("boat",30)
-      +'<span class="bagName">木製小船</span><span class="bagCount">已擁有</span></div>';
+    html+='<div class="bagSlot">'+icon(S.boatTier>=1?"sail":"boat",30)
+      +'<span class="bagName">'+["木製小船","帆船","機動船","遊艇"][S.boatTier||0]+'</span><span class="bagCount">已擁有</span></div>';
   }
+  ["car","truck","sports","heli"].forEach(function(v){
+    if(S.vehicles&&S.vehicles[v]){
+      shown++;
+      html+='<div class="bagSlot">'+icon("car",30)
+        +'<span class="bagName">'+BUY_INFO[v].name+'</span><span class="bagCount">已擁有</span></div>';
+    }
+  });
   if(!shown) html='<div class="bagEmpty">背包係空嘅</div>';
   $("bagGrid").innerHTML=html;
   document.querySelectorAll("[data-bag-action]").forEach(function(btn){
     btn.addEventListener("click", function(){
       var act=btn.getAttribute("data-bag-action");
       if(act==="eat") eatFish();
+      else if(act.indexOf("eat:")===0) eatItem(act.slice(4));
       else if(act.indexOf("place:")===0) placeItem(act.slice(6));
       btn.blur();
     });
   });
 }
 function openBackpack(){
-  if(!S.started || S.paused || backpackOpen || mapOpen) return;
+  if(!S.started || S.paused || backpackOpen || mapOpen || shopOpen || journalOpen) return;
   ensureAudio();
   backpackOpen=true;
   $("backpackOverlay").hidden=false;
@@ -2018,6 +2574,783 @@ $("minimapWrap").addEventListener("click", function(){ openMap(); $("minimapWrap
 $("mapBtn").innerHTML=icon("map",21);
 $("mapBtn").addEventListener("click", function(){ toggleMap(); $("mapBtn").blur(); });
 
+
+/* ================= Town life: NPCs, cars, trade, crime ================= */
+var npcs, cars, oreNodes, tracers, treasureCaches;
+var shopOpen, currentShop, lastShotT=-9;
+function resetTownLife(){
+  npcs=NPC_DEFS.map(function(d,i){
+    return { id:i, role:d.role, shop:d.shop||null, name:d.name, place:d.place,
+      x:d.x, y:d.y, homeX:d.x, homeY:d.y, tx:d.x, ty:d.y,
+      shirt:d.shirt, skin:d.skin||"#f2c094", hat:d.hat||null,
+      dir:1, phase:Math.random()*10, seed:d.seed||i*1.7,
+      hp:d.role==="police"?14:8, maxHp:d.role==="police"?14:8,
+      state:"idle", t:Math.random()*3, timer:0, shootCd:0, moving:false };
+  });
+  cars=CAR_DEFS.map(function(d,i){
+    return { id:i, x:d.x, y:d.y, homeX:d.x, homeY:d.y, ang:d.ang, vx:0, vy:0,
+      color:d.color, kind:d.kind, place:d.place, dealer:!!d.dealer, vehicle:d.vehicle||null, loop:d.loop||1,
+      police:!!d.police, traffic:!!d.traffic, pathT:d.pathT||0, wp:0,
+      hp:30, owned:false, stolen:false, dead:false, hornCd:0 };
+  });
+  oreNodes=ORE_DEFS.map(function(d,i){
+    return { id:i, kind:d.kind, x:d.x, y:d.y, hp:0, maxHp:0,
+      state:"alive", timer:0, shake:0, seed:i*2.3+1 };
+  });
+  treasureCaches=CACHE_DEFS.map(function(d,i){
+    return { id:i,x:d.x,y:d.y,place:d.place,tier:d.tier,openedDay:0,seed:i*1.9+2 };
+  });
+  tracers=[];
+  shopOpen=false; currentShop=null;
+}
+function addCoins(n,x,y){
+  S.coins=Math.max(0,S.coins+n);
+  if(n>0&&S.stats2) S.stats2.coinsEarned+=n;
+  floatText(x!==undefined?x:S.px,(y!==undefined?y:S.py)-58,(n>=0?"+":"")+n+" 金幣","#ffd166");
+  refreshUI();
+}
+function addWanted(n,reason){
+  var before=S.wanted;
+  S.wanted=clampN(S.wanted+n,0,5);
+  S.crimeT=0;
+  if(S.wanted>before){
+    var stars=""; for(var i=0;i<S.wanted;i++) stars+="★";
+    toast("<b>"+stars+"</b> "+(reason||"警察留意到你"),2800);
+    if(placeAt(S.px,S.py)) sfx("siren");
+  }
+  refreshUI();
+}
+function hurtPlayer(dmg,cause){
+  if(S.tools.armor2) dmg=Math.ceil(dmg/3);
+  else if(S.tools.armor) dmg=Math.ceil(dmg/2);
+  S.energy-=dmg;
+  burst(S.px,S.py-34,"#ff8a7a",8);
+  floatText(S.px,S.py-66,"-"+dmg+" 體力","#ff9d8a");
+  if(S.energy<=0){
+    var fine=Math.min(S.coins,Math.round(S.coins*0.1)+20);
+    S.coins-=fine; S.wanted=0; S.bustT=0; S.inCar=null; S.onBoat=false;
+    var pl=nearPlace(S.px,S.py,600);
+    if(pl && pl.id==="city"){ S.px=10400; S.py=10460; toast("喺<b>醫院</b>醒返，俾咗 "+fine+" 金幣醫藥費",4200); }
+    else if(pl){ S.px=pl.cx; S.py=pl.cy+120; toast("俾人救返起身，唔見咗 "+fine+" 金幣",4200); }
+    else { S.px=SPAWN.x; S.py=SPAWN.y; toast("喺島上醒返，唔見咗 "+fine+" 金幣",4200); }
+    S.energy=maxEnergy();
+    mouseTarget=null;
+  }
+  refreshUI();
+}
+function busted(){
+  var fine=Math.min(S.coins,40+S.wanted*35);
+  S.coins-=fine; S.wanted=0; S.bustT=0; S.inCar=null;
+  S.px=11100; S.py=8740; S.energy=maxEnergy(); mouseTarget=null;
+  toast("俾警察<b>拉咗</b>，罰款 "+fine+" 金幣",4200);
+  sfx("siren"); refreshUI();
+}
+/* ---- shops: sell the island's catch, buy your way up ---- */
+var SHOPS={
+  fish:   { title:"魚販阿海", place:"port", sub:"「新鮮魚、獵物肉，我都收。」",
+            sell:{fish:12,meat:16,pearl:80,shell:5}, buy:{bread:18} },
+  general:{ title:"雜貨阿珍", place:"port", sub:"「木、石、貝殼、獸皮，乜都收。想做生意？買個攤位啦。」",
+            sell:{wood:2,stone:3,shell:6,hide:18,meat:14,fish:10,pearl:90,copperOre:28,ironOre:55},
+            buy:{bread:20,bizStall:6000} },
+  smith:  { title:"鐵匠鐵伯", place:"port", sub:"「銅器夠用一陣，鐵器先係真傢伙。鋼器？去礦山鎮啦。」",
+            sell:{copperOre:32,ironOre:60,wood:2,stone:3},
+            buy:{copperAxe:700,copperPick:700,ironAxe:2800,ironPick:2800} },
+  ship:   { title:"船匠阿帆", place:"port", sub:"「加塊大帆，出海快好多。機動船要去南港。」",
+            sell:{wood:3,shell:8,pearl:100}, buy:{sail:3500,bread:20} },
+  gun:    { title:"槍店老闆", place:"city", sub:"「有牌定冇牌，我唔問。重型傢伙喺東岸市。」",
+            sell:{hide:12,meat:10}, buy:{pistol:4500,rifle:26000,ammo12:90,armor:3500} },
+  dealer: { title:"車行阿豪", place:"city", sub:"「門口嗰部黃色車，俾錢就係你嘅。想賽車？同我講。」",
+            sell:{}, buy:{car:9000,truck:20000} },
+  store:  { title:"便利店", place:"city", sub:"「麵包同子彈都有。想入股開分店都得。」",
+            sell:{fish:10,meat:13,hide:14,pearl:80}, buy:{bread:20,ammo12:100,bizShop:45000} },
+  east:   { title:"貿易行老闆", place:"east", sub:"「橋呢邊價錢好，運到嚟就值錢。」",
+            sell:{fish:19,meat:23,hide:24,pearl:120,copperOre:42,ironOre:72,silverOre:150,wood:4,stone:5,shell:10},
+            buy:{bread:22,ammo12:90,ironAxe:3200,ironPick:3200,car:10500} },
+  fish2:  { title:"魚市場老闆", place:"northbay", sub:"「北灣嘅魚價全海最高。專業釣竿，釣大魚必備。」",
+            sell:{fish:18,meat:20,pearl:110,shell:8}, buy:{bread:20,proRod:6000} },
+  mine:   { title:"礦務行老闆", place:"minetown", sub:"「銀礦金礦都收。鋼器先挖得郁金礦，記住。」",
+            sell:{copperOre:38,ironOre:70,silverOre:160,goldOre:360,wood:2,stone:4},
+            buy:{steelAxe:10000,steelPick:10000,ironAxe:3000,ironPick:3000,bread:22} },
+  ship2:  { title:"船廠老闆", place:"southport", sub:"「機動船、遊艇，定係入股船運公司？」",
+            sell:{wood:4,shell:10,pearl:120}, buy:{motor:16000,yacht:65000,bizWarehouse:28000,bizShipping:90000} },
+  south:  { title:"南港貿易商", place:"southport", sub:"「南港係貨運樞紐，乜貨都吞得落。」",
+            sell:{fish:15,meat:19,hide:21,pearl:105,copperOre:36,ironOre:64,silverOre:145,wood:3,stone:4},
+            buy:{bread:20,ammo12:95} },
+  luxury: { title:"名車行老闆", place:"newcity", sub:"「跑車、直升機——有錢就係大爺。」",
+            sell:{}, buy:{sports:38000,heli:130000,car:11000} },
+  gun2:   { title:"槍械店老闆", place:"newcity", sub:"「衝鋒槍、狙擊槍、重型防彈衣，齊晒。」",
+            sell:{hide:14,meat:11}, buy:{smg:13000,sniper:65000,armor2:14000,ammo12:85} },
+  gem:    { title:"寶石行老闆", place:"fogisle", sub:"「寶石同金，霧島先有。鈦金工具，挖寶石必備。」",
+            sell:{gem:850,goldOre:420,silverOre:190,pearl:140},
+            buy:{titaniumAxe:34000,titaniumPick:34000,bread:24} },
+  fog:    { title:"霧島貿易商", place:"fogisle", sub:"「運到霧島嘅貨，價錢自然唔同。」",
+            sell:{fish:22,meat:26,hide:27,pearl:135,copperOre:48,ironOre:82,silverOre:175,goldOre:390,wood:5,stone:6,shell:12},
+            buy:{bread:24,ammo12:110,bizShop:60000} }
+};
+var BUY_INFO={
+  copperAxe:{name:"銅斧",icon:"axe",meta:"伐木更快，攻擊更勁"},
+  copperPick:{name:"銅鎬",icon:"pick",meta:"採石採礦更快"},
+  ironAxe:{name:"鐵斧",icon:"axe",meta:"一斧一棵樹"},
+  ironPick:{name:"鐵鎬",icon:"pick",meta:"挖到銀礦"},
+  steelAxe:{name:"鋼斧",icon:"axe",meta:"伐木如切菜"},
+  steelPick:{name:"鋼鎬",icon:"pick",meta:"挖到金礦"},
+  titaniumAxe:{name:"鈦金斧",icon:"axe",meta:"傳說級工具"},
+  titaniumPick:{name:"鈦金鎬",icon:"pick",meta:"挖到寶石"},
+  proRod:{name:"專業釣竿",icon:"rod",meta:"大魚上鈎率大增"},
+  pistol:{name:"手槍",icon:"gun",meta:"撳開槍掣 / G 鍵射擊"},
+  smg:{name:"衝鋒槍",icon:"gun",meta:"按住連射"},
+  rifle:{name:"步槍",icon:"rifle",meta:"射程更遠，威力更大"},
+  sniper:{name:"狙擊槍",icon:"rifle",meta:"一槍致命，射程極遠"},
+  armor:{name:"防彈衣",icon:"armor",meta:"受傷減半"},
+  armor2:{name:"重型防彈衣",icon:"armor",meta:"受傷減至三分一"},
+  ammo12:{name:"子彈 ×12",icon:"ammo",meta:"所有槍械通用"},
+  bread:{name:"麵包",icon:"bread",meta:"食咗回 45 體力"},
+  sail:{name:"大帆升級",icon:"sail",meta:"小船航速大增"},
+  motor:{name:"機動船",icon:"boat",meta:"引擎動力，航速再升"},
+  yacht:{name:"遊艇",icon:"sail",meta:"海上豪宅，極速航行"},
+  car:{name:"私家車",icon:"car",meta:"買咗就唔使偷車"},
+  truck:{name:"貨車",icon:"car",meta:"合約獎金 +25%"},
+  sports:{name:"跑車",icon:"car",meta:"極速，賽車首選"},
+  heli:{name:"直升機",icon:"car",meta:"飛越成個海圖"},
+  bizStall:{name:"市場攤位",icon:"shop",meta:"每日收入，可升級至 Lv.3"},
+  bizShop:{name:"連鎖商店",icon:"shop",meta:"每日收入，可升級至 Lv.3"},
+  bizWarehouse:{name:"貨運倉庫",icon:"shop",meta:"每日收入，可升級至 Lv.3"},
+  bizShipping:{name:"船運公司",icon:"boat",meta:"每日大額收入，可升級至 Lv.3"}
+};
+var BIZ_INCOME={bizStall:170,bizShop:1350,bizWarehouse:820,bizShipping:2700};
+function bizLevel(id){ return (S.businesses&&S.businesses[id])||0; }
+function buyPrice(id){
+  var base=SHOPS[currentShop].buy[id];
+  if(BIZ_INCOME[id]) return Math.round(base*Math.pow(bizLevel(id)+1,1.55));
+  return base;
+}
+/* daily market: prices drift every in-game day, trade skill adds margin */
+function dayIndex(){ return Math.floor(S.time/(DAY_LEN+NIGHT_LEN))+1; }
+function priceMult(item){
+  var h=hash2(dayIndex()*31,item.length*17+item.charCodeAt(0),2027);
+  return 0.82+h*0.48;
+}
+function sellPrice(shopId,item){
+  var base=SHOPS[shopId].sell[item];
+  if(!base) return 0;
+  var skillBonus=1+Math.min(0.4,((S.skills&&S.skills.trade.lv)||1)*0.008);
+  return Math.max(1,Math.round(base*priceMult(item)*skillBonus));
+}
+/* ---- trade contracts: the long-haul loop between places ---- */
+var CONTRACT_ITEMS=["fish","meat","hide","wood","stone","shell","copperOre","ironOre","silverOre","pearl"];
+var ITEM_VALUE={fish:12,meat:16,hide:18,wood:2,stone:3,shell:6,copperOre:32,ironOre:60,silverOre:160,pearl:90,goldOre:360,gem:850};
+function contractOffer(shopId){
+  var shop=SHOPS[shopId];
+  var seed=dayIndex()*131+shopId.length*17+shopId.charCodeAt(0)*7+S.level*3;
+  var rng=mulberry(seed*7919);
+  var item=CONTRACT_ITEMS[Math.floor(rng()*CONTRACT_ITEMS.length)];
+  var targets=PLACES.filter(function(p){return p.id!==shop.place;});
+  var target=targets[Math.floor(rng()*targets.length)];
+  var tier=1+Math.floor(S.level/4)+Math.floor((S.stats2?S.stats2.contracts:0)/6);
+  var qty=Math.round((8+rng()*14)*Math.min(6,tier));
+  if(ITEM_VALUE[item]>=90) qty=Math.max(3,Math.round(qty/4));
+  var dist=Math.hypot(target.cx-(placeById(shop.place)||target).cx,
+                      target.cy-(placeById(shop.place)||target).cy);
+  var reward=Math.round(qty*ITEM_VALUE[item]*1.9+dist*0.22+120*tier);
+  return { item:item, qty:qty, target:target.id, targetName:target.name,
+           from:shop.place, reward:reward, xp:30+qty*2+tier*15 };
+}
+function placeById(id){
+  for(var i=0;i<PLACES.length;i++) if(PLACES[i].id===id) return PLACES[i];
+  return null;
+}
+function contractHtml(shopId){
+  var shop=SHOPS[shopId];
+  var html='<div class="contractCard">';
+  if(S.contract){
+    var c=S.contract, have=S.inv[c.item]||0;
+    var here=shop.place===c.target;
+    html+='<div class="contractTitle">貿易合約</div>'
+      +'<div class="contractBody">運 <b>'+c.qty+' '+ITEM_NAMES[c.item]+'</b> 去 <b>'+c.targetName+'</b>'
+      +' · 獎金 <b>'+c.reward+' 金幣</b> · 你有 '+have+'/'+c.qty+'</div>'
+      +'<div class="contractBtns">'
+      +(here?'<button class="shopBtn" type="button" id="contractDone" '+(have>=c.qty?"":"disabled")+'>交貨</button>'
+            :'<span class="contractHint">去到'+c.targetName+'任何商店交貨</span>')
+      +'<button class="shopBtn alt" type="button" id="contractDrop">放棄</button></div>';
+  }else{
+    var o=contractOffer(shopId);
+    html+='<div class="contractTitle">今日合約</div>'
+      +'<div class="contractBody">運 <b>'+o.qty+' '+ITEM_NAMES[o.item]+'</b> 去 <b>'+o.targetName+'</b>'
+      +' · 獎金 <b>'+o.reward+' 金幣</b></div>'
+      +'<div class="contractBtns"><button class="shopBtn" type="button" id="contractTake">接合約</button></div>';
+  }
+  if(shopId==="dealer"||shopId==="luxury"){
+    html+='<div class="contractTitle" style="margin-top:10px">街頭賽車</div>'
+      +'<div class="contractBody">入場費 300 金幣 · 跟住光圈跑完全程，獎金最高 6000</div>'
+      +'<div class="contractBtns"><button class="shopBtn" type="button" id="raceStart">開賽</button></div>';
+  }
+  return html+"</div>";
+}
+function bindContract(shopId){
+  var take=$("contractTake"), done=$("contractDone"), drop=$("contractDrop"), race=$("raceStart");
+  if(take) take.addEventListener("click",function(){
+    S.contract=contractOffer(shopId);
+    toast("接咗合約：運 <b>"+S.contract.qty+" "+ITEM_NAMES[S.contract.item]+"</b> 去 <b>"+S.contract.targetName+"</b>",3600);
+    sfx("craft"); renderShop(); take.blur();
+  });
+  if(done) done.addEventListener("click",function(){
+    var c=S.contract;
+    if(!c||(S.inv[c.item]||0)<c.qty) return;
+    S.inv[c.item]-=c.qty;
+    var reward=c.reward;
+    if(S.vehicles&&S.vehicles.truck) reward=Math.round(reward*1.25);
+    S.contract=null; S.stats2.contracts++;
+    addCoins(reward); gainXP(c.xp); gainSkill("trade",26);
+    toast("合約完成！獎金 <b>"+reward+" 金幣</b>",3800);
+    sfx("coin"); burst(S.px,S.py-34,"#ffd166",26);
+    renderShop(); refreshUI(); done.blur();
+  });
+  if(drop) drop.addEventListener("click",function(){
+    S.contract=null; toast("放棄咗合約",2000); renderShop(); drop.blur();
+  });
+  if(race) race.addEventListener("click",function(){ startRace(shopId); race.blur(); });
+}
+function buyOwned(id){
+  if(id==="sail") return S.boatTier>=1;
+  if(id==="motor") return S.boatTier>=2;
+  if(id==="yacht") return S.boatTier>=3;
+  if(id==="car"||id==="truck"||id==="sports"||id==="heli")
+    return !!(S.vehicles&&S.vehicles[id]);
+  if(BIZ_INCOME[id]) return bizLevel(id)>=3;
+  if(TOOL_NAMES[id]) return !!S.tools[id];
+  return false;
+}
+function renderShop(){
+  if(!currentShop) return;
+  var shop=SHOPS[currentShop];
+  $("shopTitle").innerHTML=icon("shop",26)+shop.title;
+  $("shopSub").textContent=shop.sub;
+  $("shopCoins").innerHTML=icon("coin",17)+S.coins+" 金幣";
+  $("shopContract").innerHTML=contractHtml(currentShop);
+  bindContract(currentShop);
+  var sellHtml="";
+  Object.keys(shop.sell).forEach(function(k){
+    var price=sellPrice(currentShop,k), n=S.inv[k]||0;
+    var trend=priceMult(k)>1.12?' <span style="color:#2e7d4f">▲</span>'
+             :priceMult(k)<0.92?' <span style="color:#c0392b">▼</span>':"";
+    sellHtml+='<div class="shopRow"><span class="sic">'+icon(k,22)+'</span>'
+      +'<span class="sbody"><span class="sname">'+ITEM_NAMES[k]+'</span>'
+      +'<span class="smeta">有 '+n+' · <span class="price">'+price+' 金幣/個</span>'+trend+'</span></span>'
+      +'<span class="shopBtns">'
+      +'<button class="shopBtn alt" type="button" data-sell="'+k+'" '+(n>0?"":"disabled")+'>賣 1</button>'
+      +'<button class="shopBtn alt" type="button" data-sellall="'+k+'" '+(n>1?"":"disabled")+'>全賣</button>'
+      +"</span></div>";
+  });
+  $("shopSell").innerHTML=sellHtml||'<div class="shopEmpty">呢度唔收嘢</div>';
+  var buyHtml="";
+  Object.keys(shop.buy).forEach(function(id){
+    var price=buyPrice(id), info=BUY_INFO[id], owned=buyOwned(id);
+    var lvlTag=BIZ_INCOME[id]&&bizLevel(id)>0?' <span class="tag">Lv.'+bizLevel(id)+"</span>":"";
+    var afford=S.coins>=price;
+    buyHtml+='<div class="shopRow"><span class="sic">'+icon(info.icon,22)+'</span>'
+      +'<span class="sbody"><span class="sname">'+info.name+lvlTag+(owned?' <span class="tag">已擁有</span>':"")+'</span>'
+      +'<span class="smeta">'+info.meta+' · <span class="price">'+price+' 金幣</span></span></span>'
+      +'<span class="shopBtns"><button class="shopBtn" type="button" data-buy="'+id+'" '
+      +((owned||!afford)?"disabled":"")+'>買</button></span></div>';
+  });
+  $("shopBuy").innerHTML=buyHtml||'<div class="shopEmpty">冇嘢賣</div>';
+  document.querySelectorAll("[data-sell]").forEach(function(btn){
+    btn.addEventListener("click",function(){ sellItem(btn.getAttribute("data-sell"),1); btn.blur(); });
+  });
+  document.querySelectorAll("[data-sellall]").forEach(function(btn){
+    btn.addEventListener("click",function(){ sellItem(btn.getAttribute("data-sellall"),9999); btn.blur(); });
+  });
+  document.querySelectorAll("[data-buy]").forEach(function(btn){
+    btn.addEventListener("click",function(){ buyItem(btn.getAttribute("data-buy")); btn.blur(); });
+  });
+}
+function sellItem(k,n){
+  if(!currentShop) return;
+  var price=sellPrice(currentShop,k);
+  n=Math.min(n,S.inv[k]||0);
+  if(!price||n<=0) return;
+  S.inv[k]-=n;
+  sfx("coin"); addCoins(price*n);
+  gainXP(Math.min(24,n*2));
+  gainSkill("trade",Math.min(20,2+n));
+  renderShop(); refreshUI();
+}
+function buyItem(id){
+  if(!currentShop) return;
+  var price=buyPrice(id);
+  if(!price||buyOwned(id)||S.coins<price){ sfx("fail"); return; }
+  if((id==="motor"&&S.boatTier<1)||(id==="yacht"&&S.boatTier<2)){
+    toast("要先升級上一級船",2600); sfx("fail"); return;
+  }
+  S.coins-=price;
+  if(id==="ammo12"){ S.inv.ammo+=12; toast("買咗<b>子彈 ×12</b>",2200); }
+  else if(id==="bread"){ S.inv.bread++; toast("買咗<b>麵包</b>",2200); }
+  else if(id==="sail"||id==="motor"||id==="yacht"){
+    S.boatTier=id==="sail"?1:(id==="motor"?2:3);
+    S.sailUpgraded=true;
+    toast("船升級做<b>"+BUY_INFO[id].name+"</b>！",3400); gainXP(60*S.boatTier);
+  }
+  else if(id==="car"||id==="truck"||id==="sports"||id==="heli"){
+    S.vehicles[id]=true;
+    if(id==="car") S.ownedCar=true;
+    cars.forEach(function(c){ if(c.vehicle===id){ c.owned=true; c.stolen=false; } });
+    toast("買咗<b>"+BUY_INFO[id].name+"</b>！",3800); gainXP(80);
+  }
+  else if(BIZ_INCOME[id]){
+    S.businesses[id]=bizLevel(id)+1;
+    toast("<b>"+BUY_INFO[id].name+"</b> Lv."+S.businesses[id]+"，每日收入 +"
+      +Math.round(BIZ_INCOME[id]*S.businesses[id])+" 金幣",4000);
+    gainXP(70);
+  }
+  else if(TOOL_NAMES[id]){
+    S.tools[id]=true;
+    if(["pistol","smg","rifle","sniper"].indexOf(id)>=0){
+      S.inv.ammo+=24; toast("買咗<b>"+TOOL_NAMES[id]+"</b>，送 24 發子彈",3600);
+    }else toast("買咗<b>"+TOOL_NAMES[id]+"</b>",2800);
+    gainXP(40);
+  }
+  sfx("coin"); burst(S.px,S.py-30,"#ffd166",18);
+  renderShop(); refreshUI();
+}
+function openShop(shopId){
+  if(!S.started||S.paused||shopOpen||mapOpen||backpackOpen||journalOpen) return;
+  ensureAudio();
+  currentShop=shopId; shopOpen=true;
+  $("shopOverlay").hidden=false;
+  setCraftNav(false);
+  mouseTarget=null; keys={};
+  joy.active=false; joy.dx=0; joy.dy=0;
+  joyKnob.style.transform="translate(-50%,-50%)";
+  renderShop();
+  beep(620,0.07,"sine",0.05);
+}
+function closeShop(){
+  if(!shopOpen) return;
+  shopOpen=false; currentShop=null;
+  $("shopOverlay").hidden=true;
+  keys={};
+}
+$("shopClose").innerHTML=icon("close",20);
+$("shopClose").addEventListener("click",function(){ closeShop(); $("shopClose").blur(); });
+$("shopOverlay").addEventListener("click",function(e){ if(e.target===$("shopOverlay")) closeShop(); });
+$("fireBtn").addEventListener("pointerdown",function(e){ e.preventDefault(); lastInput="touch"; S.firing=true; shootGun(); });
+["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+  $("fireBtn").addEventListener(ev,function(){ S.firing=false; });
+});
+/* ---- combat ---- */
+function damageAnimal(a,dmg){
+  a.hp-=dmg; a.shake=0.3;
+  burst(a.x,a.y-22,"#e8b4a0",7);
+  if(a.hp<=0){
+    a.state="dead"; a.timer=110; a.vx=0; a.vy=0;
+    if(S.stats2) S.stats2.hunted++;
+    gainSkill("hunt",9);
+    var drops={rabbit:[["meat",1]],deer:[["meat",3],["hide",1]],boar:[["meat",3],["hide",1]],
+      goat:[["meat",2],["hide",1]],turtle:[["meat",2]],crab:[["meat",1]],bird:[["meat",1]]}[a.kind]||[["meat",1]];
+    drops.forEach(function(d){ addItem(d[0],d[1],a.x,a.y-16); });
+    gainXP(10); sfx("catch");
+    floatText(a.x,a.y-52,a.name+" 獵物","#ffd9a8");
+  }else{
+    a.state="flee"; a.t=1.1;
+    var ang=Math.atan2(a.y-S.py,a.x-S.px);
+    a.tx=a.x+Math.cos(ang)*280; a.ty=a.y+Math.sin(ang)*210;
+    if(a.kind==="boar" && Math.hypot(a.x-S.px,a.y-S.py)<90) hurtPlayer(6,"野豬");
+  }
+  refreshUI();
+}
+function damageNPC(n,dmg,byGun){
+  if(n.state==="down") return;
+  n.hp-=dmg;
+  burst(n.x,n.y-34,"#e8b4a0",8);
+  if(n.role==="police") addWanted(byGun?2:1,"襲警！");
+  else addWanted(1,byGun?"開槍傷人！":"打人！");
+  if(n.hp<=0){
+    n.state="down"; n.timer=45; n.moving=false;
+    addWanted(1,"有人倒低咗！");
+    var loot=5+Math.floor(Math.random()*22);
+    addCoins(loot,n.x,n.y-20);
+    gainXP(8);
+  }else{
+    n.state="flee"; n.t=2.2;
+    var ang=Math.atan2(n.y-S.py,n.x-S.px);
+    n.tx=n.x+Math.cos(ang)*360; n.ty=n.y+Math.sin(ang)*280;
+  }
+  refreshUI();
+}
+function damageCar(c,dmg,byGun){
+  if(c.dead) return;
+  c.hp-=dmg;
+  burst(c.x,c.y-18,"#ffb03a",10);
+  if(placeAt(c.x,c.y)||onBridge(c.x,c.y)) addWanted(1,"破壞車輛！");
+  if(c.hp<=0){
+    c.dead=true; c.vx=0; c.vy=0;
+    burst(c.x,c.y-20,"#ff7a3d",34);
+    sfx("shot");
+    if(Math.hypot(c.x-S.px,c.y-S.py)<150) hurtPlayer(12,"爆炸");
+    addWanted(1,"部車爆咗！");
+  }
+  refreshUI();
+}
+function shootGun(){
+  if(!S.started||S.paused||shopOpen||mapOpen||backpackOpen||S.onBoat) return;
+  var gun=bestGun();
+  if(!gun) return;
+  if(S.shootCd>0) return;
+  if(S.inv.ammo<=0){ toast("冇子彈",1800); sfx("fail"); return; }
+  S.inv.ammo--;
+  if(S.stats2) S.stats2.shots++;
+  S.shootCd=gun.cd;
+  lastShotT=S.time;
+  S.swing=0.3; S.swingKind="gun";
+  var range=gun.range, dmg=gun.dmg;
+  var best=null,bd=range,bestKind=null;
+  animals.forEach(function(a){
+    if(a.state==="dead") return;
+    var d=Math.hypot(a.x-S.px,a.y-S.py);
+    if(d<bd){ bd=d; best=a; bestKind="animal"; }
+  });
+  npcs.forEach(function(n){
+    if(n.state==="down") return;
+    var d=Math.hypot(n.x-S.px,n.y-S.py);
+    if(d<bd){ bd=d; best=n; bestKind="npc"; }
+  });
+  cars.forEach(function(c){
+    if(c.dead||c.id===S.inCar) return;
+    var d=Math.hypot(c.x-S.px,c.y-S.py);
+    if(d<bd && d>70){ bd=d; best=c; bestKind="car"; }
+  });
+  var tx,ty;
+  if(best){ tx=best.x; ty=best.y-24; S.dir=best.x>=S.px?1:-1; }
+  else { tx=S.px+S.dir*range; ty=S.py-30; }
+  tracers.push({x1:S.px+S.dir*26,y1:S.py-42,x2:tx,y2:ty,t:0,life:0.13});
+  burst(S.px+S.dir*32,S.py-44,"#ffd166",6);
+  sfx("shot");
+  /* bystanders scatter at the sound */
+  npcs.forEach(function(n){
+    if(n.role==="ped" && n.state!=="down" && Math.hypot(n.x-S.px,n.y-S.py)<420){
+      n.state="flee"; n.t=1.8;
+      var ang=Math.atan2(n.y-S.py,n.x-S.px);
+      n.tx=n.x+Math.cos(ang)*340; n.ty=n.y+Math.sin(ang)*260;
+    }
+  });
+  if(bestKind==="animal") damageAnimal(best,dmg);
+  else if(bestKind==="npc") damageNPC(best,dmg,true);
+  else if(bestKind==="car") damageCar(best,dmg,true);
+  else if(placeAt(S.px,S.py)) addWanted(1,"喺街開槍！");
+  refreshUI();
+}
+
+function startRace(shopId){
+  if(S.race){ toast("賽緊車喇",2000); return; }
+  if(S.coins<300){ toast("入場費要 300 金幣",2400); sfx("fail"); return; }
+  S.coins-=300;
+  var pts;
+  if(shopId==="luxury"){
+    pts=[[19100,3380],[19100,5020],[17300,5020],[17300,3380],[19100,3380]];
+  }else{
+    pts=[[13200,8300],[13200,10100],[10400,10100],[10400,8300],[13200,8300]];
+  }
+  S.race={pts:pts,i:0,t:0,shop:shopId};
+  closeShop();
+  toast("賽車開始！跟住<b>光圈</b>跑",3400);
+  sfx("horn"); refreshUI();
+}
+function updateRace(dt){
+  if(!S.race) return;
+  S.race.t+=dt;
+  if(S.race.t>240){ S.race=null; toast("賽車超時",2600); return; }
+  if(S.inCar===null||S.inCar===undefined) return;
+  var pt=S.race.pts[S.race.i];
+  if(Math.hypot(S.px-pt[0],S.py-pt[1])<170){
+    S.race.i++;
+    sfx("bite");
+    burst(pt[0],pt[1]-20,"#9fe8a8",20);
+    if(S.race.i>=S.race.pts.length){
+      var t=S.race.t;
+      var reward=Math.max(900,Math.round(6200-t*38));
+      if(S.raceDay===dayIndex()) reward=Math.round(reward*Math.pow(0.72,S.raceCount));
+      else { S.raceDay=dayIndex(); S.raceCount=0; }
+      S.raceCount++;
+      if(S.stats2) S.stats2.races++;
+      S.race=null;
+      addCoins(reward);
+      gainXP(90); gainSkill("drive",30);
+      toast("衝線！用咗 "+Math.round(t)+" 秒，獎金 <b>"+reward+" 金幣</b>",4600);
+      sfx("level"); burst(S.px,S.py-40,"#ffd166",36);
+      refreshUI();
+    }else{
+      floatText(S.px,S.py-76,"檢查點 "+S.race.i+"/"+S.race.pts.length,"#9fe8a8");
+    }
+  }
+}
+function enterCar(c){
+  if(c.dead){ toast("部車壞咗"); sfx("fail"); return; }
+  if(c.traffic){ toast("部車行緊，截唔到"); return; }
+  S.inCar=c.id; S.carVX=0; S.carVY=0; mouseTarget=null;
+  S.px=c.x; S.py=c.y;
+  sfx("car");
+  if(c.police) addWanted(2,"偷警車！");
+  else if(!c.owned && !c.stolen && placeAt(c.x,c.y)){
+    c.stolen=true; addWanted(1,"偷車！");
+  }
+  toast(c.kind==="heli"?"上直升機":"上車",1600);
+  refreshUI();
+}
+function exitCar(){
+  var c=cars[S.inCar];
+  if(c&&c.kind==="heli"&&!walkable(S.px,S.py)){
+    toast("下面係海，降落唔到",2200); sfx("fail"); return;
+  }
+  S.inCar=null; S.carVX=0; S.carVY=0; mouseTarget=null;
+  if(c){
+    var spot=nearestWalkable(c.x+Math.cos(c.ang+Math.PI/2)*76,c.y+Math.sin(c.ang+Math.PI/2)*76)
+          || nearestWalkable(c.x,c.y);
+    if(spot){ S.px=spot.x; S.py=spot.y; }
+    c.vx=0; c.vy=0;
+  }
+  refreshUI();
+}
+
+
+/* ================= Long game: skills, milestones, journal ================= */
+var SKILL_NAMES={fish:"釣魚",wood:"伐木",mine:"採礦",hunt:"狩獵",trade:"貿易",drive:"駕駛"};
+function skillNeed(lv){ return Math.round(60*Math.pow(lv,1.55)); }
+function gainSkill(name,xp){
+  if(!S.skills||!S.skills[name]) return;
+  var sk=S.skills[name];
+  sk.xp+=xp;
+  while(sk.xp>=skillNeed(sk.lv)){
+    sk.xp-=skillNeed(sk.lv); sk.lv++;
+    floatText(S.px,S.py-78,SKILL_NAMES[name]+" Lv."+sk.lv+"！","#9fe8a8");
+    sfx("level");
+  }
+}
+var MILESTONES=[
+  {id:"coins1k",name:"賺到 1,000 金幣",stat:"coinsEarned",target:1000,reward:150},
+  {id:"coins10k",name:"賺到 10,000 金幣",stat:"coinsEarned",target:10000,reward:1200},
+  {id:"coins50k",name:"賺到 50,000 金幣",stat:"coinsEarned",target:50000,reward:6000},
+  {id:"coins150k",name:"賺到 150,000 金幣",stat:"coinsEarned",target:150000,reward:18000},
+  {id:"coins400k",name:"賺到 400,000 金幣",stat:"coinsEarned",target:400000,reward:50000},
+  {id:"fish50",name:"釣到 50 條魚",stat:"fishCaught",target:50,reward:300},
+  {id:"fish300",name:"釣到 300 條魚",stat:"fishCaught",target:300,reward:2500},
+  {id:"fish1000",name:"釣到 1,000 條魚",stat:"fishCaught",target:1000,reward:12000},
+  {id:"hunt30",name:"獵到 30 隻動物",stat:"hunted",target:30,reward:400},
+  {id:"hunt200",name:"獵到 200 隻動物",stat:"hunted",target:200,reward:4000},
+  {id:"ore50",name:"採到 50 份礦石",stat:"oreMined",target:50,reward:500},
+  {id:"ore400",name:"採到 400 份礦石",stat:"oreMined",target:400,reward:6000},
+  {id:"tree100",name:"斬低 100 棵樹",stat:"treesCut",target:100,reward:400},
+  {id:"tree800",name:"斬低 800 棵樹",stat:"treesCut",target:800,reward:5000},
+  {id:"contract5",name:"完成 5 張貿易合約",stat:"contracts",target:5,reward:600},
+  {id:"contract25",name:"完成 25 張貿易合約",stat:"contracts",target:25,reward:5000},
+  {id:"contract80",name:"完成 80 張貿易合約",stat:"contracts",target:80,reward:22000},
+  {id:"cache10",name:"開 10 個藏寶箱",stat:"caches",target:10,reward:800},
+  {id:"cache60",name:"開 60 個藏寶箱",stat:"caches",target:60,reward:8000},
+  {id:"race3",name:"完成 3 場街頭賽車",stat:"races",target:3,reward:1000},
+  {id:"race15",name:"完成 15 場街頭賽車",stat:"races",target:15,reward:9000},
+  {id:"drive50k",name:"駕駛 50 公里",stat:"driven",target:50000,reward:1500,div:1000,unit:"km"},
+  {id:"drive300k",name:"駕駛 300 公里",stat:"driven",target:300000,reward:12000,div:1000,unit:"km"},
+  {id:"places4",name:"發現 4 個城鎮",stat:"places",target:4,reward:1000},
+  {id:"places8",name:"發現全部 8 個城鎮",stat:"places",target:8,reward:15000},
+  {id:"level10",name:"升到 Lv.10",stat:"level",target:10,reward:1000},
+  {id:"level25",name:"升到 Lv.25",stat:"level",target:25,reward:8000},
+  {id:"level40",name:"升到 Lv.40",stat:"level",target:40,reward:30000}
+];
+function milestoneValue(m){
+  if(m.stat==="places") return Object.keys(S.discovered).filter(function(k){return k!=="bridge";}).length;
+  if(m.stat==="level") return S.level;
+  return (S.stats2&&S.stats2[m.stat])||0;
+}
+function checkMilestones(){
+  if(!S.milestones) return;
+  MILESTONES.forEach(function(m){
+    if(S.milestones[m.id]) return;
+    if(milestoneValue(m)>=m.target){
+      S.milestones[m.id]=true;
+      S.coins+=m.reward;
+      if(S.stats2) S.stats2.coinsEarned+=m.reward;
+      toast("里程碑：<b>"+m.name+"</b>，獎金 "+m.reward+" 金幣",4200);
+      sfx("level"); burst(S.px,S.py-40,"#ffd166",30);
+      refreshUI();
+    }
+  });
+}
+function dailyIncome(){
+  var total=0;
+  Object.keys(BIZ_INCOME).forEach(function(id){
+    total+=BIZ_INCOME[id]*bizLevel(id);
+  });
+  return Math.round(total);
+}
+
+/* overall completion: the whole 60-hour journey in one number */
+function completionPct(){
+  if(!S) return 0;
+  var places=Object.keys(S.discovered||{}).filter(function(k){return k!=="bridge";}).length;
+  var pct=places/8*12;
+  if(S.discovered&&S.discovered.bridge) pct+=1;
+  var miles=MILESTONES.filter(function(m){return S.milestones&&S.milestones[m.id];}).length;
+  pct+=miles/MILESTONES.length*21;
+  var gear=["woodAxe","woodPick","stoneAxe","stonePick","copperAxe","copperPick",
+    "ironAxe","ironPick","steelAxe","steelPick","titaniumAxe","titaniumPick",
+    "rod","proRod","pistol","smg","rifle","sniper","armor","armor2"];
+  var owned=gear.filter(function(g){return S.tools&&S.tools[g];}).length;
+  pct+=owned/gear.length*22;
+  pct+=(S.boatTier||0)/3*6;
+  var veh=["car","truck","sports","heli"].filter(function(v){
+    return S.vehicles&&S.vehicles[v]; }).length;
+  pct+=veh/4*8;
+  var bizLv=Object.keys(BIZ_INCOME).reduce(function(a,id){return a+bizLevel(id);},0);
+  pct+=Math.min(12,bizLv)/12*10;
+  var skillSum=Object.keys(SKILL_NAMES).reduce(function(a,k){
+    return a+Math.min(19,Math.max(0,((S.skills&&S.skills[k]&&S.skills[k].lv)||1)-1));
+  },0);
+  pct+=skillSum/(19*6)*8;
+  pct+=Math.min(39,Math.max(0,S.level-1))/39*7;
+  var st=S.stats2||{};
+  pct+=Math.min(1,(st.contracts||0)/80)*2;
+  pct+=Math.min(1,(st.caches||0)/60)*1.5;
+  pct+=Math.min(1,(st.races||0)/15)*1.5;
+  return clampN(pct,0,100);
+}
+var lastCompletionText="";
+function refreshCompletion(){
+  var pct=completionPct();
+  var text=pct.toFixed(1)+"%";
+  if(text===lastCompletionText) return;
+  lastCompletionText=text;
+  var el=$("completionPct"), fill=$("completionFill");
+  if(el) el.textContent=text;
+  if(fill) fill.style.width=pct+"%";
+}
+var journalOpen=false;
+function renderJournal(){
+  $("journalTitle").innerHTML=icon("book",26)+"旅程記錄";
+  $("journalCoins").innerHTML=icon("coin",17)+S.coins+" 金幣";
+  var doneCount=MILESTONES.filter(function(m){return S.milestones[m.id];}).length;
+  $("journalSub").textContent="完成度 "+completionPct().toFixed(1)+"% · 第 "+dayIndex()+" 日 · Lv."+S.level
+    +" · 發現城鎮 "+milestoneValue({stat:"places"})+"/8"
+    +" · 里程碑 "+doneCount+"/"+MILESTONES.length
+    +(dailyIncome()>0?" · 生意每日收入 "+dailyIncome()+" 金幣":"");
+  var html='<div class="shopCol"><h3>技能</h3>';
+  Object.keys(SKILL_NAMES).forEach(function(k){
+    var sk=S.skills[k], pct=Math.min(100,sk.xp/skillNeed(sk.lv)*100);
+    html+='<div class="skillRow"><span class="skName">'+SKILL_NAMES[k]+'</span>'
+      +'<span class="skBar"><i style="width:'+pct+'%"></i></span>'
+      +'<span class="skLv">Lv.'+sk.lv+"</span></div>";
+  });
+  html+="</div>";
+  var st=S.stats2;
+  var cells=[
+    ["累計賺到",st.coinsEarned+" 金幣"],["完成合約",st.contracts+" 張"],
+    ["釣到魚",st.fishCaught+" 條"],["獵物",st.hunted+" 隻"],
+    ["礦石",st.oreMined+" 份"],["斬樹",st.treesCut+" 棵"],
+    ["藏寶箱",st.caches+" 個"],["賽車",st.races+" 場"],
+    ["駕駛距離",Math.round(st.driven/1000)+" km"],["開槍",st.shots+" 發"]
+  ];
+  var biz=Object.keys(BIZ_INCOME).filter(function(id){return bizLevel(id)>0;});
+  if(biz.length) cells.push(["生意",biz.map(function(id){
+    return BUY_INFO[id].name+" Lv."+bizLevel(id);}).join("、")]);
+  if(S.contract) cells.push(["進行中合約",S.contract.qty+" "+ITEM_NAMES[S.contract.item]+" → "+S.contract.targetName]);
+  html+='<div class="statGrid">'+cells.map(function(c){
+    return '<div class="statCell"><div class="stName">'+c[0]+'</div><div class="stVal">'+c[1]+"</div></div>";
+  }).join("")+"</div>";
+  html+='<div class="shopCol"><h3>里程碑</h3>';
+  MILESTONES.forEach(function(m){
+    var v=milestoneValue(m), done=!!S.milestones[m.id];
+    var show=m.div?Math.floor(v/m.div):v, tgt=m.div?m.target/m.div:m.target;
+    html+='<div class="mileRow'+(done?" done":"")+'"><span>'+(done?"✓":"○")+" "+m.name
+      +"（"+Math.min(show,tgt)+"/"+tgt+(m.unit||"")+"）</span>"
+      +'<span class="mileReward">+'+m.reward+"</span></div>";
+  });
+  html+="</div>";
+  $("journalBody").innerHTML=html;
+}
+function openJournal(){
+  if(!S.started||S.paused||journalOpen||mapOpen||backpackOpen||shopOpen) return;
+  ensureAudio();
+  journalOpen=true;
+  $("journalOverlay").hidden=false;
+  setCraftNav(false);
+  mouseTarget=null; keys={};
+  joy.active=false; joy.dx=0; joy.dy=0;
+  joyKnob.style.transform="translate(-50%,-50%)";
+  renderJournal();
+  beep(620,0.07,"sine",0.05);
+}
+function closeJournal(){
+  if(!journalOpen) return;
+  journalOpen=false;
+  $("journalOverlay").hidden=true;
+  keys={};
+}
+$("journalTitle").innerHTML=icon("book",26)+"旅程記錄";
+$("journalClose").innerHTML=icon("close",20);
+$("journalBtn").innerHTML=icon("book",21);
+$("journalBtn").addEventListener("click",function(){ openJournal(); $("journalBtn").blur(); });
+$("tabJournal").addEventListener("click",function(){ openJournal(); $("tabJournal").blur(); });
+$("journalClose").addEventListener("click",function(){ closeJournal(); $("journalClose").blur(); });
+$("journalOverlay").addEventListener("click",function(e){ if(e.target===$("journalOverlay")) closeJournal(); });
+/* ---- save code: carry a 60-hour journey between sessions ---- */
+function exportSave(){
+  var data={ v:2,
+    px:S.px,py:S.py,level:S.level,xp:S.xp,energy:S.energy,coins:S.coins,
+    time:S.time,inv:S.inv,tools:S.tools,boatBuilt:S.boatBuilt,boatTier:S.boatTier,
+    boatX:S.boatX,boatY:S.boatY,vehicles:S.vehicles,businesses:S.businesses,
+    discovered:S.discovered,skills:S.skills,milestones:S.milestones,stats2:S.stats2,
+    contract:S.contract,placedBenches:S.placedBenches,placedFires:S.placedFires,
+    cars:cars.map(function(c){return {x:c.x,y:c.y,ang:c.ang,owned:c.owned,dead:c.dead};})
+  };
+  var code=btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  $("saveCode").value=code;
+  try{ $("saveCode").select(); }catch(e){}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(code);
+    toast("存檔碼已產生，記得保存好",3000);
+  }catch(e){ toast("存檔碼已產生，請手動複製",3000); }
+}
+function importSave(){
+  try{
+    var raw=$("saveCode").value.trim();
+    if(!raw) throw new Error("empty");
+    var data=JSON.parse(decodeURIComponent(escape(atob(raw))));
+    if(!data||typeof data.coins!=="number") throw new Error("bad");
+    resetState();
+    ["px","py","level","xp","energy","coins","time","boatX","boatY"].forEach(function(k){
+      if(typeof data[k]==="number"&&isFinite(data[k])) S[k]=data[k];
+    });
+    if(data.inv) Object.keys(S.inv).forEach(function(k){
+      if(typeof data.inv[k]==="number") S.inv[k]=data.inv[k]; });
+    if(data.tools) S.tools=data.tools;
+    S.boatBuilt=!!data.boatBuilt;
+    S.boatTier=data.boatTier||0; S.sailUpgraded=S.boatTier>=1;
+    S.vehicles=data.vehicles||{}; S.ownedCar=!!S.vehicles.car;
+    S.businesses=data.businesses||{};
+    S.discovered=data.discovered||{};
+    if(data.skills) S.skills=data.skills;
+    S.milestones=data.milestones||{};
+    if(data.stats2) S.stats2=data.stats2;
+    S.contract=data.contract||null;
+    S.placedBenches=data.placedBenches||[];
+    S.placedFires=data.placedFires||[];
+    S.onBoat=false; S.inCar=null; S.wanted=0; S.started=true;
+    if(data.cars) data.cars.forEach(function(cd,i){
+      if(cars[i]&&typeof cd.x==="number"){
+        cars[i].x=cd.x; cars[i].y=cd.y; cars[i].ang=cd.ang||0;
+        cars[i].owned=!!cd.owned; cars[i].dead=!!cd.dead;
+      }
+    });
+    revealFog(S.px,S.py,700);
+    closeJournal();
+    toast("讀取成功，繼續旅程",3200);
+    sfx("level"); refreshUI();
+  }catch(e){
+    toast("存檔碼唔正確",2600); sfx("fail");
+  }
+}
+$("saveExport").addEventListener("click",function(){ exportSave(); });
+$("saveImport").addEventListener("click",function(){ importSave(); });
+
 /* ================= Interaction ================= */
 function nearest(list, maxD, filter){
   var best=null, bd=maxD;
@@ -2030,13 +3363,15 @@ function nearest(list, maxD, filter){
 }
 function currentTarget(){
   if(S.fishing) return { kind:"fishing", btn:"拉！" };
+  if(S.inCar!==null && S.inCar!==undefined)
+    return { kind:"exitCar", btn:(cars[S.inCar]&&cars[S.inCar].kind==="heli")?"降落":"落車" };
   if(S.onBoat){
     if(S.event && Math.hypot(S.event.x-S.px,S.event.y-S.py)<92)
       return { kind:"event", obj:S.event, btn:S.event.kind==="wisp"?"捉住":"打開" };
     var shore=nearestWalkable(S.px,S.py);
     if(shore && Math.hypot(shore.x-S.px,shore.y-S.py)<150)
       return { kind:"disembark", btn:"落船" };
-    if(S.tools.rod)
+    if(S.tools.rod||S.tools.proRod)
       return { kind:"fish", obj:{x:S.px+S.dir*84,y:S.py+26}, btn:"釣魚" };
     return null;
   }
@@ -2046,16 +3381,28 @@ function currentTarget(){
   if(Math.abs(S.px-DOCK.x)<70 && S.py>DOCK.y0-46)
     return { kind:"dock", btn:"碼頭" };
   var cands=[];
+  var trader=nearest(npcs,96,function(o){return o.role==="trader"&&o.state!=="down";});
+  if(trader) cands.push({kind:"trader",obj:trader.obj,dist:trader.dist-34,btn:"交易"});
+  var car=nearest(cars,118,function(o){return !o.dead&&!o.traffic;});
+  if(car) cands.push({kind:"car",obj:car.obj,dist:car.dist-20,btn:car.obj.kind==="heli"?"上直升機":"上車"});
+  var cache=nearest(treasureCaches||[],78,function(o){return o.openedDay!==dayIndex();});
+  if(cache) cands.push({kind:"cache",obj:cache.obj,dist:cache.dist-26,btn:"開寶箱"});
+  var animal=nearest(animals,86,function(o){return o.state!=="dead";});
+  if(animal) cands.push({kind:"animal",obj:animal.obj,dist:animal.dist,btn:"攻擊"});
+  var ore=nearest(oreNodes,88,function(o){return o.state==="alive";});
+  if(ore) cands.push({kind:"ore",obj:ore.obj,dist:ore.dist,btn:(S.tools.woodPick||S.tools.stonePick||S.tools.copperPick||S.tools.ironPick)?"採礦":"礦石"});
+  var person=nearest(npcs,72,function(o){return o.role!=="trader"&&o.state!=="down";});
+  if(person) cands.push({kind:"person",obj:person.obj,dist:person.dist+6,btn:"攻擊"});
   var fire=nearest(S.placedFires,82,null);
   if(fire) cands.push({kind:"rest",obj:fire.obj,dist:fire.dist-18,btn:"休息"});
   var t=nearest(trees,86,function(o){return o.state==="alive";}); if(t) cands.push({kind:"tree",obj:t.obj,dist:t.dist,btn:"伐木"});
-  var hasPick=!!(S.tools.woodPick||S.tools.stonePick);
+  var hasPick=!!(S.tools.woodPick||S.tools.stonePick||S.tools.copperPick||S.tools.ironPick);
   var r=nearest(rocks,86,function(o){return o.state==="alive";});
   if(r) cands.push({kind:"rock",obj:r.obj,dist:r.dist,btn:hasPick?"採石":"石頭"});
   var ls=nearest(looseStones,64,function(o){return o.state==="alive";});
   if(ls) cands.push({kind:"looseStone",obj:ls.obj,dist:ls.dist-6,btn:"執碎石"});
   var sh=nearest(shells,64,function(o){return o.state==="alive";}); if(sh) cands.push({kind:"shell",obj:sh.obj,dist:sh.dist,btn:"執貝殼"});
-  var f=nearest(fishSpots,130,null); if(f && S.tools.rod && nearWaterPx(S.px,S.py)) cands.push({kind:"fish",obj:f.obj,dist:f.dist,btn:"釣魚"});
+  var f=nearest(fishSpots,130,function(o){return !(o.restT>0);}); if(f && (S.tools.rod||S.tools.proRod) && nearWaterPx(S.px,S.py)) cands.push({kind:"fish",obj:f.obj,dist:f.dist,btn:"釣魚"});
   var my=nearest(MYSTERIES,72,function(o){return !o.found;});
   if(my) cands.push({kind:"mystery",obj:my.obj,dist:my.dist-24,btn:"睇下"});
   if(S.event){
@@ -2067,13 +3414,46 @@ function currentTarget(){
 }
 function toolPower(kind){
   if(kind==="tree"){
+    if(S.tools.titaniumAxe) return {hits:1, yieldBase:10, name:"鈦金斧"};
+    if(S.tools.steelAxe) return {hits:1, yieldBase:8, name:"鋼斧"};
+    if(S.tools.ironAxe) return {hits:1, yieldBase:6, name:"鐵斧"};
+    if(S.tools.copperAxe) return {hits:2, yieldBase:5, name:"銅斧"};
     if(S.tools.stoneAxe) return {hits:2, yieldBase:4, name:"石斧"};
     if(S.tools.woodAxe) return {hits:3, yieldBase:3, name:"木斧"};
     return {hits:4, yieldBase:2, name:"徒手"};
   }
+  if(S.tools.titaniumPick) return {hits:1, yieldBase:9, name:"鈦金鎬"};
+  if(S.tools.steelPick) return {hits:1, yieldBase:7, name:"鋼鎬"};
+  if(S.tools.ironPick) return {hits:1, yieldBase:5, name:"鐵鎬"};
+  if(S.tools.copperPick) return {hits:2, yieldBase:4, name:"銅鎬"};
   if(S.tools.stonePick) return {hits:2, yieldBase:3, name:"石鎬"};
   if(S.tools.woodPick) return {hits:3, yieldBase:2, name:"木鎬"};
   return null; /* big rocks cannot be broken by hand */
+}
+function pickTier(){
+  if(S.tools.titaniumPick) return 6;
+  if(S.tools.steelPick) return 5;
+  if(S.tools.ironPick) return 4;
+  if(S.tools.copperPick) return 3;
+  if(S.tools.stonePick) return 2;
+  if(S.tools.woodPick) return 1;
+  return 0;
+}
+function weaponDamage(){
+  if(S.tools.titaniumAxe) return 11;
+  if(S.tools.steelAxe) return 8;
+  if(S.tools.ironAxe) return 6;
+  if(S.tools.copperAxe) return 4;
+  if(S.tools.stoneAxe) return 3;
+  if(S.tools.woodAxe) return 2;
+  return 1;
+}
+function bestGun(){
+  if(S.tools.sniper) return {name:"狙擊槍",dmg:34,range:920,cd:1.05};
+  if(S.tools.rifle) return {name:"步槍",dmg:16,range:700,cd:0.46};
+  if(S.tools.smg) return {name:"衝鋒槍",dmg:7,range:520,cd:0.11};
+  if(S.tools.pistol) return {name:"手槍",dmg:10,range:550,cd:0.3};
+  return null;
 }
 var FISH_TYPES=[
   {name:"小沙甸", w:44, xp:8},{name:"鯛魚", w:30, xp:12},{name:"石斑", w:16, xp:18},
@@ -2087,13 +3467,16 @@ function doAction(){
   if(kind==="fishing"){
     if(S.fishing.phase==="bite"){
       var roll=Math.random()*100, acc=0, caught=FISH_TYPES[0];
-      var rareBoost=S.tools.rod?1.6:1;
+      var rareBoost=(S.tools.proRod?3.2:(S.tools.rod?1.6:1))*(1+S.skills.fish.lv*0.03);
       for(var i=0;i<FISH_TYPES.length;i++){
         acc+=FISH_TYPES[i].w*(i>=3?rareBoost:1);
         if(roll<acc){ caught=FISH_TYPES[i]; break; }
       }
       S.fishing=null; sfx("catch"); S.stats.fish++;
+      if(S.stats2) S.stats2.fishCaught++;
+      gainSkill("fish",10);
       S.inv.fish++;
+      if(target&&S.fishingSpot) S.fishingSpot.restT=80;
       floatText(S.px,S.py-58,"釣到 "+caught.name+"！","#bde8ff");
       burst(S.px,S.py-20,"#9fdcff",16);
       gainXP(caught.xp);
@@ -2136,6 +3519,82 @@ function doAction(){
     refreshUI();
     return;
   }
+  if(kind==="cache"){
+    var ch=target.obj;
+    ch.openedDay=dayIndex();
+    if(S.stats2) S.stats2.caches++;
+    S.swing=0.4; S.swingKind="hand";
+    var loot=Math.round((90+Math.random()*220)*ch.tier*(1+S.level*0.06));
+    addCoins(loot,ch.x,ch.y-30);
+    var bonusItems=["pearl","silverOre","goldOre","gem","bread","ammo"];
+    var bi=bonusItems[Math.min(bonusItems.length-1,Math.floor(Math.random()*ch.tier*2))];
+    if(bi==="ammo"){ S.inv.ammo+=12; floatText(ch.x,ch.y-58,"+12 子彈","#ffe9b8"); }
+    else addItem(bi,1,ch.x,ch.y-30);
+    gainXP(24*ch.tier); sfx("coin");
+    burst(ch.x,ch.y-24,"#ffd166",30);
+    toast("藏寶箱！<b>"+loot+" 金幣</b>",3000);
+    refreshUI();
+    return;
+  }
+  if(kind==="trader"){ openShop(target.obj.shop); return; }
+  if(kind==="car"){ enterCar(target.obj); return; }
+  if(kind==="exitCar"){ exitCar(); return; }
+  if(kind==="animal"){
+    if(!spendEnergy(3)) return;
+    var an=target.obj;
+    S.swing=0.38; S.swingKind=(S.tools.woodAxe||S.tools.stoneAxe||S.tools.copperAxe||S.tools.ironAxe||S.tools.steelAxe||S.tools.titaniumAxe)?"axe":"hand";
+    S.dir=an.x>=S.px?1:-1;
+    sfx("hit");
+    damageAnimal(an,weaponDamage());
+    return;
+  }
+  if(kind==="person"){
+    if(!spendEnergy(3)) return;
+    var pe=target.obj;
+    S.swing=0.38; S.swingKind=(S.tools.woodAxe||S.tools.stoneAxe||S.tools.copperAxe||S.tools.ironAxe||S.tools.steelAxe||S.tools.titaniumAxe)?"axe":"hand";
+    S.dir=pe.x>=S.px?1:-1;
+    sfx("hit");
+    damageNPC(pe,weaponDamage(),false);
+    return;
+  }
+  if(kind==="ore"){
+    var or=target.obj;
+    var opick=toolPower("rock");
+    if(!opick){
+      if(S.feedbackCd>0) return;
+      S.feedbackCd=1.6; S.swing=0.38; S.swingKind="hand";
+      S.dir=or.x>=S.px?1:-1; sfx("mine");
+      floatText(or.x,or.y-64,"要有鎬先採到","#e8eef2");
+      return;
+    }
+    var oreNeed={copperOre:1,ironOre:3,silverOre:4,goldOre:5,gem:6}[or.kind]||1;
+    var oreNeedName={3:"銅鎬",4:"鐵鎬",5:"鋼鎬",6:"鈦金鎬"}[oreNeed];
+    if(pickTier()<oreNeed){
+      if(S.feedbackCd>0) return;
+      S.feedbackCd=1.6; S.swing=0.38; S.swingKind="pick";
+      S.dir=or.x>=S.px?1:-1; sfx("mine");
+      floatText(or.x,or.y-64,ITEM_NAMES[or.kind]+"太硬，要"+oreNeedName,"#e8eef2");
+      return;
+    }
+    if(!spendEnergy(5)) return;
+    if(or.maxHp===0||or.hp<=0){ or.maxHp=opick.hits+1; or.hp=opick.hits+1; }
+    or.hp--; or.shake=0.3;
+    S.swing=0.38; S.swingKind="pick";
+    S.dir=or.x>=S.px?1:-1;
+    sfx("mine");
+    burst(or.x,or.y-18,or.kind==="copperOre"?"#e8873a":"#aebfc9",8);
+    gainXP(3);
+    if(or.hp<=0){
+      or.state="gone"; or.timer=or.kind==="gem"?480:260; or.maxHp=0;
+      var oreN=2+(Math.random()<0.4?1:0)+(Math.random()<S.skills.mine.lv*0.02?1:0);
+      addItem(or.kind,oreN,or.x,or.y-24);
+      if(S.stats2) S.stats2.oreMined+=oreN;
+      gainSkill("mine",12);
+      gainXP(10);
+    }
+    refreshUI();
+    return;
+  }
   if(kind==="dock"){ return; }
   if(kind==="board"){
     S.onBoat=true; S.px=S.boatX; S.py=S.boatY;
@@ -2159,7 +3618,7 @@ function doAction(){
   }
   if(kind==="looseStone"){
     if(!spendEnergy(1)) return;
-    var lst=target.obj; lst.state="gone"; lst.timer=55;
+    var lst=target.obj; lst.state="gone"; lst.timer=95;
     S.swing=0.35; S.swingKind="hand";
     S.dir = lst.x>=S.px ? 1 : -1;
     sfx("pick"); addItem("stone",1,lst.x,lst.y); gainXP(2);
@@ -2168,7 +3627,7 @@ function doAction(){
   }
   if(kind==="shell"){
     if(!spendEnergy(1)) return;
-    var sh=target.obj; sh.state="gone"; sh.timer=16;
+    var sh=target.obj; sh.state="gone"; sh.timer=45;
     S.swing=0.35; S.swingKind="hand";
     sfx("pick"); addItem("shell",1,sh.x,sh.y); gainXP(3);
     burst(sh.x,sh.y,"#ffe9b8",8);
@@ -2183,7 +3642,8 @@ function doAction(){
     S.swing=0.5; S.swingKind="rod";
     S.dir = target.obj.x>=S.px ? 1 : -1;
     var wait = S.tools.rod ? 1.4+Math.random()*2.2 : 2.4+Math.random()*2.6;
-    S.fishing={ phase:"waiting", t:wait, spot:target.obj, window:S.tools.rod?1.15:0.85 };
+    S.fishing={ phase:"waiting", t:wait, spot:target.obj, window:(S.tools.proRod?1.5:(S.tools.rod?1.15:0.85)) };
+    S.fishingSpot=target.obj;
     sfx("splash");
     return;
   }
@@ -2210,10 +3670,11 @@ function doAction(){
     burst(o.x, o.y-(isTree?52:16), isTree?"#7ec850":"#b9c4cc", 7);
     gainXP(2);
     if(o.hp<=0){
-      o.state="gone"; o.timer=isTree?26:30; o.maxHp=0;
-      var n=power.yieldBase + (Math.random()<0.35?1:0);
-      if(isTree){ S.stats.trees++; addItem("wood",n,o.x,o.y-40); }
-      else { S.stats.rocks++; addItem("stone",n,o.x,o.y-24); }
+      o.state="gone"; o.timer=isTree?75:85; o.maxHp=0;
+      var n=power.yieldBase + (Math.random()<0.35?1:0)
+        + (Math.random()<(isTree?S.skills.wood.lv:S.skills.mine.lv)*0.02?1:0);
+      if(isTree){ S.stats.trees++; if(S.stats2)S.stats2.treesCut++; gainSkill("wood",8); addItem("wood",n,o.x,o.y-40); }
+      else { S.stats.rocks++; gainSkill("mine",7); addItem("stone",n,o.x,o.y-24); }
       gainXP(6);
       burst(o.x,o.y-20,isTree?"#a9743c":"#8fa3ad",18);
     }
@@ -2315,6 +3776,12 @@ window.addEventListener("keydown", function(e){
   if(!e.repeat){
     if(!$("startOverlay").hidden){
       if(k==="enter" || k===" ") startGame();
+    }else if(journalOpen){
+      lastInput="keyboard";
+      if(k==="escape" || k==="l") closeJournal();
+    }else if(shopOpen){
+      lastInput="keyboard";
+      if(k==="escape" || k==="e" || k==="enter") closeShop();
     }else if(backpackOpen){
       lastInput="keyboard";
       if(k==="escape" || k==="b" || k==="i") closeBackpack();
@@ -2334,6 +3801,8 @@ window.addEventListener("keydown", function(e){
       else if(k==="escape"){ if(craftNav) setCraftNav(false); else setPaused(true); }
       else if(k==="p") setPaused(true);
       else if(k==="q") eatFish();
+      else if(k==="g" || k==="j") shootGun();
+      else if(k==="l") openJournal();
       else if(craftNav && (k==="arrowup" || k==="arrowdown")) moveRecipeSel(k==="arrowup" ? -1 : 1);
       else if(craftNav && k==="enter") craft(RECIPES[recipeSel].id);
       else if(k>="1" && k<="8" && RECIPES[Number(k)-1]) craft(RECIPES[Number(k)-1].id);
@@ -2412,6 +3881,11 @@ function nearestWater(x,y){
 }
 function setMouseTarget(e){
   var wx=e.clientX+viewCamX, wy=e.clientY+viewCamY;
+  if(S.inCar!==null && S.inCar!==undefined){
+    mouseTarget={kind:"move",x:wx,y:wy,range:26};
+    mouseActionT=0; stuckT=0; lastPX=S.px; lastPY=S.py;
+    return;
+  }
   if(S.onBoat){
     var wp=nearestWater(wx,wy);
     mouseTarget=wp ? {kind:"move",x:wp.x,y:wp.y,range:14} : null;
@@ -2419,6 +3893,26 @@ function setMouseTarget(e){
     return;
   }
   var cands=[];
+  npcs.forEach(function(n){
+    if(n.state==="down") return;
+    var d=Math.hypot(n.x-wx,n.y-30-wy);
+    if(d<60) cands.push({kind:n.role==="trader"?"trader":"person",obj:n,x:n.x,y:n.y,d:d-(n.role==="trader"?16:0),range:78});
+  });
+  cars.forEach(function(c){
+    if(c.dead||c.traffic) return;
+    var d=Math.hypot(c.x-wx,c.y-wy);
+    if(d<84) cands.push({kind:"car",obj:c,x:c.x,y:c.y,d:d,range:96});
+  });
+  animals.forEach(function(a){
+    if(a.state==="dead") return;
+    var d=Math.hypot(a.x-wx,a.y-16-wy);
+    if(d<58) cands.push({kind:"animal",obj:a,x:a.x,y:a.y,d:d,range:70});
+  });
+  oreNodes.forEach(function(o){
+    if(o.state!=="alive") return;
+    var d=Math.hypot(o.x-wx,o.y-14-wy);
+    if(d<58) cands.push({kind:"ore",obj:o,x:o.x,y:o.y,d:d,range:72});
+  });
   trees.forEach(function(t){
     if(t.state!=="alive") return;
     var d=Math.min(Math.hypot(t.x-wx,t.y-wy), Math.hypot(t.x-wx,t.y-70*t.s-wy));
@@ -2488,18 +3982,21 @@ function handleMouseArrival(dt){
   if(!match){ mouseTarget.range=Math.max(6,mouseTarget.range-20); return; }
   mouseActionT-=dt;
   if(mouseActionT>0) return;
-  var cost={tree:4,rock:5,shell:1,looseStone:1,fish:3}[mouseTarget.kind]||0;
+  var cost={tree:4,rock:5,shell:1,looseStone:1,fish:3,animal:3,person:3,ore:5}[mouseTarget.kind]||0;
   if(S.energy<cost){ doAction(); mouseTarget=null; return; }
   doAction();
   mouseActionT=0.36;
-  if(mouseTarget.kind==="tree" || mouseTarget.kind==="rock"){
+  if(mouseTarget.kind==="tree" || mouseTarget.kind==="rock" || mouseTarget.kind==="ore"){
     if(!mouseTarget.obj || mouseTarget.obj.state!=="alive") mouseTarget=null;
+  }else if(mouseTarget.kind==="animal"){
+    if(!mouseTarget.obj || mouseTarget.obj.state==="dead") mouseTarget=null;
   }else{
     mouseTarget=null;
   }
 }
 var gameCanvasEl=document.getElementById("game");
 gameCanvasEl.addEventListener("pointerdown", function(e){
+  if(e.pointerType==="mouse" && e.button===2){ ensureAudio(); shootGun(); return; }
   if(e.pointerType!=="mouse" || e.button!==0) return;
   ensureAudio(); lastInput="mouse";
   if(!S.started || S.paused) return;
@@ -2565,6 +4062,12 @@ function pollGamepad(dt){
 
   if(!$("startOverlay").hidden){
     if(edge(0) || edge(9)) startGame();
+  }else if(journalOpen){
+    lastInput="pad";
+    if(edge(1) || edge(3) || edge(9)) closeJournal();
+  }else if(shopOpen){
+    lastInput="pad";
+    if(edge(1) || edge(0) || edge(9)) closeShop();
   }else if(backpackOpen){
     lastInput="pad";
     if(edge(1) || edge(3) || edge(9)) closeBackpack();
@@ -2607,12 +4110,13 @@ function pollGamepad(dt){
       else if(edge(3)) eatFish();
     }else{
       padNavDir=0;
-      if(edge(0)) doAction();
+      if(edge(5)) shootGun();
+      else if(edge(0)) doAction();
       else if(edge(3)) openBackpack();
     }
   }
-  padMove.x = (craftNav || mapOpen || backpackOpen) ? 0 : dx;
-  padMove.y = (craftNav || mapOpen || backpackOpen) ? 0 : dy;
+  padMove.x = (craftNav || mapOpen || backpackOpen || shopOpen || journalOpen) ? 0 : dx;
+  padMove.y = (craftNav || mapOpen || backpackOpen || shopOpen || journalOpen) ? 0 : dy;
   padPrev=btns;
 }
 
@@ -2736,32 +4240,59 @@ if(window.matchMedia){
 }
 
 function zoneName(){
+  if(onBridge(S.px,S.py)) return "跨海大橋";
+  var pl=placeAt(S.px,S.py);
+  if(pl) return pl.name;
   return (S.px<-160||S.py<-160||S.px>ISLAND.w+160||S.py>ISLAND.h+160) ? "未知海域" : "未知小島";
 }
 function walkable(x,y){
+  if(buildingBlocked(x,y)) return false;
   if(Math.abs(x-DOCK.x)<DOCK.w/2 && y>DOCK.y0-14 && y<DOCK.y1) return true;
+  if(onBridge(x,y) || onPier(x,y)) return true;
+  if(placeAt(x,y)) return true;
   var t=tileAtPx(x,y);
   return !!t && t.level>=0;
 }
 function canSail(x,y){
-  // open sea: beyond the island's tiles is deep water, forever.
-  // Only actual land (level>=1) blocks the hull — there is no map edge.
+  // open sea beyond the island; land, piers and the bridge block the hull
   var pts=[[0,0],[-26,10],[26,10],[-26,-8],[26,-8],[0,16]];
   for(var i=0;i<pts.length;i++){
-    var t=tileAtPx(x+pts[i][0],y+pts[i][1]);
+    var px=x+pts[i][0], py=y+pts[i][1];
+    var t=tileAtPx(px,py);
     if(t && t.level>=1) return false;
+    if(placeAt(px,py) || onBridge(px,py) || onPier(px,py)) return false;
   }
   return true;
 }
 function canStep(x,y){
   if(!walkable(x,y)) return false;
+  if(placeAt(x,y)||onBridge(x,y)||onPier(x,y)||placeAt(S.px,S.py)||onBridge(S.px,S.py)) return true;
   var from=tileAtPx(S.px,S.py), to=tileAtPx(x,y);
   if(from && to && from.level>=0 && to.level>=0 && Math.abs(to.level-from.level)>2) return false;
+  return true;
+}
+function canDrive(x,y,ang){
+  var pts=[[52,0],[-52,0],[38,24],[38,-24],[-38,24],[-38,-24],[0,26],[0,-26]];
+  var ca=Math.cos(ang), sa=Math.sin(ang);
+  for(var i=0;i<pts.length;i++){
+    var px=x+pts[i][0]*ca-pts[i][1]*sa, py=y+pts[i][0]*sa+pts[i][1]*ca;
+    if(buildingBlocked(px,py)) return false;
+    if(!(placeAt(px,py)||onBridge(px,py))) {
+      var t=tileAtPx(px,py);
+      if(!t || t.level<0) return false;
+    }
+  }
   return true;
 }
 function updateAnimals(dt){
   var night=!dayPhase().isDay;
   animals.forEach(function(a){
+    if(a.state==="dead"){
+      a.timer-=dt;
+      if(a.timer<=0){ a.state="idle"; a.hp=a.maxHp; a.x=a.homeX; a.y=a.homeY; a.t=1; }
+      return;
+    }
+    if(a.shake>0) a.shake-=dt;
     var pd=Math.hypot(a.x-S.px,a.y-S.py);
     if(a.flee && !S.onBoat && pd<a.flee){
       if(a.state!=="flee" || a.t<=0){
@@ -2810,16 +4341,207 @@ function updateAnimals(dt){
     }
   });
 }
+
+function npcWalkTo(n,tx,ty,speed,dt){
+  var dx=tx-n.x, dy=ty-n.y, d=Math.hypot(dx,dy);
+  if(d<10){ n.moving=false; return true; }
+  var mx=dx/d*speed*dt, my=dy/d*speed*dt;
+  var moved=false;
+  if(walkable(n.x+mx,n.y)){ n.x+=mx; moved=true; }
+  if(walkable(n.x,n.y+my)){ n.y+=my; moved=true; }
+  if(!moved){ n.t=0; n.moving=false; return true; }
+  n.moving=true;
+  if(Math.abs(dx)>6) n.dir=dx>0?1:-1;
+  n.phase+=dt*10;
+  return false;
+}
+function updateTownLife(dt){
+  /* a new day: businesses pay out, market prices drift */
+  var di=dayIndex();
+  if(di!==S.lastDay){
+    S.lastDay=di; S.day=di;
+    var income=dailyIncome();
+    if(income>0){
+      addCoins(income);
+      toast("第 "+di+" 日 · 生意收入 <b>"+income+" 金幣</b>",4200);
+    }else{
+      toast("第 "+di+" 日",2600);
+    }
+    sfx("coin");
+  }
+  if(S.firing||keys["g"]||keys["j"]) shootGun();
+  updateRace(dt);
+  S.milestoneT=(S.milestoneT||0)-dt;
+  if(S.milestoneT<=0){ S.milestoneT=1.2; checkMilestones(); refreshCompletion(); }
+  /* discovered places */
+  var pl=placeAt(S.px,S.py);
+  if(pl && !S.discovered[pl.id]){
+    S.discovered[pl.id]=true;
+    revealFog(pl.cx,pl.cy,900);
+    toast("發現<b>"+pl.name+"</b>",3600);
+    gainXP(50); sfx("level");
+  }
+  if(onBridge(S.px,S.py) && !S.discovered.bridge){
+    S.discovered.bridge=true;
+    toast("<b>跨海大橋</b>",3000); gainXP(30);
+  }
+  if(S.shootCd>0) S.shootCd-=dt;
+  if(S.race){
+    var rpt=S.race.pts[S.race.i];
+    if(rpt){
+      var rpulse=1+Math.sin(time*5)*0.08;
+      glowHalo(rpt[0],rpt[1]-30,150*rpulse,"120,255,170",0.3);
+      ctx.strokeStyle="rgba(120,255,170,.95)"; ctx.lineWidth=6; ctx.lineCap="round";
+      ctx.beginPath(); ctx.ellipse(rpt[0],rpt[1],120*rpulse,52*rpulse,0,0,Math.PI*2); ctx.stroke();
+      ctx.fillStyle="rgba(120,255,170,.16)";
+      ctx.beginPath(); ctx.ellipse(rpt[0],rpt[1],120*rpulse,52*rpulse,0,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle="rgba(190,255,215,.55)"; ctx.lineWidth=10;
+      ctx.beginPath(); ctx.moveTo(rpt[0],rpt[1]); ctx.lineTo(rpt[0],rpt[1]-340); ctx.stroke();
+    }
+  }
+  tracers.forEach(function(t){ t.t+=dt; });
+  tracers=tracers.filter(function(t){ return t.t<t.life; });
+  oreNodes.forEach(function(o){
+    if(o.shake>0) o.shake-=dt;
+    if(o.state==="gone"){ o.timer-=dt; if(o.timer<=0){ o.state="alive"; o.hp=0; o.maxHp=0; } }
+  });
+  /* wanted cools down when nobody is watching */
+  if(S.wanted>0){
+    S.crimeT+=dt;
+    var watched=npcs.some(function(n){
+      return n.role==="police"&&n.state!=="down"&&Math.hypot(n.x-S.px,n.y-S.py)<760;
+    });
+    if(S.crimeT>40 && !watched){
+      S.wanted--; S.crimeT=0;
+      toast(S.wanted>0?"通緝降到 <b>"+S.wanted+" 星</b>":"警察唔再追你",2800);
+      refreshUI();
+    }
+  }
+  /* people */
+  var bustNear=false;
+  npcs.forEach(function(n){
+    if(Math.hypot(n.x-S.px,n.y-S.py)>2600 && n.role!=="police"){ n.moving=false; return; }
+    if(n.state==="down"){
+      n.timer-=dt; n.moving=false;
+      if(n.timer<=0){ n.state="idle"; n.hp=n.maxHp; n.x=n.homeX; n.y=n.homeY; n.t=1; }
+      return;
+    }
+    if(n.shootCd>0) n.shootCd-=dt;
+    var pd=Math.hypot(n.x-S.px,n.y-S.py);
+    if(n.role==="trader"){
+      n.moving=false;
+      if(pd<260) n.dir=S.px>=n.x?1:-1;
+      n.phase+=dt*2;
+      return;
+    }
+    if(n.role==="police" && S.wanted>0 && pd<2400){
+      /* chase: on foot, or ram the car you are driving */
+      var speed=295+S.wanted*22;
+      npcWalkTo(n,S.px,S.py,speed,dt);
+      if(pd<62 && (S.inCar===null||S.inCar===undefined)) bustNear=true;
+      if(S.wanted>=3 && pd>150 && pd<460 && n.shootCd<=0 && (S.inCar===null||S.inCar===undefined)){
+        n.shootCd=1.5+Math.random()*0.7;
+        tracers.push({x1:n.x+n.dir*22,y1:n.y-42,x2:S.px,y2:S.py-34,t:0,life:0.13});
+        sfx("shot");
+        if(Math.random()<(S.moving?0.42:0.68)) hurtPlayer(7,"警察");
+        else floatText(S.px,S.py-70,"射唔中","#cfe8ff");
+      }
+      return;
+    }
+    n.t-=dt;
+    if(n.state==="flee"){
+      if(npcWalkTo(n,n.tx,n.ty,255,dt)||n.t<=0){ n.state="idle"; n.t=1+Math.random()*2; }
+      return;
+    }
+    if(n.t<=0){
+      var home=PLACES.filter(function(p){return p.id===n.place;})[0];
+      if(home && Math.random()<0.78){
+        var a=Math.random()*Math.PI*2, d=Math.random()*0.72;
+        var tx=home.cx+Math.cos(a)*home.rx*d, ty=home.cy+Math.sin(a)*home.ry*d;
+        if(walkable(tx,ty) && !buildingBlocked(tx,ty)){ n.tx=tx; n.ty=ty; n.state="move"; }
+        else n.state="idle";
+      }else n.state="idle";
+      n.t=2.5+Math.random()*3.5;
+    }
+    if(n.state==="move"){
+      if(npcWalkTo(n,n.tx,n.ty,n.role==="police"?150:118,dt)) n.state="idle";
+    }else{ n.moving=false; n.phase+=dt*2; }
+  });
+  if(bustNear){
+    S.bustT+=dt;
+    if(S.bustT>0.9){ busted(); return; }
+  }else S.bustT=Math.max(0,S.bustT-dt*2);
+  /* cars: traffic loops, police cars chase, parked cars wait */
+  cars.forEach(function(c){
+    if(c.dead || c.id===S.inCar) return;
+    if(c.hornCd>0) c.hornCd-=dt;
+    if(c.police && S.wanted>=2){
+      var dx=S.px-c.x, dy=S.py-c.y, d=Math.hypot(dx,dy);
+      if(d>90){
+        var want=Math.atan2(dy,dx);
+        var diff=((want-c.ang+Math.PI*3)%(Math.PI*2))-Math.PI;
+        c.ang+=clampN(diff,-2.4*dt,2.4*dt);
+        var sp=520+S.wanted*40;
+        var nx=c.x+Math.cos(c.ang)*sp*dt, ny=c.y+Math.sin(c.ang)*sp*dt;
+        if(canDrive(nx,ny,c.ang)){ c.x=nx; c.y=ny; c.vx=Math.cos(c.ang)*sp; c.vy=Math.sin(c.ang)*sp; }
+        else if(canDrive(nx,c.y,c.ang)) c.x=nx;
+        else if(canDrive(c.x,ny,c.ang)) c.y=ny;
+      }else if(S.inCar!==null && S.inCar!==undefined){
+        S.carVX*=0.94; S.carVY*=0.94;
+        S.bustT+=dt*0.7;
+        if(S.bustT>1.4){ busted(); return; }
+      }
+      return;
+    }
+    if(!c.traffic) return;
+    var loop=c.loop===2?TRAFFIC_LOOP2:TRAFFIC_LOOP;
+    var wp=loop[c.wp%loop.length];
+    var tdx=wp[0]-c.x, tdy=wp[1]-c.y, td=Math.hypot(tdx,tdy);
+    if(td<70){ c.wp=(c.wp+1)%loop.length; return; }
+    var aheadX=c.x+Math.cos(c.ang)*130, aheadY=c.y+Math.sin(c.ang)*130;
+    var blocked=Math.hypot(S.px-aheadX,S.py-aheadY)<86
+      || cars.some(function(o){ return o!==c&&!o.dead&&Math.hypot(o.x-aheadX,o.y-aheadY)<80; })
+      || npcs.some(function(n){ return n.state!=="down"&&Math.hypot(n.x-aheadX,n.y-aheadY)<62; });
+    if(blocked){
+      if(c.hornCd<=0 && Math.hypot(S.px-c.x,S.py-c.y)<300){ sfx("horn"); c.hornCd=2.4; }
+      c.vx=0; c.vy=0; return;
+    }
+    var twant=Math.atan2(tdy,tdx);
+    var tdiff=((twant-c.ang+Math.PI*3)%(Math.PI*2))-Math.PI;
+    c.ang+=clampN(tdiff,-2.6*dt,2.6*dt);
+    var tsp=265;
+    var tnx=c.x+Math.cos(c.ang)*tsp*dt, tny=c.y+Math.sin(c.ang)*tsp*dt;
+    if(canDrive(tnx,tny,c.ang)){ c.x=tnx; c.y=tny; }
+    c.vx=Math.cos(c.ang)*tsp; c.vy=Math.sin(c.ang)*tsp;
+  });
+  /* running people over is a crime, obviously */
+  if(S.inCar!==null && S.inCar!==undefined){
+    var spd=Math.hypot(S.carVX,S.carVY);
+    var flying=cars[S.inCar]&&cars[S.inCar].kind==="heli";
+    if(spd>170&&!flying){
+      npcs.forEach(function(n){
+        if(n.state!=="down" && Math.hypot(n.x-S.px,n.y-S.py)<64){
+          damageNPC(n,9,false);
+          floatText(n.x,n.y-70,"撞到人！","#ff9d8a");
+        }
+      });
+      animals.forEach(function(a){
+        if(a.state!=="dead" && Math.hypot(a.x-S.px,a.y-S.py)<58) damageAnimal(a,9);
+      });
+    }
+  }
+}
 var lastNearBench=false;
 function update(dt){
   pollGamepad(dt);
-  if(!S.started || S.paused || mapOpen || backpackOpen) return;
+  if(!S.started || S.paused || mapOpen || backpackOpen || shopOpen || journalOpen) return;
   S.time+=dt;
   updateClock();
   if(S.feedbackCd>0) S.feedbackCd-=dt;
   var nb=nearWorkbench();
   if(nb!==lastNearBench){ lastNearBench=nb; refreshUI(); }
   updateAnimals(dt);
+  updateTownLife(dt);
   /* campfire smoke + embers */
   S.placedFires.forEach(function(f){
     if(Math.hypot(f.x-S.px,f.y-S.py)>760) return;
@@ -2888,7 +4610,8 @@ function update(dt){
     // with a little drift, and land blocks the hull
     var tvx=0, tvy=0;
     if(len>0.12 && !S.fishing){
-      var bs=(keys["shift"]||padSprint)?448:336;
+      var boatBase=[336,540,760,980][S.boatTier||0]||336;
+      var bs=(keys["shift"]||padSprint)?boatBase*1.22:boatBase;
       tvx=mx/Math.max(1,len)*bs; tvy=my/Math.max(1,len)*bs;
     }
     var blend=Math.min(1,dt*2.4);
@@ -2905,8 +4628,45 @@ function update(dt){
     // the sea has no edge and no ending: sail as far as you like,
     // for as long as you like, and turn back whenever you like
   }
-  S.moving = S.onBoat ? S.moving : (len>0.12 && !S.fishing);
-  if(S.moving && !S.onBoat){
+  if(S.inCar!==null && S.inCar!==undefined){
+    var car=cars[S.inCar];
+    var tvx2=0, tvy2=0;
+    if(len>0.12){
+      var vehBase=car?(car.kind==="sports"?790:car.kind==="heli"?900:car.kind==="truck"?530:car.kind==="police"?660:610):610;
+      vehBase*=1+Math.min(0.18,S.skills.drive.lv*0.01);
+      var cs=(keys["shift"]||padSprint)?vehBase*1.3:vehBase;
+      tvx2=mx/Math.max(1,len)*cs; tvy2=my/Math.max(1,len)*cs;
+    }
+    var cblend=Math.min(1,dt*3.2);
+    S.carVX+=(tvx2-S.carVX)*cblend;
+    S.carVY+=(tvy2-S.carVY)*cblend;
+    if(car){
+      var cspd=Math.hypot(S.carVX,S.carVY);
+      if(cspd>24){
+        var cwant=Math.atan2(S.carVY,S.carVX);
+        var cdiff=((cwant-car.ang+Math.PI*3)%(Math.PI*2))-Math.PI;
+        car.ang+=clampN(cdiff,-3.4*dt,3.4*dt);
+      }
+      var cnx=S.px+S.carVX*dt, cny=S.py+S.carVY*dt;
+      if(car.kind==="heli"){ S.px=cnx; S.py=cny; }
+      else{
+        if(canDrive(cnx,S.py,car.ang)) S.px=cnx; else S.carVX*=0.25;
+        if(canDrive(S.px,cny,car.ang)) S.py=cny; else S.carVY*=0.25;
+      }
+      car.x=S.px; car.y=S.py; car.vx=S.carVX; car.vy=S.carVY;
+      if(S.stats2&&cspd>30){
+        S.stats2.driven+=cspd*dt;
+        if(Math.random()<dt*0.5) gainSkill("drive",2);
+      }
+      S.moving=cspd>30;
+      if(Math.abs(S.carVX)>30) S.dir=S.carVX>0?1:-1;
+      if(S.moving && Math.random()<dt*10)
+        particles.push({x:S.px-Math.cos(car.ang)*56,y:S.py-Math.sin(car.ang)*56,
+          vx:-S.carVX*0.08,vy:-6,t:0,life:0.5,color:"rgba(200,205,210,.8)",r:3.4});
+    }
+  }
+  S.moving = (S.onBoat||(S.inCar!==null&&S.inCar!==undefined)) ? S.moving : (len>0.12 && !S.fishing);
+  if(S.moving && !S.onBoat && (S.inCar===null||S.inCar===undefined)){
     mx/=Math.max(1,len); my/=Math.max(1,len);
     var sprinting=keys["shift"]||padSprint;
     var ground=tileAtPx(S.px,S.py);
@@ -2917,6 +4677,7 @@ function update(dt){
       else if(ground.type==="stone"||ground.type==="snow") terrainFactor=0.86;
       else if(ground.type==="hill") terrainFactor=0.93;
     }
+    if(roadAt(S.px,S.py)||onBridge(S.px,S.py)) terrainFactor=1.14;
     var speed=(sprinting?384:272)*terrainFactor;
     var nx=S.px+mx*speed*dt, ny=S.py+my*speed*dt;
     if(canStep(nx,S.py)) S.px=nx;
@@ -2944,6 +4705,7 @@ function update(dt){
     holdT=0.36;
   }
   // respawns + shakes
+  fishSpots.forEach(function(f){ if(f.restT>0) f.restT-=dt; });
   [trees,rocks,shells,looseStones].forEach(function(list){
     list.forEach(function(o){
       if(o.shake>0) o.shake-=dt;
@@ -3318,6 +5080,7 @@ function drawShell(sh,time){
   ctx.restore();
 }
 function drawBoat(x,y,scale,time){
+  scale=scale*([1,1.1,1.24,1.42][S.boatTier||0]||1);
   var bob=Math.sin(time*1.6)*2.6;
   var tilt=Math.sin(time*1.1)*0.016;
   ctx.save(); ctx.translate(x,y+bob); ctx.rotate(tilt); ctx.scale(scale,scale);
@@ -3359,7 +5122,9 @@ function drawBoat(x,y,scale,time){
   ctx.quadraticCurveTo(12,-88+wave*0.5,1,-86);
   ctx.closePath(); ctx.fill();
   /* hull: curved planks with a raised bow and stern */
-  ctx.fillStyle=vgrad(-16,30,[[0,"#a9743c"],[0.5,"#8a5a33"],[1,"#64401f"]]);
+  ctx.fillStyle=S.boatTier>=3?vgrad(-16,30,[[0,"#f4f7f9"],[0.5,"#cfdbe2"],[1,"#93a9b8"]])
+    :S.boatTier>=2?vgrad(-16,30,[[0,"#3d7db8"],[0.5,"#2e6396"],[1,"#1e4c74"]])
+    :vgrad(-16,30,[[0,"#a9743c"],[0.5,"#8a5a33"],[1,"#64401f"]]);
   ctx.beginPath();
   ctx.moveTo(-58,-16);
   ctx.quadraticCurveTo(-52,12,-30,24);
@@ -3422,16 +5187,30 @@ function drawPlayer(time,dx,dy){
   ctx.fillStyle="#f2c094"; circ(0,19,5.2);
   ctx.fillStyle="rgba(255,255,255,.35)"; circ(-1.6,17.2,1.8);
   var toolInHand =
-    (S.swingKind==="axe" && (S.tools.woodAxe||S.tools.stoneAxe)) ||
-    (S.swingKind==="pick" && (S.tools.woodPick||S.tools.stonePick)) ||
+    (S.swingKind==="axe" && (S.tools.woodAxe||S.tools.stoneAxe||S.tools.copperAxe||S.tools.ironAxe||S.tools.steelAxe||S.tools.titaniumAxe)) ||
+    (S.swingKind==="pick" && (S.tools.woodPick||S.tools.stonePick||S.tools.copperPick||S.tools.ironPick)) ||
     ((S.swingKind==="rod" || S.fishing) && S.tools.rod);
+  if(bestGun() && !S.fishing && S.swingKind!=="axe" && S.swingKind!=="pick"){
+    ctx.save(); ctx.translate(2,19); ctx.rotate(-armAng+0.12);
+    ctx.fillStyle="#2e3138";
+    if(S.tools.sniper){ rrect(-8,-3.4,46,6.8,3); ctx.fill(); rrect(2,2,6,10,2.5); ctx.fill(); rrect(12,-8,12,5,2.5); ctx.fill(); }
+    else if(S.tools.rifle){ rrect(-4,-3.4,34,6.8,3); ctx.fill(); rrect(4,2,6,10,2.5); ctx.fill(); }
+    else if(S.tools.smg){ rrect(-3,-3.6,27,7.2,3); ctx.fill(); rrect(6,2,6,12,2.5); ctx.fill(); }
+    else { rrect(-3,-3.2,20,6.4,3); ctx.fill(); rrect(0,2,6,10,2.5); ctx.fill(); }
+    ctx.fillStyle="#565d66"; rrect(12,-2,7,3.4,1.6); ctx.fill();
+    ctx.restore();
+  }
   if((S.swing>0 || S.fishing) && toolInHand){
     ctx.strokeStyle="#7a4d26"; ctx.lineWidth=5; ctx.lineCap="round";
     ctx.beginPath(); ctx.moveTo(0,17); ctx.lineTo(15,36); ctx.stroke();
     ctx.strokeStyle="#96683a"; ctx.lineWidth=2;
     ctx.beginPath(); ctx.moveTo(-1,17); ctx.lineTo(13,34); ctx.stroke();
     if(S.swingKind==="axe"){
-      ctx.fillStyle=vgrad(22,44,[[0,"#d5dde2"],[0.5,"#aebbc2"],[1,"#8fa3ad"]]);
+      ctx.fillStyle=S.tools.titaniumAxe?vgrad(22,44,[[0,"#d8fff2"],[0.5,"#8ad8c8"],[1,"#4a9a8c"]])
+        :S.tools.steelAxe?vgrad(22,44,[[0,"#f4f8fc"],[0.5,"#b8c8d8"],[1,"#7d94a8"]])
+        :S.tools.ironAxe?vgrad(22,44,[[0,"#eef4f8"],[0.5,"#c3d2dc"],[1,"#93a9b8"]])
+        :S.tools.copperAxe?vgrad(22,44,[[0,"#f0b27a"],[0.5,"#d98a4a"],[1,"#b06a34"]])
+        :vgrad(22,44,[[0,"#d5dde2"],[0.5,"#aebbc2"],[1,"#8fa3ad"]]);
       ctx.beginPath();
       ctx.moveTo(9,24);
       ctx.quadraticCurveTo(26,20,29,31);
@@ -3745,6 +5524,7 @@ function drawAnimal(a,time){
   ctx.save(); ctx.translate(a.x,a.y-hop);
   var sw={deer:54,boar:54,goat:48,turtle:50,rabbit:36,crab:38,bird:28}[a.kind]||42;
   softShadow(2,2,sw*0.62,7.5,0.27);
+  if(a.state==="dead"){ ctx.rotate(a.dir*1.25); ctx.globalAlpha=0.88; }
   ctx.scale(a.dir,1);
   if(a.kind==="rabbit"){
     ctx.fillStyle="#ffffff"; circ(-17,-13-bob,6.4); /* tail */
@@ -4038,6 +5818,7 @@ function drawNight(camX,camY,time){
     g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill();
   }
   hole(S.px,S.py-24,215,0.52);
+  LAMPS.forEach(function(l){ hole(l.x+20,l.y-76,190,0.72); });
   S.placedFires.forEach(function(f){ hole(f.x,f.y-18,315,0.94); });
   if(S.event) hole(S.event.x,S.event.y-24,200,0.78);
   MYSTERIES.forEach(function(m){ if(!m.found) hole(m.x,m.y-24,160,0.58); });
@@ -4202,6 +5983,606 @@ function drawGroundDetail(camX,camY,time){
     ctx.fill();
   }
 }
+
+/* ---- the towns and city, drawn in the same smooth style ---- */
+function placePath(pl,scale){
+  ctx.beginPath();
+  for(var i=0;i<=72;i++){
+    var a=i/72*Math.PI*2, e=placeEdge(pl,a)*scale;
+    var x=pl.cx+Math.cos(a)*pl.rx*e, y=pl.cy+Math.sin(a)*pl.ry*e;
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  ctx.closePath();
+}
+function drawPlacesGround(camX,camY,time){
+  PLACES.forEach(function(pl){
+    if(pl.cx+pl.rx*1.2<camX||pl.cx-pl.rx*1.2>camX+VW||pl.cy+pl.ry*1.2<camY||pl.cy-pl.ry*1.2>camY+VH) return;
+    /* shallows, beach, then the town ground itself */
+    placePath(pl,1.09);
+    ctx.fillStyle="rgba(120,205,220,.4)"; ctx.fill();
+    placePath(pl,1.025);
+    ctx.fillStyle=vgrad(pl.cy-pl.ry,pl.cy+pl.ry,[[0,"#eeddab"],[1,"#dfc48e"]]); ctx.fill();
+    placePath(pl,0.955);
+    if(pl.kind==="city")
+      ctx.fillStyle=vgrad(pl.cy-pl.ry,pl.cy+pl.ry,[[0,"#aeb6a8"],[0.5,"#9aa392"],[1,"#8b9484"]]);
+    else
+      ctx.fillStyle=vgrad(pl.cy-pl.ry,pl.cy+pl.ry,[[0,"#79b657"],[0.55,"#68a84b"],[1,"#579544"]]);
+    ctx.fill();
+    /* ground texture: grass tufts or paving joints, clipped to land */
+    ctx.save(); placePath(pl,0.955); ctx.clip();
+    var cell=150;
+    for(var gy=Math.floor((pl.cy-pl.ry)/cell);gy<=Math.floor((pl.cy+pl.ry)/cell);gy++)
+    for(var gx=Math.floor((pl.cx-pl.rx)/cell);gx<=Math.floor((pl.cx+pl.rx)/cell);gx++){
+      var hx=gx*cell+hash2(gx,gy,881)*cell, hy=gy*cell+hash2(gx,gy,883)*cell;
+      if(hx<camX-80||hx>camX+VW+80||hy<camY-80||hy>camY+VH+80) continue;
+      if(pl.kind==="city"){
+        ctx.fillStyle=hash2(gx,gy,887)>0.5?"rgba(255,255,255,.07)":"rgba(40,55,45,.08)";
+        ell(hx,hy,52,30,hash2(gx,gy,889)*3);
+      }else{
+        ctx.strokeStyle="rgba(46,116,40,.5)"; ctx.lineWidth=2; ctx.lineCap="round";
+        ctx.beginPath();
+        for(var b=-2;b<=2;b++){
+          ctx.moveTo(hx+b*4,hy+3);
+          ctx.quadraticCurveTo(hx+b*5,hy-6,hx+b*7,hy-12-Math.abs(b));
+        }
+        ctx.stroke();
+        if(hash2(gx,gy,891)>0.72){
+          ctx.fillStyle=["#ff9fbc","#ffd166","#ffffff"][Math.floor(hash2(gx,gy,893)*3)%3];
+          circ(hx+16,hy-8,3.2); circ(hx+23,hy-4,2.6);
+        }
+      }
+    }
+    /* city park + plaza */
+    if(pl.kind==="city"){
+      ctx.fillStyle="#6fae54"; ell(11100,9200,300,215);
+      ctx.fillStyle="#7fbc60"; ell(11100,9200,255,178);
+      ctx.fillStyle="rgba(240,230,200,.85)"; ell(11100,9200,74,52);
+    }else{
+      ctx.fillStyle="rgba(232,214,170,.9)";
+      ell(pl.cx,pl.cy,330,215);
+      ctx.fillStyle="rgba(220,196,148,.9)";
+      ell(pl.cx,pl.cy,270,170);
+    }
+    ctx.restore();
+  });
+  /* piers */
+  PIERS.forEach(function(pr){
+    if(pr.x1<camX-60||pr.x0>camX+VW+60||pr.y1<camY-60||pr.y0>camY+VH+60) return;
+    softShadow((pr.x0+pr.x1)/2+8,(pr.y0+pr.y1)/2+12,(pr.x1-pr.x0)/2,(pr.y1-pr.y0)/2,0.25);
+    ctx.fillStyle=vgrad(pr.y0,pr.y1,[[0,"#b0824e"],[1,"#8a5f36"]]);
+    rrect(pr.x0,pr.y0,pr.x1-pr.x0,pr.y1-pr.y0,12); ctx.fill();
+    ctx.strokeStyle="rgba(84,54,26,.55)"; ctx.lineWidth=2.2; ctx.lineCap="round";
+    ctx.beginPath();
+    var horiz=(pr.x1-pr.x0)>(pr.y1-pr.y0);
+    if(horiz) for(var px=pr.x0+26;px<pr.x1-8;px+=30){ ctx.moveTo(px,pr.y0+5); ctx.lineTo(px,pr.y1-5); }
+    else for(var py=pr.y0+26;py<pr.y1-8;py+=30){ ctx.moveTo(pr.x0+5,py); ctx.lineTo(pr.x1-5,py); }
+    ctx.stroke();
+    /* crates and barrels on the pier */
+    [[0.18,0.3],[0.3,0.68],[0.78,0.34]].forEach(function(q){
+      var cx2=pr.x0+(pr.x1-pr.x0)*q[0], cy2=pr.y0+(pr.y1-pr.y0)*q[1];
+      ctx.fillStyle="#96683a"; rrect(cx2-17,cy2-15,34,30,4); ctx.fill();
+      ctx.strokeStyle="rgba(70,42,18,.6)"; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(cx2-17,cy2-15); ctx.lineTo(cx2+17,cy2+15);
+      ctx.moveTo(cx2+17,cy2-15); ctx.lineTo(cx2-17,cy2+15); ctx.stroke();
+    });
+  });
+  /* roads */
+  ROADS.forEach(function(r){
+    var x0=Math.min(r[0],r[2]),x1=Math.max(r[0],r[2]),y0=Math.min(r[1],r[3]),y1=Math.max(r[1],r[3]);
+    if(x1+r[4]<camX||x0-r[4]>camX+VW||y1+r[4]<camY||y0-r[4]>camY+VH) return;
+    var horiz=r[1]===r[3];
+    ctx.fillStyle=r[5]==="asphalt"?"#4c5258":"#c2a06e";
+    if(horiz){ rrect(x0-r[4]/2,y0-r[4]/2,(x1-x0)+r[4],r[4],r[4]/2); }
+    else { rrect(x0-r[4]/2,y0-r[4]/2,r[4],(y1-y0)+r[4],r[4]/2); }
+    ctx.fill();
+    ctx.fillStyle=r[5]==="asphalt"?"rgba(255,255,255,.06)":"rgba(255,240,205,.25)";
+    if(horiz){ rrect(x0-r[4]/2,y0-r[4]/2,(x1-x0)+r[4],r[4]*0.42,r[4]*0.21); }
+    else { rrect(x0-r[4]/2,y0-r[4]/2,r[4]*0.42,(y1-y0)+r[4],r[4]*0.21); }
+    ctx.fill();
+    if(r[5]==="asphalt"){
+      /* centre dashes + kerbs */
+      ctx.strokeStyle="rgba(255,220,120,.9)"; ctx.lineWidth=5; ctx.lineCap="round";
+      ctx.setLineDash([34,30]);
+      ctx.beginPath();
+      if(horiz){ ctx.moveTo(x0,y0); ctx.lineTo(x1,y0); } else { ctx.moveTo(x0,y0); ctx.lineTo(x0,y1); }
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle="rgba(235,238,240,.75)"; ctx.lineWidth=4;
+      ctx.beginPath();
+      if(horiz){
+        ctx.moveTo(x0,y0-r[4]/2+7); ctx.lineTo(x1,y0-r[4]/2+7);
+        ctx.moveTo(x0,y0+r[4]/2-7); ctx.lineTo(x1,y0+r[4]/2-7);
+      }else{
+        ctx.moveTo(x0-r[4]/2+7,y0); ctx.lineTo(x0-r[4]/2+7,y1);
+        ctx.moveTo(x0+r[4]/2-7,y0); ctx.lineTo(x0+r[4]/2-7,y1);
+      }
+      ctx.stroke();
+    }else{
+      ctx.fillStyle="rgba(150,118,74,.5)";
+      var steps=Math.floor(Math.hypot(x1-x0,y1-y0)/90);
+      for(var si=0;si<=steps;si++){
+        var sx2=x0+(x1-x0)*(steps?si/steps:0)+(hash2(si,Math.round(y0),901)-0.5)*70;
+        var sy2=y0+(y1-y0)*(steps?si/steps:0)+(hash2(Math.round(x0),si,903)-0.5)*70;
+        ell(sx2,sy2,15,8,hash2(si,7,905)*3);
+      }
+    }
+  });
+  /* crosswalks at city junctions */
+  [10400,11800,13200].forEach(function(x){
+    [8300,9200,10100].forEach(function(y){
+      if(x<camX-170||x>camX+VW+170||y<camY-170||y>camY+VH+170) return;
+      ctx.fillStyle="rgba(245,248,250,.82)";
+      for(var i=-2;i<=2;i++){
+        rrect(x+i*34-11,y-132,22,44,4); ctx.fill();
+        rrect(x+i*34-11,y+88,22,44,4); ctx.fill();
+        rrect(x-132,y+i*34-11,44,22,4); ctx.fill();
+        rrect(x+88,y+i*34-11,44,22,4); ctx.fill();
+      }
+    });
+  });
+  /* the sea bridge: deck, rails, towers and cables */
+  if(BRIDGE.x1>camX-200 && BRIDGE.x0<camX+VW+200 && BRIDGE.y>camY-320 && BRIDGE.y<camY+VH+320){
+    softShadow((BRIDGE.x0+BRIDGE.x1)/2,BRIDGE.y+34,(BRIDGE.x1-BRIDGE.x0)/2,BRIDGE.w*0.62,0.3);
+    /* piers into the water */
+    ctx.fillStyle="#7d8a94";
+    for(var bx=BRIDGE.x0+260;bx<BRIDGE.x1-120;bx+=430){
+      rrect(bx-30,BRIDGE.y-40,60,150,14); ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.35)"; ell(bx,BRIDGE.y+112,52,10);
+      ctx.fillStyle="#7d8a94";
+    }
+    ctx.fillStyle=vgrad(BRIDGE.y-BRIDGE.w/2,BRIDGE.y+BRIDGE.w/2,[[0,"#5c646c"],[0.5,"#4c5258"],[1,"#3e444a"]]);
+    rrect(BRIDGE.x0,BRIDGE.y-BRIDGE.w/2,BRIDGE.x1-BRIDGE.x0,BRIDGE.w,18); ctx.fill();
+    ctx.strokeStyle="rgba(255,220,120,.95)"; ctx.lineWidth=6; ctx.lineCap="round";
+    ctx.setLineDash([40,34]);
+    ctx.beginPath(); ctx.moveTo(BRIDGE.x0+16,BRIDGE.y); ctx.lineTo(BRIDGE.x1-16,BRIDGE.y); ctx.stroke();
+    ctx.setLineDash([]);
+    /* walkways + rails */
+    [-1,1].forEach(function(side){
+      var ry=BRIDGE.y+side*(BRIDGE.w/2-24);
+      ctx.fillStyle="#9aa6ae";
+      rrect(BRIDGE.x0,ry-19,BRIDGE.x1-BRIDGE.x0,38,10); ctx.fill();
+      ctx.strokeStyle="#d7dee4"; ctx.lineWidth=5; ctx.lineCap="round";
+      ctx.beginPath();
+      ctx.moveTo(BRIDGE.x0+8,BRIDGE.y+side*(BRIDGE.w/2-6));
+      ctx.lineTo(BRIDGE.x1-8,BRIDGE.y+side*(BRIDGE.w/2-6));
+      ctx.stroke();
+      ctx.lineWidth=3.4;
+      ctx.beginPath();
+      for(var rx=BRIDGE.x0+30;rx<BRIDGE.x1;rx+=64){
+        ctx.moveTo(rx,BRIDGE.y+side*(BRIDGE.w/2-6));
+        ctx.lineTo(rx,BRIDGE.y+side*(BRIDGE.w/2-38));
+      }
+      ctx.stroke();
+    });
+    /* suspension towers + cables */
+    [14260,15340].forEach(function(tx){
+      ctx.strokeStyle="rgba(230,238,244,.85)"; ctx.lineWidth=4; ctx.lineCap="round";
+      ctx.beginPath();
+      for(var ci=-5;ci<=5;ci++){
+        if(ci===0) continue;
+        ctx.moveTo(tx,BRIDGE.y-252);
+        ctx.quadraticCurveTo(tx+ci*95,BRIDGE.y-190,tx+ci*190,BRIDGE.y-BRIDGE.w/2+8);
+      }
+      ctx.stroke();
+      ctx.fillStyle=vgrad(BRIDGE.y-268,BRIDGE.y+60,[[0,"#e8eef2"],[1,"#9fb0ba"]]);
+      rrect(tx-17,BRIDGE.y-268,34,340,14); ctx.fill();
+      ctx.fillStyle="#c0392b"; circ(tx,BRIDGE.y-276,9);
+      if(darkness()>0.2) glowHalo(tx,BRIDGE.y-276,44,"255,90,70",0.55);
+    });
+    ctx.strokeStyle="rgba(230,238,244,.7)"; ctx.lineWidth=4.5; ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(BRIDGE.x0+40,BRIDGE.y-BRIDGE.w/2+8);
+    ctx.quadraticCurveTo(14260,BRIDGE.y-330,15340,BRIDGE.y-252);
+    ctx.quadraticCurveTo(15680,BRIDGE.y-190,BRIDGE.x1-40,BRIDGE.y-BRIDGE.w/2+8);
+    ctx.stroke();
+  }
+  /* market stalls */
+  STALLS.forEach(function(st){
+    if(st.x<camX-130||st.x>camX+VW+130||st.y<camY-150||st.y>camY+VH+90) return;
+    softShadow(st.x+5,st.y+34,72,13,0.3);
+    ctx.fillStyle="#8a5a33"; rrect(st.x-58,st.y+2,116,34,7); ctx.fill();
+    ctx.fillStyle="#a9743c"; rrect(st.x-58,st.y-4,116,12,6); ctx.fill();
+    /* goods */
+    var goods=["#e8873a","#7ec850","#d65a4a","#ffd166","#57c8e8"];
+    for(var gi=0;gi<5;gi++){
+      ctx.fillStyle=goods[gi];
+      circ(st.x-40+gi*20,st.y-10-(gi%2)*5,8.5);
+      ctx.fillStyle="rgba(255,255,255,.45)"; circ(st.x-43+gi*20,st.y-13-(gi%2)*5,2.6);
+    }
+    ctx.strokeStyle="#6a4a26"; ctx.lineWidth=6; ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(st.x-62,st.y+34); ctx.lineTo(st.x-62,st.y-44);
+    ctx.moveTo(st.x+62,st.y+34); ctx.lineTo(st.x+62,st.y-44);
+    ctx.stroke();
+    /* striped awning */
+    for(var ai=0;ai<6;ai++){
+      ctx.fillStyle=ai%2? "#fff6e2" : st.c;
+      ctx.beginPath();
+      var ax=st.x-72+ai*24;
+      ctx.moveTo(ax,st.y-44);
+      ctx.quadraticCurveTo(ax+12,st.y-64,ax+24,st.y-44);
+      ctx.quadraticCurveTo(ax+12,st.y-36,ax,st.y-44);
+      ctx.closePath(); ctx.fill();
+    }
+  });
+  /* lamps */
+  LAMPS.forEach(function(l){
+    if(l.x<camX-70||l.x>camX+VW+70||l.y<camY-120||l.y>camY+VH+60) return;
+    softShadow(l.x+3,l.y+2,17,5,0.28);
+    ctx.strokeStyle="#3c4a52"; ctx.lineWidth=5.5; ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(l.x,l.y); ctx.lineTo(l.x,l.y-62);
+    ctx.quadraticCurveTo(l.x,l.y-76,l.x+17,l.y-78); ctx.stroke();
+    var lit=darkness()>0.12;
+    if(lit) glowHalo(l.x+20,l.y-76,58,"255,214,130",0.5);
+    ctx.fillStyle=lit?"#ffe2a0":"#dfe8ec"; circ(l.x+20,l.y-76,8);
+    ctx.fillStyle="rgba(255,255,255,.75)"; circ(l.x+17,l.y-79,2.6);
+  });
+}
+function drawBuilding(b,time){
+  var top=b.y-b.h;
+  softShadow(b.x+10,b.y+8,b.w*0.58,17,0.32);
+  /* side shade */
+  ctx.fillStyle="rgba(40,50,60,.28)";
+  rrect(b.x+b.w/2-16,top+16,26,b.h-8,8); ctx.fill();
+  /* facade */
+  ctx.fillStyle=vgrad(top,b.y,[[0,b.wall],[1,"rgba(0,0,0,0)"]]);
+  rrect(b.x-b.w/2,top,b.w,b.h,10); ctx.fill();
+  ctx.fillStyle=b.wall; rrect(b.x-b.w/2,top,b.w,b.h,10); ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.16)"; rrect(b.x-b.w/2,top,b.w*0.34,b.h,10); ctx.fill();
+  ctx.fillStyle="rgba(40,50,60,.14)"; rrect(b.x+b.w/2-b.w*0.2,top,b.w*0.2,b.h,10); ctx.fill();
+  /* windows */
+  var cols=Math.max(2,Math.floor(b.w/62)), rows=Math.max(1,Math.floor((b.h-86)/58));
+  var night=darkness()>0.25;
+  for(var r=0;r<rows;r++) for(var c=0;c<cols;c++){
+    var wx=b.x-b.w/2+26+c*((b.w-52)/Math.max(1,cols-1||1))-(cols>1?17:0);
+    if(cols===1) wx=b.x-17;
+    var wy=top+30+r*58;
+    var lit=hash2(Math.round(b.x)+c*7,Math.round(b.y)+r*13,911)>0.45;
+    ctx.fillStyle=night&&lit?"#ffd98a":"rgba(52,84,104,.82)";
+    rrect(wx,wy,34,40,6); ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.4)";
+    rrect(wx+4,wy+4,11,15,4); ctx.fill();
+    ctx.strokeStyle="rgba(60,70,80,.4)"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(wx+17,wy+2); ctx.lineTo(wx+17,wy+38); ctx.stroke();
+  }
+  /* door */
+  ctx.fillStyle="#5a4028";
+  rrect(b.x-24,b.y-58,48,58,9); ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.18)"; rrect(b.x-19,b.y-53,15,48,6); ctx.fill();
+  ctx.fillStyle="#f2c94c"; circ(b.x+14,b.y-28,3.6);
+  /* roof */
+  if(b.kind==="tower"||b.kind==="police"||b.kind==="hospital"||b.kind==="dealer"){
+    ctx.fillStyle=b.roof;
+    rrect(b.x-b.w/2-9,top-20,b.w+18,30,11); ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.22)";
+    rrect(b.x-b.w/2-9,top-20,b.w+18,11,6); ctx.fill();
+    if(b.kind==="hospital"){
+      ctx.fillStyle="#d64545";
+      rrect(b.x-9,top-58,18,44,4); ctx.fill();
+      rrect(b.x-22,top-45,44,18,4); ctx.fill();
+    }
+    if(b.kind==="police"){
+      ctx.fillStyle="#2c4a72"; rrect(b.x-58,top-52,116,34,9); ctx.fill();
+      ctx.fillStyle="#ffffff"; ctx.font="900 21px 'Noto Sans TC',sans-serif";
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText("警 局",b.x,top-34);
+      var flash=Math.sin(time*7)>0;
+      if(S.wanted>0){
+        glowHalo(b.x-44,top-62,40,flash?"255,80,60":"90,140,255",0.65);
+        ctx.fillStyle=flash?"#ff5040":"#5a8cff"; circ(b.x-44,top-62,8);
+        ctx.fillStyle=flash?"#5a8cff":"#ff5040"; circ(b.x+44,top-62,8);
+      }
+    }
+  }else{
+    /* pitched roof with rounded ridge */
+    ctx.fillStyle=vgrad(top-58,top+16,[[0,b.roof],[1,b.roof]]);
+    ctx.beginPath();
+    ctx.moveTo(b.x-b.w/2-20,top+14);
+    ctx.quadraticCurveTo(b.x-b.w*0.28,top-48,b.x,top-54);
+    ctx.quadraticCurveTo(b.x+b.w*0.28,top-48,b.x+b.w/2+20,top+14);
+    ctx.quadraticCurveTo(b.x,top+26,b.x-b.w/2-20,top+14);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.2)";
+    ctx.beginPath();
+    ctx.moveTo(b.x-b.w/2-14,top+10);
+    ctx.quadraticCurveTo(b.x-b.w*0.26,top-42,b.x-4,top-50);
+    ctx.quadraticCurveTo(b.x-b.w*0.2,top-20,b.x-b.w*0.3,top+12);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle="rgba(60,40,24,.4)"; ctx.lineWidth=2.4; ctx.lineCap="round";
+    ctx.beginPath();
+    for(var ti=-3;ti<=3;ti++){
+      ctx.moveTo(b.x+ti*b.w/7.5,top-46+Math.abs(ti)*7);
+      ctx.quadraticCurveTo(b.x+ti*b.w/6.4,top-14,b.x+ti*b.w/5.6,top+13);
+    }
+    ctx.stroke();
+  }
+  /* shop sign + awning */
+  if(b.sign && b.kind!=="police"){
+    var sy=b.y-92;
+    ctx.fillStyle="rgba(38,48,42,.92)";
+    rrect(b.x-64,sy-21,128,42,11); ctx.fill();
+    ctx.strokeStyle="rgba(255,233,184,.65)"; ctx.lineWidth=2;
+    rrect(b.x-64,sy-21,128,42,11); ctx.stroke();
+    ctx.fillStyle="#ffe9b8";
+    ctx.font="900 22px 'Noto Sans TC',sans-serif";
+    ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText(b.sign,b.x,sy+1);
+    for(var ai2=0;ai2<6;ai2++){
+      ctx.fillStyle=ai2%2?"#fff6e2":b.roof;
+      ctx.beginPath();
+      var ax2=b.x-84+ai2*28;
+      ctx.moveTo(ax2,b.y-62);
+      ctx.quadraticCurveTo(ax2+14,b.y-80,ax2+28,b.y-62);
+      ctx.quadraticCurveTo(ax2+14,b.y-54,ax2,b.y-62);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+}
+function drawOre(o,time){
+  if(o.state!=="alive") return;
+  var shx=o.shake>0?Math.sin(time*46+o.seed)*3*o.shake:0;
+  ctx.save(); ctx.translate(o.x+shx,o.y);
+  softShadow(3,4,42,10,0.32);
+  ctx.fillStyle=vgrad(-52,6,[[0,"#9aa2a8"],[0.55,"#7d868e"],[1,"#5f686f"]]);
+  ctx.beginPath();
+  ctx.moveTo(-42,4);
+  ctx.quadraticCurveTo(-46,-26,-26,-42);
+  ctx.quadraticCurveTo(-6,-56,16,-48);
+  ctx.quadraticCurveTo(40,-38,42,-8);
+  ctx.quadraticCurveTo(42,4,24,6);
+  ctx.quadraticCurveTo(-10,10,-42,4);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.24)";
+  ctx.beginPath();
+  ctx.moveTo(-36,-2);
+  ctx.quadraticCurveTo(-38,-26,-24,-40);
+  ctx.quadraticCurveTo(-12,-48,-6,-44);
+  ctx.quadraticCurveTo(-16,-24,-15,2);
+  ctx.closePath(); ctx.fill();
+  var cry={copperOre:"#e8873a",ironOre:"#b9cdd9",silverOre:"#dfe7ee",goldOre:"#f2c94c",gem:"#7ad8c8"}[o.kind]||"#b9cdd9";
+  var cry2={copperOre:"#ffb03a",ironOre:"#e2eef4",silverOre:"#ffffff",goldOre:"#ffe9a8",gem:"#c8fff2"}[o.kind]||"#e2eef4";
+  [[-18,-30,11],[8,-40,13],[24,-20,9],[-2,-16,8]].forEach(function(c){
+    ctx.fillStyle=cry;
+    ctx.beginPath();
+    ctx.moveTo(c[0],c[1]-c[2]);
+    ctx.lineTo(c[0]+c[2]*0.62,c[1]);
+    ctx.lineTo(c[0],c[1]+c[2]*0.7);
+    ctx.lineTo(c[0]-c[2]*0.62,c[1]);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle=cry2;
+    ctx.beginPath();
+    ctx.moveTo(c[0],c[1]-c[2]);
+    ctx.lineTo(c[0]+c[2]*0.34,c[1]-c[2]*0.1);
+    ctx.lineTo(c[0],c[1]+c[2]*0.3);
+    ctx.closePath(); ctx.fill();
+  });
+  if(o.maxHp>0&&o.hp<o.maxHp) drawHpBar(0,-66,o.hp/o.maxHp);
+  ctx.restore();
+}
+
+function drawCache(ch,time){
+  if(ch.openedDay===dayIndex()) return;
+  var bob=Math.sin(time*2.4+ch.seed)*2;
+  ctx.save(); ctx.translate(ch.x,ch.y);
+  glowHalo(0,-18+bob,52,"255,201,60",0.28+Math.sin(time*3+ch.seed)*0.1);
+  softShadow(3,4,36,9,0.32);
+  ctx.fillStyle=vgrad(-26+bob,6,[[0,"#a9743c"],[1,"#7a4d26"]]);
+  rrect(-30,-24+bob,60,30,8); ctx.fill();
+  ctx.fillStyle=vgrad(-40+bob,-22+bob,[[0,"#c08a4e"],[1,"#96683a"]]);
+  ctx.beginPath();
+  ctx.moveTo(-32,-22+bob);
+  ctx.quadraticCurveTo(0,-46+bob,32,-22+bob);
+  ctx.quadraticCurveTo(0,-14+bob,-32,-22+bob);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#5a4028"; rrect(-32,-26+bob,64,7,3.5); ctx.fill();
+  ctx.fillStyle="#f2c94c"; rrect(-8,-28+bob,16,18,4); ctx.fill();
+  ctx.fillStyle="#8a5f10"; circ(0,-19+bob,3.4);
+  if(Math.sin(time*2.8+ch.seed*3)>0.55) sparkle(20,-38+bob,7,"255,230,150",0.9);
+  ctx.restore();
+}
+function drawNPC(n,time){
+  var down=n.state==="down";
+  var bob=n.moving?Math.abs(Math.sin(n.phase))*3.2:Math.sin(time*2.1+n.seed)*1;
+  ctx.save(); ctx.translate(n.x,n.y);
+  softShadow(2,3,20,6.5,0.3);
+  if(down) ctx.rotate(n.dir*1.35);
+  ctx.scale(n.dir,1);
+  var legSwing=n.moving?Math.sin(n.phase)*0.6:0;
+  limb(-9,-39-bob,23,8.5,0.26-legSwing*0.5,n.shirt);
+  ctx.fillStyle=n.skin; circ(-9+Math.sin(0.26-legSwing*0.5)*23,-39-bob+Math.cos(0.26-legSwing*0.5)*23,4.5);
+  limb(-5,-18-bob*0.4,16,9.5,legSwing,n.role==="police"?"#24384e":"#4a4a55");
+  limb(5,-18-bob*0.4,16,9.5,-legSwing,n.role==="police"?"#2c445e":"#55555f");
+  ctx.fillStyle="#33302c";
+  ell(-5+Math.sin(legSwing)*16,-2.6-bob*0.4,6.8,3.5);
+  ell(5-Math.sin(legSwing)*16,-2.6-bob*0.4,6.8,3.5);
+  ctx.fillStyle=n.shirt;
+  ctx.beginPath();
+  ctx.moveTo(-11,-19-bob);
+  ctx.quadraticCurveTo(-13,-37-bob,-9,-44-bob);
+  ctx.quadraticCurveTo(0,-48-bob,9,-44-bob);
+  ctx.quadraticCurveTo(13,-37-bob,11,-19-bob);
+  ctx.quadraticCurveTo(0,-15.5-bob,-11,-19-bob);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.2)"; ell(-4.5,-40-bob,4.4,6.2,0.35);
+  if(n.role==="trader"){
+    ctx.fillStyle="rgba(255,246,226,.92)";
+    rrect(-8,-36-bob,16,17,4); ctx.fill();
+  }
+  if(n.role==="police"){
+    ctx.fillStyle="#f2c94c"; circ(6,-38-bob,3.4);
+    ctx.fillStyle="#1c2e44"; rrect(-11,-24-bob,22,5.4,2.7); ctx.fill();
+  }
+  limb(9,-40-bob,24,8.5,0.4+(n.moving?-legSwing*0.4:0),n.shirt);
+  ctx.fillStyle=n.skin; circ(9+Math.sin(0.4)*24,-40-bob+Math.cos(0.4)*24,5);
+  ctx.fillStyle=n.skin; circ(0,-55-bob,12.4);
+  ctx.fillStyle="rgba(255,255,255,.35)"; ell(-4,-61-bob,4.6,3,-0.4);
+  if(n.role==="police"){
+    ctx.fillStyle="#2c4a72";
+    ctx.beginPath(); ctx.arc(0,-57-bob,12.8,Math.PI,Math.PI*2); ctx.closePath(); ctx.fill();
+    rrect(-3,-59-bob,19,5,2.5); ctx.fill();
+    ctx.fillStyle="#f2c94c"; circ(2,-64-bob,3);
+  }else if(n.hat){
+    ctx.fillStyle=n.hat;
+    ell(0,-63-bob,16,5.4);
+    ctx.beginPath(); ctx.arc(0,-63-bob,10.5,Math.PI,Math.PI*2); ctx.closePath(); ctx.fill();
+  }else{
+    ctx.fillStyle="#4a3626";
+    ctx.beginPath(); ctx.arc(0,-56.5-bob,12.7,Math.PI*0.98,Math.PI*2.04);
+    ctx.quadraticCurveTo(0,-61-bob,-12.5,-54-bob); ctx.closePath(); ctx.fill();
+  }
+  if(down){
+    ctx.strokeStyle="#33302c"; ctx.lineWidth=2; ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(3,-57-bob); ctx.lineTo(8,-52-bob);
+    ctx.moveTo(8,-57-bob); ctx.lineTo(3,-52-bob);
+    ctx.stroke();
+  }else eye(5.2,-53.5-bob,1.9);
+  ctx.strokeStyle="#b06a4a"; ctx.lineWidth=1.8; ctx.lineCap="round";
+  ctx.beginPath(); ctx.arc(5.4,-48.8-bob,3,Math.PI*0.15,Math.PI*0.75); ctx.stroke();
+  ctx.restore();
+  if(n.hp<n.maxHp&&!down) drawHpBar(n.x,n.y-82,n.hp/n.maxHp);
+  if(!down && Math.hypot(n.x-S.px,n.y-S.py)<250 && n.role!=="ped"){
+    ctx.font="900 13.5px 'Noto Sans TC',sans-serif";
+    var tw=ctx.measureText(n.name).width+22;
+    ctx.fillStyle=n.role==="police"?"rgba(28,46,68,.88)":"rgba(38,54,44,.88)";
+    rrect(n.x-tw/2,n.y-104,tw,24,12); ctx.fill();
+    ctx.fillStyle="#fff6e2"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText(n.name,n.x,n.y-91);
+  }
+}
+function drawCar(c,time){
+  if(c.kind==="heli"){
+    ctx.save(); ctx.translate(c.x,c.y);
+    softShadow(26,44,64,24,0.3);
+    ctx.rotate(c.ang);
+    ctx.translate(0,-34);
+    /* tail */
+    ctx.fillStyle=c.dead?"#4a4a4a":c.color;
+    rrect(-104,-9,74,18,9); ctx.fill();
+    ctx.fillStyle="#2e3138"; rrect(-112,-24,14,48,6); ctx.fill();
+    var tr=Math.sin(time*46)*22;
+    ctx.strokeStyle="rgba(40,48,56,.75)"; ctx.lineWidth=5; ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(-105,-tr); ctx.lineTo(-105,tr); ctx.stroke();
+    /* body */
+    ctx.fillStyle=c.dead?"#555":"#eef2f5";
+    rrect(-46,-30,104,60,26); ctx.fill();
+    ctx.fillStyle=c.dead?"#4a4a4a":c.color;
+    rrect(-46,8,104,22,11); ctx.fill();
+    ctx.fillStyle="#bfe2f2";
+    rrect(18,-24,34,48,14); ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.55)"; rrect(24,-20,10,22,5); ctx.fill();
+    if(c.id===S.inCar){ ctx.fillStyle="#f2c094"; circ(30,0,9); }
+    /* skids */
+    ctx.strokeStyle="#3c454e"; ctx.lineWidth=5; ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(-30,-34); ctx.lineTo(42,-34);
+    ctx.moveTo(-30,34); ctx.lineTo(42,34);
+    ctx.moveTo(-14,-30); ctx.lineTo(-14,-34);
+    ctx.moveTo(26,30); ctx.lineTo(26,34);
+    ctx.stroke();
+    /* main rotor */
+    var ra=time*22;
+    ctx.strokeStyle="rgba(40,48,56,.8)"; ctx.lineWidth=7;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(ra)*108,Math.sin(ra)*108);
+    ctx.lineTo(-Math.cos(ra)*108,-Math.sin(ra)*108);
+    ctx.moveTo(Math.cos(ra+Math.PI/2)*108,Math.sin(ra+Math.PI/2)*108);
+    ctx.lineTo(-Math.cos(ra+Math.PI/2)*108,-Math.sin(ra+Math.PI/2)*108);
+    ctx.stroke();
+    ctx.fillStyle="#2e3138"; circ(0,0,10);
+    ctx.fillStyle="#f2c94c"; circ(0,0,4.4);
+    ctx.restore();
+    if(c.hp<30&&!c.dead) drawHpBar(c.x,c.y-86,c.hp/30);
+    return;
+  }
+  ctx.save(); ctx.translate(c.x,c.y); ctx.rotate(c.ang);
+  softShadow(4,16,62,26,0.34);
+  var body=c.dead?"#4a4a4a":c.color;
+  /* wheels */
+  ctx.fillStyle="#22262a";
+  [[-38,-27],[38,-27],[-38,27],[38,27]].forEach(function(w){
+    rrect(w[0]-13,w[1]-7,26,14,6); ctx.fill();
+    ctx.fillStyle="#8a939c"; circ(w[0],w[1],4.6);
+    ctx.fillStyle="#22262a";
+  });
+  /* body */
+  ctx.fillStyle=body;
+  rrect(-60,-29,120,58,17); ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.28)";
+  rrect(-60,-29,120,17,9); ctx.fill();
+  ctx.fillStyle="rgba(20,30,40,.22)";
+  rrect(-60,13,120,16,8); ctx.fill();
+  if(c.kind==="police"&&!c.dead){
+    ctx.fillStyle="#eef2f5"; rrect(-26,-29,52,58,8); ctx.fill();
+    ctx.fillStyle="#2c4a72";
+    ctx.font="900 15px 'Noto Sans TC',sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText("警",0,1);
+  }
+  if(c.kind==="truck"){
+    ctx.fillStyle="rgba(70,50,30,.85)";
+    rrect(-58,-24,52,48,7); ctx.fill();
+    ctx.strokeStyle="rgba(255,230,190,.5)"; ctx.lineWidth=2.4;
+    ctx.beginPath();
+    ctx.moveTo(-58,-8); ctx.lineTo(-6,-8);
+    ctx.moveTo(-58,8); ctx.lineTo(-6,8);
+    ctx.stroke();
+  }
+  if(c.kind==="sports"){
+    ctx.fillStyle="rgba(30,30,36,.9)";
+    rrect(-66,-30,12,60,5); ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.5)";
+    rrect(-18,-29,36,7,3.5); ctx.fill();
+  }
+  /* cabin + glass */
+  var cabX=c.kind==="truck"?18:-4;
+  ctx.fillStyle=body;
+  rrect(cabX-30,-25,58,50,14); ctx.fill();
+  ctx.fillStyle=c.dead?"#3a4148":"#bfe2f2";
+  rrect(cabX-24,-21,20,42,8); ctx.fill();
+  rrect(cabX+8,-21,16,42,8); ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.55)";
+  rrect(cabX-21,-18,7,20,3.5); ctx.fill();
+  ctx.fillStyle=body;
+  rrect(cabX-3,-25,9,50,4); ctx.fill();
+  /* driver silhouette in your car */
+  if(c.id===S.inCar){
+    ctx.fillStyle="#f2c094"; circ(cabX-8,0,9);
+    ctx.fillStyle="#7a4d26";
+    ctx.beginPath(); ctx.arc(cabX-8,0,9.2,Math.PI*0.9,Math.PI*1.9); ctx.closePath(); ctx.fill();
+  }
+  /* lights */
+  var lit=darkness()>0.15&&!c.dead;
+  if(lit){
+    var hg=ctx.createRadialGradient(66,0,4,66,0,120);
+    hg.addColorStop(0,"rgba(255,236,170,.4)");
+    hg.addColorStop(1,"rgba(255,236,170,0)");
+    ctx.fillStyle=hg;
+    ctx.beginPath();
+    ctx.moveTo(58,-20); ctx.lineTo(178,-52); ctx.lineTo(178,52); ctx.lineTo(58,20);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.fillStyle=c.dead?"#6a6a6a":"#ffe9a8";
+  ell(58,-18,6,8); ell(58,18,6,8);
+  ctx.fillStyle=c.dead?"#5a5a5a":"#e14b4b";
+  ell(-58,-18,5,7.4); ell(-58,18,5,7.4);
+  if(c.kind==="police"&&!c.dead&&(S.wanted>=2)){
+    var flash=Math.sin(time*9)>0;
+    glowHalo(0,-14,44,flash?"255,80,60":"90,140,255",0.6);
+    ctx.fillStyle=flash?"#ff5040":"#7a2a22"; rrect(-13,-19,13,11,4); ctx.fill();
+    ctx.fillStyle=flash?"#2a4a8a":"#5a8cff"; rrect(0,-19,13,11,4); ctx.fill();
+  }else if(c.kind==="police"&&!c.dead){
+    ctx.fillStyle="#c0392b"; rrect(-13,-19,13,11,4); ctx.fill();
+    ctx.fillStyle="#2c5aa8"; rrect(0,-19,13,11,4); ctx.fill();
+  }
+  if(c.dead){
+    ctx.fillStyle="rgba(40,40,40,.55)";
+    ell(-10,-8,26,15,0.4); ell(22,10,20,12,-0.3);
+    if(Math.random()<0.3)
+      particles.push({x:c.x+(Math.random()-0.5)*40,y:c.y-16,vx:0,vy:-36,t:0,life:1.1,color:"rgba(90,90,90,.7)",r:4});
+  }
+  ctx.restore();
+  if(c.hp<30&&!c.dead) drawHpBar(c.x,c.y-52,c.hp/30);
+}
+
 function render(time){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.imageSmoothingEnabled=true;
@@ -4265,6 +6646,7 @@ function render(time){
     if(Math.sin(time*2.1+ph*3)>0.82)
       sparkle(wx+16,wy-8,5,"255,255,255",0.75);
   }
+  drawPlacesGround(camX,camY,time);
   drawGroundDetail(camX,camY,time);
   /* fishing spots: widening elliptical ripples + a fish shadow */
   fishSpots.forEach(function(f){
@@ -4321,7 +6703,7 @@ function render(time){
   /* target highlight: a soft pulsing ring at the thing in reach */
   var target=S.started?currentTarget():null;
   if(target && target.obj){
-    var hs={tree:46,rock:38,shell:24,looseStone:24,mystery:32,event:36,rest:40}[target.kind]||36;
+    var hs={tree:46,rock:38,shell:24,looseStone:24,mystery:32,event:36,rest:40,trader:40,person:36,animal:42,ore:46,car:70}[target.kind]||36;
     var pulse=1+Math.sin(time*5)*0.05;
     glowHalo(target.obj.x,target.obj.y-4,hs*1.25,"255,196,64",0.2);
     ctx.strokeStyle="rgba(255,190,60,.95)"; ctx.lineWidth=3.4; ctx.lineCap="round";
@@ -4342,18 +6724,42 @@ function render(time){
   rocks.forEach(function(r){ addDrawable(r.x,r.y,function(){ drawRock(r); }); });
   shells.forEach(function(sh){ addDrawable(sh.x,sh.y,function(){ drawShell(sh,time); }); });
   looseStones.forEach(function(o){ addDrawable(o.x,o.y,function(){ drawLooseStone(o,time); }); });
-  animals.forEach(function(a){ addDrawable(a.x,a.y,function(){ drawAnimal(a,time); }); });
+  animals.forEach(function(a){ addDrawable(a.x,a.y,function(){
+    drawAnimal(a,time);
+    if(a.hp<a.maxHp&&a.state!=="dead") drawHpBar(a.x,a.y-64,a.hp/a.maxHp);
+  }); });
   S.placedBenches.forEach(function(b){ addDrawable(b.x,b.y+10,function(){ drawWorkbench(b,time); }); });
   S.placedFires.forEach(function(f){ addDrawable(f.x,f.y+10,function(){ drawCampfire(f,time); }); });
   MYSTERIES.forEach(function(m){ addDrawable(m.x,m.y,function(){ drawMystery(m,time); }); });
   if(S.event) addDrawable(S.event.x,S.event.y,function(){ drawEvent(S.event,time); });
   if(S.boatBuilt && !S.onBoat) addDrawable(S.boatX,S.boatY+12,function(){ drawBoat(S.boatX,S.boatY,1,time); });
+  BUILDINGS.forEach(function(b){
+    if(b.x+b.w/2<camX-60||b.x-b.w/2>camX+VW+60||b.y<camY-80||b.y-b.h>camY+VH+160) return;
+    drawables.push({y:b.y,fn:function(){ drawBuilding(b,time); }});
+  });
+  TOWN_TREES.forEach(function(t){ addDrawable(t.x,t.y,function(){ drawTree(t,time); }); });
+  oreNodes.forEach(function(o){ addDrawable(o.x,o.y,function(){ drawOre(o,time); }); });
+  (treasureCaches||[]).forEach(function(ch){ addDrawable(ch.x,ch.y,function(){ drawCache(ch,time); }); });
+  npcs.forEach(function(n){ addDrawable(n.x,n.y+6,function(){ drawNPC(n,time); }); });
+  cars.forEach(function(c){
+    if(c.id===S.inCar) return;
+    addDrawable(c.x,c.y+16,function(){ drawCar(c,time); });
+  });
   drawables.push({y:S.py+18,fn:function(){
     if(S.onBoat){ drawPlayer(time,-20,-12); drawBoat(S.px,S.py+14,1,time); }
+    else if(S.inCar!==null&&S.inCar!==undefined&&cars[S.inCar]) drawCar(cars[S.inCar],time);
     else drawPlayer(time);
   }});
   drawables.sort(function(a,b){ return a.y-b.y; });
   drawables.forEach(function(d){ d.fn(); });
+  tracers.forEach(function(t){
+    ctx.globalAlpha=Math.max(0,1-t.t/t.life);
+    ctx.strokeStyle="#ffe9a8"; ctx.lineWidth=3; ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(t.x1,t.y1); ctx.lineTo(t.x2,t.y2); ctx.stroke();
+    ctx.strokeStyle="rgba(255,160,60,.8)"; ctx.lineWidth=1.4;
+    ctx.beginPath(); ctx.moveTo(t.x1,t.y1); ctx.lineTo(t.x2,t.y2); ctx.stroke();
+    ctx.globalAlpha=1;
+  });
   /* clouds: soft puff clusters drifting over, shadows below */
   var cloudOff=(time*26)%1720;
   for(var cyc=Math.floor((camY-160)/940);cyc<=Math.floor((camY+VH+160)/940);cyc++)
@@ -4452,6 +6858,14 @@ function drawMinimap(){
   /* the island, in the top-left corner of the map */
   mmx.drawImage(minimapCanvas,0,0,w*ISLAND.w/WORLD.w,h*ISLAND.h/WORLD.h);
   var sx=w/WORLD.w, sy=h/WORLD.h;
+  PLACES.forEach(function(pl){
+    mmx.fillStyle="#e6d5a2";
+    mmx.beginPath(); mmx.ellipse(pl.cx*sx,pl.cy*sy,pl.rx*sx,pl.ry*sy,0,0,Math.PI*2); mmx.fill();
+    mmx.fillStyle=pl.kind==="city"?"#9aa392":"#68a84b";
+    mmx.beginPath(); mmx.ellipse(pl.cx*sx,pl.cy*sy,pl.rx*0.94*sx,pl.ry*0.94*sy,0,0,Math.PI*2); mmx.fill();
+  });
+  mmx.strokeStyle="#8a939c"; mmx.lineWidth=Math.max(1.6,BRIDGE.w*sy);
+  mmx.beginPath(); mmx.moveTo(BRIDGE.x0*sx,BRIDGE.y*sy); mmx.lineTo(BRIDGE.x1*sx,BRIDGE.y*sy); mmx.stroke();
   mmx.fillStyle="#a9743c";
   mmx.beginPath();
   mmx.ellipse(DOCK.x*sx,(DOCK.y0+DOCK.y1)/2*sy,Math.max(2,14*sx),Math.max(3,(DOCK.y1-DOCK.y0)/2*sy),0,0,Math.PI*2);
@@ -4483,6 +6897,17 @@ function drawMinimap(){
       });
       mmx.stroke();
     }
+  }
+  /* town / city silhouettes through the fog; names once discovered */
+  PLACES.forEach(function(pl){
+    mmx.strokeStyle="rgba(255,243,214,0.55)"; mmx.lineWidth=1.4;
+    mmx.beginPath(); mmx.ellipse(pl.cx*sx,pl.cy*sy,pl.rx*sx,pl.ry*sy,0,0,Math.PI*2); mmx.stroke();
+    if(S.discovered[pl.id])
+      mapDot(mmx,pl.cx*sx,pl.cy*sy,4.6,pl.kind==="city"?"#7d8aa0":"#e8b34b","rgba(60,45,15,.8)");
+  });
+  if(S.discovered.bridge||S.discovered.city||S.discovered.east){
+    mmx.strokeStyle="rgba(220,228,235,.8)"; mmx.lineWidth=1.8;
+    mmx.beginPath(); mmx.moveTo(BRIDGE.x0*sx,BRIDGE.y*sy); mmx.lineTo(BRIDGE.x1*sx,BRIDGE.y*sy); mmx.stroke();
   }
   // found mystery marks stay on the map; unfound ones stay unknown
   MYSTERIES.forEach(function(m){
@@ -4532,7 +6957,7 @@ var landOutline=[];
     n=tileAt(t.i-1,t.j); if(!n||n.level<0) landOutline.push([x,y,x,y+TILE]);
     n=tileAt(t.i+1,t.j); if(!n||n.level<0) landOutline.push([x+TILE,y,x+TILE,y+TILE]);
   });
-  $("mapSize").textContent="地圖 "+MAP_COLS+" × "+MAP_ROWS+" 格 · 陸地約 "+(maxI-minI+1)+" × "+(maxJ-minJ+1)+" 格";
+  $("mapSize").textContent="地圖 "+MAP_COLS+" × "+MAP_ROWS+" 格 · 8 個城鎮";
 })();
 /* dark-tinted copy of the fog, refreshed each time the map opens
    (the game is paused while it is open, so the fog cannot change) */
@@ -4597,7 +7022,7 @@ function resizeMapCanvas(){
   if(mapOpen) drawBigMap();
 }
 function openMap(){
-  if(!S.started || S.paused || mapOpen) return;
+  if(!S.started || S.paused || mapOpen || shopOpen || journalOpen) return;
   ensureAudio();
   mapOpen=true;
   $("mapOverlay").hidden=false;
@@ -4722,7 +7147,30 @@ function drawBigMap(time){
   /* island terrain in the top-left corner, fog over the whole
      unexplored map, coastline over the fog */
   g.drawImage(terrainCanvas,SX(0),SY(0),ISLAND.w*sc,ISLAND.h*sc);
+  PLACES.forEach(function(pl){
+    g.fillStyle="#e6d5a2";
+    g.beginPath(); g.ellipse(SX(pl.cx),SY(pl.cy),pl.rx*sc,pl.ry*sc,0,0,Math.PI*2); g.fill();
+    g.fillStyle=pl.kind==="city"?"#9aa392":"#68a84b";
+    g.beginPath(); g.ellipse(SX(pl.cx),SY(pl.cy),pl.rx*0.94*sc,pl.ry*0.94*sc,0,0,Math.PI*2); g.fill();
+    if(pl.kind==="city"){
+      g.strokeStyle="rgba(76,82,88,.85)"; g.lineWidth=Math.max(1.4,190*sc); g.lineCap="round";
+      [10400,11800,13200].forEach(function(x){
+        g.beginPath(); g.moveTo(SX(x),SY(7900)); g.lineTo(SX(x),SY(10500)); g.stroke();
+      });
+      [8300,9200,10100].forEach(function(y){
+        g.beginPath(); g.moveTo(SX(9900),SY(y)); g.lineTo(SX(13700),SY(y)); g.stroke();
+      });
+    }
+  });
+  g.strokeStyle="#8a939c"; g.lineWidth=Math.max(1.6,BRIDGE.w*sc); g.lineCap="round";
+  g.beginPath(); g.moveTo(SX(BRIDGE.x0),SY(BRIDGE.y)); g.lineTo(SX(BRIDGE.x1),SY(BRIDGE.y)); g.stroke();
   g.drawImage(mapFogCanvas,SX(0),SY(0),WORLD.w*sc,WORLD.h*sc);
+  /* silhouettes of the far shore through the fog */
+  PLACES.forEach(function(pl){
+    g.strokeStyle="rgba(255,243,214,0.5)";
+    g.lineWidth=clampN(sc*7,1.2,3);
+    g.beginPath(); g.ellipse(SX(pl.cx),SY(pl.cy),pl.rx*sc,pl.ry*sc,0,0,Math.PI*2); g.stroke();
+  });
   /* the edge of the known map */
   g.strokeStyle="rgba(255,255,255,0.38)"; g.lineWidth=2;
   g.strokeRect(SX(0),SY(0),WORLD.w*sc,WORLD.h*sc);
@@ -4772,6 +7220,30 @@ function drawBigMap(time){
     if(stroke){ g.strokeStyle=stroke; g.lineWidth=2.4;
       g.beginPath(); g.arc(px,py,size/2,0,Math.PI*2); g.stroke(); }
     return {x:px,y:py};
+  }
+  PLACES.forEach(function(pl){
+    if(!S.discovered[pl.id]) return;
+    marker(pl.cx,pl.cy,11,pl.kind==="city"?"#7d8aa0":"#e8b34b","rgba(60,45,15,.8)");
+    var lx=clampN(SX(pl.cx),44,mapW-44), ly=clampN(SY(pl.cy)-20,18,mapH-14);
+    g.font="900 14px 'Noto Sans TC',sans-serif"; g.textAlign="center"; g.textBaseline="middle";
+    var tw=g.measureText(pl.name).width+20;
+    g.fillStyle="rgba(16,38,52,.78)";
+    g.beginPath();
+    var bx3=lx-tw/2, by3=ly-13;
+    g.moveTo(bx3+12,by3); g.lineTo(bx3+tw-12,by3); g.arcTo(bx3+tw,by3,bx3+tw,by3+13,12);
+    g.lineTo(bx3+tw,by3+26); g.arcTo(bx3+tw,by3+26,bx3+tw-12,by3+26,12);
+    g.lineTo(bx3+12,by3+26); g.arcTo(bx3,by3+26,bx3,by3+13,12);
+    g.lineTo(bx3,by3); g.arcTo(bx3,by3+12,bx3+12,by3,12);
+    g.closePath(); g.fill();
+    g.fillStyle="#fff6e2"; g.fillText(pl.name,lx,ly+1);
+  });
+  if(S.discovered.bridge){
+    g.font="900 12.5px 'Noto Sans TC',sans-serif"; g.textAlign="center"; g.textBaseline="middle";
+    var blx=clampN(SX((BRIDGE.x0+BRIDGE.x1)/2),52,mapW-52);
+    var bly=clampN(SY(BRIDGE.y)-18,16,mapH-12);
+    g.fillStyle="rgba(16,38,52,.78)";
+    g.beginPath(); g.ellipse(blx,bly,44,13,0,0,Math.PI*2); g.fill();
+    g.fillStyle="#fff6e2"; g.fillText("跨海大橋",blx,bly+1);
   }
   MYSTERIES.forEach(function(m){ if(m.found) marker(m.x,m.y,9,"#57c8e8","rgba(20,60,80,.7)"); });
   S.placedBenches.forEach(function(b){ marker(b.x,b.y,10,"#8a5a33","rgba(70,40,15,.8)"); });
