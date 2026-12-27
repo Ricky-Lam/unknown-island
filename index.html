@@ -1429,6 +1429,156 @@ var PIERS=[
   { x0:16120, x1:16640, y0:4112, y1:4288 }, /* newcity west pier */
   { x0:16708, x1:16892, y0:10420, y1:10980 }/* fogisle north pier */
 ];
+
+/* ================= Continents =================
+   The world is four landmasses, like a real map: the home island
+   in the north-west, then three big continents with irregular
+   coasts, bays, fjords up to the piers, lakes and rivers. Towns
+   stand on the continents and highways join them; the strait
+   between the north and south continents and the ocean under
+   the sea bridge are sailed. Land is a signed-distance field
+   rasterised from the coastline polygons. */
+var CONTINENTS=[
+ {id:"north",name:"北陸",seed:31.7,moist:0.06,dry:0.00,mtn:0.85,label:[15200,1750],
+  towns:["port","northbay","newcity"],pts:[
+  [6100,2150],[6850,1520],[7750,1780],[8550,1180],[9550,1420],[10450,900],
+  [11500,1250],[12400,780],[13550,1120],[14500,720],[15650,1150],[16700,820],
+  [17850,1280],[18950,900],[20050,1450],[21200,1180],[22250,1750],[23100,2450],
+  [22650,3350],[23450,4250],[22800,5200],[23300,5950],[22000,6550],[20850,6150],
+  [19800,6720],[18650,6320],[17350,6650],[16850,5600],[16750,4550],[16680,4020],
+  [16080,3980],[15880,4700],[15980,5800],[15450,6550],[14450,6250],[13750,6780],
+  [13480,5600],[13520,4450],[13220,3480],[12480,3420],[12180,4300],[12280,5550],
+  [11850,6480],[10750,6180],[9750,6680],[8750,6280],[7850,6780],[6950,6350],
+  [6150,5650],[6480,4920],[7020,4780],[7080,3880],[6520,3680],[5780,3180],[5600,2520]]},
+ {id:"south",name:"南陸",seed:47.3,moist:0.02,dry:0.05,mtn:1.0,label:[11200,12650],
+  towns:["minetown","city","southport","fogisle"],pts:[
+  [3950,7650],[4750,7180],[5650,7520],[6450,7120],[6980,7600],[7120,8800],
+  [7050,10100],[7220,11080],[7920,11080],[8080,9900],[7980,8650],[8280,7480],
+  [9050,7880],[9850,7380],[10650,7720],[11350,7520],[11420,8120],[12180,8120],
+  [12260,7480],[13150,7820],[14050,7380],[14850,7880],[15450,8620],[15750,9550],
+  [16320,9720],[16280,11080],[17380,11080],[17420,9780],[18350,9620],[19450,10150],
+  [20350,10850],[20850,11850],[20050,12750],[18950,12450],[17950,13150],[16850,12780],
+  [15750,13350],[14650,12950],[13550,13450],[12450,13050],[11350,13500],[10250,13100],
+  [9250,13450],[8250,13200],[7250,13380],[6300,13050],[5350,13420],[4450,13080],
+  [3650,13350],[3150,12450],[3550,11550],[3050,10650],[3480,9750],[3080,8850],[3520,8050]]},
+ {id:"east",name:"東陸",seed:63.9,moist:0.0,dry:0.09,mtn:1.1,label:[36200,3050],
+  towns:["east"],pts:[
+  [31200,1650],[32450,1050],[33750,1500],[34950,950],[36250,1400],[37550,1050],
+  [38750,1600],[39650,2450],[39250,3450],[39950,4450],[39350,5450],[40050,6500],
+  [39450,7550],[39900,8550],[39350,9650],[39850,10750],[39150,11750],[38250,12650],
+  [37050,12250],[35950,12950],[34750,12450],[33650,13050],[32450,12550],[31150,13000],
+  [29750,12450],[28350,12850],[27150,12050],[28250,11250],[29750,11550],[31150,10950],
+  [31850,11650],[32450,10750],[31750,9850],[32620,9250],[31780,8550],[30550,7650],
+  [29650,6750],[28250,5950],[27050,4950],[28350,4050],[27650,3050],[29200,2250]]}
+];
+/* lakes and rivers carved out of the continents */
+var LAKES=[
+  {x:10050,y:3400,rx:850,ry:420},{x:20500,y:3600,rx:750,ry:450},
+  {x:13200,y:11150,rx:950,ry:480},{x:36000,y:5200,rx:1000,ry:600}
+];
+var RIVERS=[
+  [[15000,1750],[14650,2900],[14950,4200],[14450,5400],[14550,6600]],
+  [[9200,8150],[9650,9300],[9350,10500],[9750,11800],[9550,13100]],
+  [[37200,2350],[36650,3600],[37150,4750],[35800,6050],[36450,7200],
+   [35950,8500],[36550,9800],[36150,11200],[36650,12550]]
+];
+var CONT_CELL=24;
+var CONT_W=Math.ceil(WORLD.w/CONT_CELL), CONT_H=Math.ceil(WORLD.h/CONT_CELL);
+var contId=new Uint8Array(CONT_W*CONT_H);
+var contDistArr=new Float32Array(CONT_W*CONT_H);
+(function buildContinentMask(){
+  CONTINENTS.forEach(function(ct,ci){
+    var pts=ct.pts;
+    var minY=1e18,maxY=-1e18;
+    pts.forEach(function(p){ if(p[1]<minY)minY=p[1]; if(p[1]>maxY)maxY=p[1]; });
+    var j0=Math.max(0,Math.floor(minY/CONT_CELL)), j1=Math.min(CONT_H-1,Math.ceil(maxY/CONT_CELL));
+    for(var j=j0;j<=j1;j++){
+      var y=(j+0.5)*CONT_CELL, xs=[];
+      for(var k=0;k<pts.length;k++){
+        var a=pts[k], b=pts[(k+1)%pts.length];
+        if((a[1]<=y&&b[1]>y)||(b[1]<=y&&a[1]>y))
+          xs.push(a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]));
+      }
+      xs.sort(function(u,v){return u-v;});
+      for(var m=0;m+1<xs.length;m+=2){
+        var i0=Math.max(0,Math.ceil(xs[m]/CONT_CELL-0.5));
+        var i1=Math.min(CONT_W-1,Math.floor(xs[m+1]/CONT_CELL-0.5));
+        for(var i=i0;i<=i1;i++) contId[j*CONT_W+i]=ci+1;
+      }
+    }
+    ct.bbox=null; ct.canvas=null; ct.miniCanvas=null; ct.fs=12;
+  });
+  LAKES.forEach(function(lk){
+    var i0=Math.max(0,Math.floor((lk.x-lk.rx)/CONT_CELL)), i1=Math.min(CONT_W-1,Math.ceil((lk.x+lk.rx)/CONT_CELL));
+    var j0=Math.max(0,Math.floor((lk.y-lk.ry)/CONT_CELL)), j1=Math.min(CONT_H-1,Math.ceil((lk.y+lk.ry)/CONT_CELL));
+    for(var j=j0;j<=j1;j++) for(var i=i0;i<=i1;i++){
+      var dx=((i+0.5)*CONT_CELL-lk.x)/lk.rx, dy=((j+0.5)*CONT_CELL-lk.y)/lk.ry;
+      if(dx*dx+dy*dy<1) contId[j*CONT_W+i]=0;
+    }
+  });
+  RIVERS.forEach(function(river){
+    for(var k=0;k+1<river.length;k++){
+      var a=river[k], b=river[k+1], pad=80;
+      var i0=Math.max(0,Math.floor((Math.min(a[0],b[0])-pad)/CONT_CELL));
+      var i1=Math.min(CONT_W-1,Math.ceil((Math.max(a[0],b[0])+pad)/CONT_CELL));
+      var j0=Math.max(0,Math.floor((Math.min(a[1],b[1])-pad)/CONT_CELL));
+      var j1=Math.min(CONT_H-1,Math.ceil((Math.max(a[1],b[1])+pad)/CONT_CELL));
+      for(var j=j0;j<=j1;j++) for(var i=i0;i<=i1;i++){
+        var x=(i+0.5)*CONT_CELL, y=(j+0.5)*CONT_CELL;
+        var dx=b[0]-a[0], dy=b[1]-a[1], L2=dx*dx+dy*dy;
+        var t=L2?clampN(((x-a[0])*dx+(y-a[1])*dy)/L2,0,1):0;
+        if(Math.hypot(x-(a[0]+dx*t),y-(a[1]+dy*t))<58) contId[j*CONT_W+i]=0;
+      }
+    }
+  });
+  /* signed distance to the coast, chamfer transform both ways */
+  var INF=1e9, toWater=new Float32Array(CONT_W*CONT_H), toLand=new Float32Array(CONT_W*CONT_H);
+  for(var n=0;n<CONT_W*CONT_H;n++){
+    toWater[n]=contId[n]?INF:0;
+    toLand[n]=contId[n]?0:INF;
+  }
+  function chamfer(d){
+    var i,j,idx,v;
+    for(j=0;j<CONT_H;j++) for(i=0;i<CONT_W;i++){
+      idx=j*CONT_W+i; v=d[idx];
+      if(i>0) v=Math.min(v,d[idx-1]+1);
+      if(j>0) v=Math.min(v,d[idx-CONT_W]+1);
+      if(i>0&&j>0) v=Math.min(v,d[idx-CONT_W-1]+1.4142);
+      if(i<CONT_W-1&&j>0) v=Math.min(v,d[idx-CONT_W+1]+1.4142);
+      d[idx]=v;
+    }
+    for(j=CONT_H-1;j>=0;j--) for(i=CONT_W-1;i>=0;i--){
+      idx=j*CONT_W+i; v=d[idx];
+      if(i<CONT_W-1) v=Math.min(v,d[idx+1]+1);
+      if(j<CONT_H-1) v=Math.min(v,d[idx+CONT_W]+1);
+      if(i<CONT_W-1&&j<CONT_H-1) v=Math.min(v,d[idx+CONT_W+1]+1.4142);
+      if(i>0&&j<CONT_H-1) v=Math.min(v,d[idx+CONT_W-1]+1.4142);
+      d[idx]=v;
+    }
+  }
+  chamfer(toWater); chamfer(toLand);
+  for(var n2=0;n2<CONT_W*CONT_H;n2++)
+    contDistArr[n2]=(toWater[n2]-toLand[n2])*CONT_CELL;
+})();
+/* signed distance to the nearest continent coast: + inland, - sea */
+function continentDist(x,y){
+  var fx=x/CONT_CELL-0.5, fy=y/CONT_CELL-0.5;
+  if(fx<-1||fy<-1||fx>CONT_W||fy>CONT_H) return -9999;
+  var i0=clampN(Math.floor(fx),0,CONT_W-1), j0=clampN(Math.floor(fy),0,CONT_H-1);
+  var i1=Math.min(CONT_W-1,i0+1), j1=Math.min(CONT_H-1,j0+1);
+  var tx=clampN(fx-i0,0,1), ty=clampN(fy-j0,0,1);
+  var a=contDistArr[j0*CONT_W+i0], b=contDistArr[j0*CONT_W+i1];
+  var c=contDistArr[j1*CONT_W+i0], d=contDistArr[j1*CONT_W+i1];
+  return a+(b-a)*tx+(c-a)*ty+(a-b-c+d)*tx*ty;
+}
+function continentAt(x,y){
+  if(continentDist(x,y)<=0) return null;
+  var i=clampN(Math.floor(x/CONT_CELL),0,CONT_W-1);
+  var j=clampN(Math.floor(y/CONT_CELL),0,CONT_H-1);
+  var id=contId[j*CONT_W+i];
+  return id?CONTINENTS[id-1]:null;
+}
+
 /* Every place is a real island, generated like the home island:
    an irregular coastline (angular harmonics + headland lobes, each
    island rotated a little differently), a height field with hills
@@ -1469,9 +1619,10 @@ PLACES.forEach(function(pl){
   pl.coast=new Float32Array(COAST_N);
   for(var k=0;k<COAST_N;k++){
     var th=k/COAST_N*Math.PI*2;
-    var n=0.42*Math.sin(th*2+pl.phases[0])+0.30*Math.sin(th*3+pl.phases[1])
-         +0.18*Math.sin(th*5+pl.phases[2])+0.10*Math.sin(th*8+pl.phases[3]);
-    var r=1.06+0.30*(0.5+0.5*n);
+    var n=0.40*Math.sin(th*2+pl.phases[0])+0.28*Math.sin(th*3+pl.phases[1])
+         +0.17*Math.sin(th*5+pl.phases[2])+0.10*Math.sin(th*8+pl.phases[3])
+         +0.06*Math.sin(th*13+pl.phases[0]*2.7)+0.035*Math.sin(th*21+pl.phases[1]*3.1);
+    var r=1.03+0.35*(0.5+0.5*n);
     pl.headlands.forEach(function(hd){
       var d=angDiff(th,hd.ang);
       r+=hd.amp*Math.exp(-(d*d)/(2*hd.wid*hd.wid));
@@ -1561,7 +1712,14 @@ var ROADS=[
   [9820,8300,13780,8300,196,"asphalt"],[9760,9200,32720,9200,216,"asphalt"],
   [9820,10100,13780,10100,196,"asphalt"],
   [32660,9200,35440,9200,176,"asphalt"],[34000,8360,34000,10080,150,"dirt"],
-  [33140,9200,33140,9920,118,"dirt"],[34860,8520,34860,9200,118,"dirt"]
+  [33140,9200,33140,9920,118,"dirt"],[34860,8520,34860,9200,118,"dirt"],
+  /* highways across the continents, town to town */
+  [9620,4300,11200,4300,150,"dirt"],[11200,2600,11200,4300,150,"dirt"],
+  [11200,2600,18200,2600,160,"asphalt"],[18200,2600,18200,3160,160,"asphalt"],
+  [5600,9400,5600,11800,150,"dirt"],[5600,11800,16800,11800,170,"asphalt"],
+  [10400,10620,10400,11800,170,"asphalt"],
+  [34000,3000,34000,8360,160,"asphalt"],[34000,10080,34000,12200,160,"asphalt"],
+  [34000,4200,38500,4200,150,"dirt"],[34000,11800,38000,11800,150,"dirt"]
 ];
 function roadAt(x,y){
   for(var i=0;i<ROADS.length;i++){
@@ -2373,6 +2531,7 @@ function segDist(px,py,x0,y0,x1,y1){
       var c=coastPoint(pl,theta,qc/R);
       var margin=ru*Math.max(pl.rx,pl.ry)+150;
       if(c[0]<margin||c[1]<margin||c[0]>WORLD.w-margin||c[1]>WORLD.h-margin) continue;
+      if(continentDist(c[0],c[1])>-320) continue;
       if(segDist(c[0],c[1],BRIDGE.x0,BRIDGE.y,BRIDGE.x1,BRIDGE.y)<480) continue;
       PIERS.forEach(function(pr){
         if(Math.hypot(c[0]-(pr.x0+pr.x1)/2,c[1]-(pr.y0+pr.y1)/2)<460) bad=true;
@@ -2569,6 +2728,15 @@ function sampleNoise(tex,x,y){
         x=x0+(px+0.5)*FS; i=py*w+px;
         var s=sArr[i], o=i*4;
         if(s>1.22){ data[o+3]=0; continue; }
+        /* on a continent the town island melts into the mainland:
+           no beach ring or island edge drawn across the interior */
+        var contFade=1;
+        if(s>0.72){
+          var cdB=continentDist(x,y);
+          if(s>1&&cdB>40){ data[o+3]=0; continue; }
+          contFade=1-sstep(0.78,0.93,s)*sstep(40,280,cdB);
+          if(contFade<=0.01){ data[o+3]=0; continue; }
+        }
         var e=elev[i], q=qArr[i];
         var grain=sampleNoise(NOISE_B,x*0.22+offB,y*0.22+offB*0.4);
         var dhx=elev[py*w+(px+1<w?px+1:px)]-elev[py*w+(px>0?px-1:px)];
@@ -2658,7 +2826,7 @@ function sampleNoise(tex,x,y){
         data[o]=r<0?0:r>255?255:r;
         data[o+1]=gg<0?0:gg>255?255:gg;
         data[o+2]=b<0?0:b>255?255:b;
-        data[o+3]=alpha;
+        data[o+3]=Math.round(alpha*contFade);
       }
     }
     g.putImageData(img,0,0);
@@ -2670,6 +2838,203 @@ function sampleNoise(tex,x,y){
     if("imageSmoothingQuality" in mg2) mg2.imageSmoothingQuality="high";
     mg2.drawImage(canvas,0,0,mini.width,mini.height);
     pl.miniCanvas=mini;
+  });
+})();
+
+
+/* ---- continent terrain bake: elevation from distance inland,
+   ridged mountain spines, moisture biomes, beaches, shallows,
+   lakes and rivers — the same palette as the town islands ---- */
+(function bakeContinentTerrain(){
+  var FS=12;
+  CONTINENTS.forEach(function(ct){
+    var x0=1e18,y0=1e18,x1=-1e18,y1=-1e18;
+    ct.pts.forEach(function(pt){
+      if(pt[0]<x0)x0=pt[0]; if(pt[0]>x1)x1=pt[0];
+      if(pt[1]<y0)y0=pt[1]; if(pt[1]>y1)y1=pt[1];
+    });
+    x0=Math.max(0,Math.floor(x0-420)); y0=Math.max(0,Math.floor(y0-420));
+    x1=Math.min(WORLD.w,Math.ceil(x1+420)); y1=Math.min(WORLD.h,Math.ceil(y1+420));
+    ct.bbox={x0:x0,y0:y0,x1:x1,y1:y1}; ct.fs=FS;
+    var w=Math.ceil((x1-x0)/FS), h=Math.ceil((y1-y0)/FS);
+    var elev=new Float32Array(w*h), distA=new Float32Array(w*h);
+    var offA=ct.seed*37.7, offB=ct.seed*91.3, offM=ct.seed*53.1, offT=ct.seed*17.9;
+    var towns=PLACES.filter(function(pl){ return ct.towns.indexOf(pl.id)>=0; });
+    var px,py,x,y,i;
+    for(py=0;py<h;py++){
+      y=y0+(py+0.5)*FS;
+      for(px=0;px<w;px++){
+        x=x0+(px+0.5)*FS; i=py*w+px;
+        var d=continentDist(x,y);
+        distA[i]=d;
+        if(d<-420){ elev[i]=-1; continue; }
+        var hillN=sampleNoise(NOISE_A,x*0.045+offA,y*0.045+offA*0.7);
+        var ridgeN=sampleNoise(NOISE_B,x*0.052+offB,y*0.052+offB*0.6);
+        ridgeN=0.5+(ridgeN-0.5)*1.9; if(ridgeN<0)ridgeN=0; else if(ridgeN>1)ridgeN=1;
+        var ridge=1-Math.abs(2*ridgeN-1);
+        var inland=sstep(160,1400,d);
+        var e=sstep(-30,1500,d)*0.46
+             +(hillN-0.5)*0.62*inland
+             +Math.pow(sstep(0.70,0.96,ridge),2)*0.95*ct.mtn*sstep(450,1700,d);
+        /* keep the ground gentle around the towns */
+        for(var ti=0;ti<towns.length;ti++){
+          var tdx=x-towns[ti].cx, tdy=y-towns[ti].cy, td2=tdx*tdx+tdy*tdy;
+          if(td2<4200000){
+            var flat=1-sstep(900,2050,Math.sqrt(td2));
+            e=e+(0.34-e)*flat*0.8;
+          }
+        }
+        elev[i]=e;
+      }
+    }
+    var canvas=document.createElement("canvas");
+    canvas.width=w; canvas.height=h;
+    var g=canvas.getContext("2d");
+    var img=g.createImageData(w,h), data=img.data;
+    for(py=0;py<h;py++){
+      y=y0+(py+0.5)*FS;
+      for(px=0;px<w;px++){
+        x=x0+(px+0.5)*FS; i=py*w+px;
+        var d2=distA[i], o=i*4;
+        if(d2<-380){ data[o+3]=0; continue; }
+        var e2=elev[i];
+        var grain=sampleNoise(NOISE_B,x*0.22+offB,y*0.22+offB*0.4);
+        var dhx=elev[py*w+(px+1<w?px+1:px)]-elev[py*w+(px>0?px-1:px)];
+        var dhy=elev[(py+1<h?py+1:py)*w+px]-elev[(py>0?py-1:py)*w+px];
+        var shade=1+(-dhx*3.4-dhy*2.6);
+        if(shade<0.58)shade=0.58; else if(shade>1.28)shade=1.28;
+        var r,gg,b,alpha=255,t;
+        if(d2<0){
+          var depth=-d2;
+          t=sstep(0,90,depth);
+          r=132+(64-132)*t; gg=212+(160-212)*t; b=208+(196-208)*t;
+          t=sstep(90,300,depth);
+          r+=(30-r)*t; gg+=(108-gg)*t; b+=(164-b)*t;
+          var wv=0.95+grain*0.10;
+          r*=wv; gg*=wv; b*=0.98+grain*0.04;
+          alpha=Math.round(255*(1-sstep(270,380,depth)));
+        }else{
+          var moist=0.5+(sampleNoise(NOISE_B,x*0.04+offM,y*0.04+offM*0.8)-0.5)*1.9+ct.moist;
+          var temp=0.5+(sampleNoise(NOISE_A,x*0.034+offT,y*0.034)-0.5)*1.8+ct.dry;
+          t=sstep(0.36,0.52,moist);
+          r=148+(74-148)*t; gg=156+(156-156)*t; b=70+(62-70)*t;
+          t=sstep(0.52,0.66,moist);
+          r+=(38-r)*t; gg+=(118-gg)*t; b+=(52-b)*t;
+          t=sstep(0.55,0.42,moist)*sstep(0.42,0.30,moist)*0.5;
+          r+=(104-r)*t; gg+=(186-gg)*t; b+=(76-b)*t;
+          t=sstep(0.56,0.70,moist)*0.7;
+          r+=(30-r)*t; gg+=(98-gg)*t; b+=(42-b)*t;
+          if(temp>0.58){
+            t=Math.min(0.62,(temp-0.58)*1.15);
+            r+=(172-r)*t; gg+=(168-gg)*t; b+=(94-b)*t;
+          }
+          if(e2<0.16&&moist>0.60){ r+=(66-r)*0.45; gg+=(116-gg)*0.45; b+=(62-b)*0.45; }
+          t=sstep(0.045,0.13,e2);
+          r=226+(r-226)*t; gg=210+(gg-210)*t; b=158+(b-158)*t;
+          t=sstep(0.40,0.60,e2)*0.55;
+          r+=(92-r)*t; gg+=(148-gg)*t; b+=(70-b)*t;
+          t=sstep(0.62,0.82,e2);
+          var rockR=132+(92-132)*grain, rockG=136+(96-136)*grain, rockB=142+(104-142)*grain;
+          r+=(rockR-r)*t; gg+=(rockG-gg)*t; b+=(rockB-b)*t;
+          t=sstep(1.02,1.20,e2);
+          if(t>0){
+            var snowR=244+(190-244)*grain*0.7, snowG=249+(212-249)*grain*0.7, snowB=249+(224-249)*grain*0.7;
+            r+=(snowR-r)*t; gg+=(snowG-gg)*t; b+=(snowB-b)*t;
+          }
+          if(e2<0.42&&temp>0.56){
+            t=sstep(0.56,0.72,temp)*sstep(0.42,0.30,e2)*0.45;
+            r+=(124-r)*t; gg+=(88-gg)*t; b+=(54-b)*t;
+          }
+          var sandF=sstep(190,40,d2)*(1-sstep(0.35,0.62,e2)*0.78);
+          if(sandF>0.01){
+            t=sstep(90,0,d2);
+            r+=((240+(224-240)*t)-r)*sandF;
+            gg+=((218+(198-218)*t)-gg)*sandF;
+            b+=((166+(146-166)*t)-b)*sandF;
+          }
+          var lv=0.86+grain*0.26;
+          r*=lv; gg*=lv; b*=lv;
+        }
+        r*=shade; gg*=shade; b=b*(2-shade)*0.5+b*shade*0.5;
+        if(d2>-34&&d2<34){
+          var foamBand=1-Math.abs(d2)/34;
+          var lace=0.45+0.55*Math.sin(d2*1.7+grain*18);
+          t=foamBand*(lace>0?lace:0)*0.8;
+          if(t>0.8)t=0.8;
+          r+=(250-r)*t; gg+=(252-gg)*t; b+=(250-b)*t;
+          if(alpha<200) alpha=200;
+        }
+        data[o]=r<0?0:r>255?255:r;
+        data[o+1]=gg<0?0:gg>255?255:gg;
+        data[o+2]=b<0?0:b>255?255:b;
+        data[o+3]=alpha;
+      }
+    }
+    g.putImageData(img,0,0);
+    ct.canvas=canvas;
+    var mini=document.createElement("canvas");
+    mini.width=256; mini.height=Math.max(8,Math.round(256*h/w));
+    var mg2=mini.getContext("2d");
+    mg2.imageSmoothingEnabled=true;
+    if("imageSmoothingQuality" in mg2) mg2.imageSmoothingQuality="high";
+    mg2.drawImage(canvas,0,0,mini.width,mini.height);
+    ct.miniCanvas=mini;
+  });
+})();
+
+/* ---- wilderness on the continents: forests, caches, ore ---- */
+(function scatterContinents(){
+  var rng=mulberry(24681357);
+  var treeGrid={};
+  TOWN_TREES.forEach(function(t){
+    treeGrid[Math.floor(t.x/240)+","+Math.floor(t.y/240)]=1;
+  });
+  var oreKinds=["copperOre","ironOre","silverOre","ironOre","goldOre","gem"];
+  CONTINENTS.forEach(function(ct,ci){
+    var bb=ct.bbox;
+    function wildPoint(minDist){
+      for(var tries=0;tries<90;tries++){
+        var x=bb.x0+rng()*(bb.x1-bb.x0), y=bb.y0+rng()*(bb.y1-bb.y0);
+        if(continentDist(x,y)<minDist) continue;
+        if(roadAt(x,y)||buildingBlocked(x,y)) continue;
+        var nearTown=false;
+        PLACES.forEach(function(pl){
+          if(Math.hypot(pl.cx-x,pl.cy-y)<1500) nearTown=true;
+        });
+        if(nearTown) continue;
+        return {x:x,y:y};
+      }
+      return null;
+    }
+    var want=ci===2?150:175, placed=0;
+    for(var tries2=0;tries2<want*14&&placed<want;tries2++){
+      var p=wildPoint(230);
+      if(!p) continue;
+      var key=Math.floor(p.x/240)+","+Math.floor(p.y/240);
+      if(treeGrid[key]) continue;
+      treeGrid[key]=1;
+      var d=continentDist(p.x,p.y);
+      var kind;
+      if(d<460&&rng()<0.5&&ci>0) kind="palm";
+      else if(sampleNoise(NOISE_B,p.x*0.04+ct.seed*53.1,p.y*0.04)>0.56||rng()<0.3) kind="pine";
+      else kind="oak";
+      TOWN_TREES.push({x:p.x,y:p.y,kind:kind,s:0.85+rng()*0.45,
+        hp:0,maxHp:0,state:"alive",timer:0,shake:0,seed:rng()*10});
+      placed++;
+    }
+    for(var c=0;c<6;c++){
+      var cp=wildPoint(520);
+      if(!cp) continue;
+      var bad=false;
+      CACHE_DEFS.forEach(function(ch){ if(Math.hypot(ch.x-cp.x,ch.y-cp.y)<1100) bad=true; });
+      if(bad) continue;
+      CACHE_DEFS.push({x:cp.x,y:cp.y,place:ct.id,tier:c<3?2:3});
+    }
+    for(var k=0;k<5;k++){
+      var op=wildPoint(820);
+      if(!op) continue;
+      ORE_DEFS.push({kind:oreKinds[(ci*2+k)%oreKinds.length],x:op.x,y:op.y});
+    }
   });
 })();
 
@@ -3898,7 +4263,7 @@ var MILESTONES=[
   {id:"level40",name:"升到 Lv.40",stat:"level",target:40,reward:30000}
 ];
 function milestoneValue(m){
-  if(m.stat==="places") return Object.keys(S.discovered).filter(function(k){return k!=="bridge";}).length;
+  if(m.stat==="places") return Object.keys(S.discovered).filter(function(k){return k!=="bridge"&&k.indexOf("land_")!==0;}).length;
   if(m.stat==="level") return S.level;
   return (S.stats2&&S.stats2[m.stat])||0;
 }
@@ -3927,7 +4292,7 @@ function dailyIncome(){
 /* overall completion: the whole 60-hour journey in one number */
 function completionPct(){
   if(!S) return 0;
-  var places=Object.keys(S.discovered||{}).filter(function(k){return k!=="bridge";}).length;
+  var places=Object.keys(S.discovered||{}).filter(function(k){return k!=="bridge"&&k.indexOf("land_")!==0;}).length;
   var pct=places/8*12;
   if(S.discovered&&S.discovered.bridge) pct+=1;
   var miles=MILESTONES.filter(function(m){return S.milestones&&S.milestones[m.id];}).length;
@@ -5010,13 +5375,15 @@ function zoneName(){
   if(onBridge(S.px,S.py)) return "跨海大橋";
   var pl=placeAt(S.px,S.py);
   if(pl) return pl.name;
+  var ct=continentAt(S.px,S.py);
+  if(ct) return ct.name;
   return (S.px<-160||S.py<-160||S.px>ISLAND.w+160||S.py>ISLAND.h+160) ? "未知海域" : "未知小島";
 }
 function walkable(x,y){
   if(buildingBlocked(x,y)) return false;
   if(Math.abs(x-DOCK.x)<DOCK.w/2 && y>DOCK.y0-14 && y<DOCK.y1) return true;
   if(onBridge(x,y) || onPier(x,y)) return true;
-  if(placeAt(x,y)) return true;
+  if(placeAt(x,y) || continentAt(x,y) || roadAt(x,y)) return true;
   var t=tileAtPx(x,y);
   return !!t && t.level>=0;
 }
@@ -5027,13 +5394,13 @@ function canSail(x,y){
     var px=x+pts[i][0], py=y+pts[i][1];
     var t=tileAtPx(px,py);
     if(t && t.level>=1) return false;
-    if(placeAt(px,py) || onBridge(px,py) || onPier(px,py)) return false;
+    if(placeAt(px,py) || continentAt(px,py) || onBridge(px,py) || onPier(px,py)) return false;
   }
   return true;
 }
 function canStep(x,y){
   if(!walkable(x,y)) return false;
-  if(placeAt(x,y)||onBridge(x,y)||onPier(x,y)||placeAt(S.px,S.py)||onBridge(S.px,S.py)) return true;
+  if(placeAt(x,y)||continentAt(x,y)||roadAt(x,y)||onBridge(x,y)||onPier(x,y)||placeAt(S.px,S.py)||continentAt(S.px,S.py)||onBridge(S.px,S.py)) return true;
   var from=tileAtPx(S.px,S.py), to=tileAtPx(x,y);
   if(from && to && from.level>=0 && to.level>=0 && Math.abs(to.level-from.level)>2) return false;
   return true;
@@ -5044,7 +5411,7 @@ function canDrive(x,y,ang){
   for(var i=0;i<pts.length;i++){
     var px=x+pts[i][0]*ca-pts[i][1]*sa, py=y+pts[i][0]*sa+pts[i][1]*ca;
     if(buildingBlocked(px,py)) return false;
-    if(!(placeAt(px,py)||onBridge(px,py))) {
+    if(!(placeAt(px,py)||continentAt(px,py)||roadAt(px,py)||onBridge(px,py))) {
       var t=tileAtPx(px,py);
       if(!t || t.level<0) return false;
     }
@@ -5142,11 +5509,20 @@ function updateTownLife(dt){
   if(S.milestoneT<=0){ S.milestoneT=1.2; checkMilestones(); refreshCompletion(); }
   /* discovered places */
   var pl=placeAt(S.px,S.py);
+  var foundPlace=false;
   if(pl && !S.discovered[pl.id]){
-    S.discovered[pl.id]=true;
+    S.discovered[pl.id]=true; foundPlace=true;
     revealFog(pl.cx,pl.cy,900);
     toast("發現<b>"+pl.name+"</b>",3600);
     gainXP(50); sfx("level");
+  }
+  var ctNow=continentAt(S.px,S.py);
+  if(ctNow && !S.discovered["land_"+ctNow.id]){
+    S.discovered["land_"+ctNow.id]=true;
+    if(!foundPlace){
+      toast("踏上<b>"+ctNow.name+"</b>",3600);
+      gainXP(30); sfx("level");
+    }
   }
   if(onBridge(S.px,S.py) && !S.discovered.bridge){
     S.discovered.bridge=true;
@@ -6714,6 +7090,38 @@ function placePath(pl,scale){
     ctx.closePath();
   });
 }
+function drawContinentsGround(camX,camY,time){
+  CONTINENTS.forEach(function(ct){
+    var bb=ct.bbox;
+    if(!bb||bb.x1<camX||bb.x0>camX+VW||bb.y1<camY||bb.y0>camY+VH) return;
+    var ix0=Math.max(bb.x0,camX-4), iy0=Math.max(bb.y0,camY-4);
+    var ix1=Math.min(bb.x1,camX+VW+4), iy1=Math.min(bb.y1,camY+VH+4);
+    if(ix1>ix0&&iy1>iy0)
+      ctx.drawImage(ct.canvas,
+        (ix0-bb.x0)/ct.fs,(iy0-bb.y0)/ct.fs,(ix1-ix0)/ct.fs,(iy1-iy0)/ct.fs,
+        ix0,iy0,ix1-ix0,iy1-iy0);
+    /* animated foam along the continent coastline */
+    ctx.lineCap="round"; ctx.lineJoin="round";
+    for(var pass=0;pass<2;pass++){
+      ctx.strokeStyle=pass===0
+        ? "rgba(248,253,252,"+(0.34+Math.sin(time*1.6+ct.seed)*0.13)+")"
+        : "rgba(248,253,252,.16)";
+      ctx.lineWidth=pass===0?3.2:6;
+      ctx.setLineDash(pass===0?[30,38]:[52,64]);
+      ctx.lineDashOffset=pass===0?-time*26:time*17;
+      ctx.beginPath();
+      var pts=ct.pts;
+      for(var k=0;k<pts.length;k++){
+        var a=pts[k], b=pts[(k+1)%pts.length];
+        if(Math.max(a[0],b[0])<camX-80||Math.min(a[0],b[0])>camX+VW+80||
+           Math.max(a[1],b[1])<camY-80||Math.min(a[1],b[1])>camY+VH+80) continue;
+        ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]);
+      }
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  });
+}
 function drawPlacesGround(camX,camY,time){
   PLACES.forEach(function(pl){
     var bb=pl.bbox;
@@ -6727,13 +7135,23 @@ function drawPlacesGround(camX,camY,time){
         ix0,iy0,ix1-ix0,iy1-iy0);
     /* animated foam curling along the real shoreline */
     ctx.lineCap="round"; ctx.lineJoin="round";
-    ctx.strokeStyle="rgba(248,253,252,"+(0.34+Math.sin(time*1.6+pl.seed)*0.13)+")";
-    ctx.lineWidth=3.2;
-    ctx.setLineDash([30,38]); ctx.lineDashOffset=-time*26;
-    placePath(pl,1.0); ctx.stroke();
-    ctx.strokeStyle="rgba(248,253,252,.16)"; ctx.lineWidth=6;
-    ctx.setLineDash([52,64]); ctx.lineDashOffset=time*17;
-    placePath(pl,1.012); ctx.stroke();
+    for(var fpass=0;fpass<2;fpass++){
+      ctx.strokeStyle=fpass===0
+        ? "rgba(248,253,252,"+(0.34+Math.sin(time*1.6+pl.seed)*0.13)+")"
+        : "rgba(248,253,252,.16)";
+      ctx.lineWidth=fpass===0?3.2:6;
+      ctx.setLineDash(fpass===0?[30,38]:[52,64]);
+      ctx.lineDashOffset=fpass===0?-time*26:time*17;
+      ctx.beginPath();
+      (pl.coastPts||[]).forEach(function(ring){
+        for(var fk=0;fk<ring.length;fk++){
+          var fa=ring[fk], fb=ring[(fk+1)%ring.length];
+          if(continentDist((fa[0]+fb[0])/2,(fa[1]+fb[1])/2)>170) continue;
+          ctx.moveTo(fa[0],fa[1]); ctx.lineTo(fb[0],fb[1]);
+        }
+      });
+      ctx.stroke();
+    }
     ctx.setLineDash([]);
     /* irregular town green / plaza at the heart of the island */
     var blobR=pl.kind==="city"?300:320;
@@ -6760,7 +7178,31 @@ function drawPlacesGround(camX,camY,time){
       var cand=PLACES[pi];
       if(cand.bbox&&hx>cand.bbox.x0&&hx<cand.bbox.x1&&hy>cand.bbox.y0&&hy<cand.bbox.y1){ pl=cand; break; }
     }
-    if(!pl) continue;
+    if(!pl){
+      var cd=continentDist(hx,hy);
+      if(cd<130||roadAt(hx,hy)||buildingBlocked(hx,hy)) continue;
+      var ch1=hash2(gx,gy,891), ch2=hash2(gx,gy,893);
+      if(cd<300){ /* continent beach */
+        for(var ck=0;ck<7;ck++)
+          grains.push([hx+(hash2(gx*7+ck,gy,897)-0.5)*46,hy+(hash2(gx,gy*7+ck,899)-0.5)*40]);
+        if(ch1>0.62) pebbles.push([hx+10-ch2*20,hy+6-ch1*12,5+ch2*6]);
+        continue;
+      }
+      for(var cb=0;cb<6;cb++){
+        blades[cb%3].push([
+          hx+(hash2(gx*13+cb,gy*7,901)-0.5)*46,
+          hy+(hash2(gx*7,gy*13+cb,903)-0.5)*40,
+          (hash2(cb,gx+gy,905)-0.5)*6,6.5+hash2(cb,gy,907)*6]);
+      }
+      if(ch1>0.74){
+        var cci=Math.floor(ch2*3)%3;
+        for(var cf=0;cf<3;cf++){
+          petals[cci].push([hx-12+cf*13+ch2*6,hy-6+((cf*7)%11)]);
+          centres.push([hx-12+cf*13+ch2*6,hy-6+((cf*7)%11)]);
+        }
+      }
+      continue;
+    }
     var d=placeDist(pl,hx,hy);
     if(d>0.985||d<0.02) continue;
     if(roadAt(hx,hy)||buildingBlocked(hx,hy)) continue;
@@ -7466,6 +7908,7 @@ function render(time){
     if(Math.sin(time*2.1+ph*3)>0.82)
       sparkle(wx+16,wy-8,5,"255,255,255",0.75);
   }
+  drawContinentsGround(camX,camY,time);
   drawPlacesGround(camX,camY,time);
   drawGroundDetail(camX,camY,time);
   /* fishing spots: widening elliptical ripples + a fish shadow */
@@ -7678,6 +8121,11 @@ function drawMinimap(){
   /* the island, in the top-left corner of the map */
   mmx.drawImage(minimapCanvas,0,0,w*ISLAND.w/WORLD.w,h*ISLAND.h/WORLD.h);
   var sx=w/WORLD.w, sy=h/WORLD.h;
+  CONTINENTS.forEach(function(ct){
+    if(!ct.miniCanvas||!ct.bbox) return;
+    mmx.drawImage(ct.miniCanvas,ct.bbox.x0*sx,ct.bbox.y0*sy,
+      (ct.bbox.x1-ct.bbox.x0)*sx,(ct.bbox.y1-ct.bbox.y0)*sy);
+  });
   PLACES.forEach(function(pl){
     if(!pl.miniCanvas||!pl.bbox) return;
     mmx.drawImage(pl.miniCanvas,pl.bbox.x0*sx,pl.bbox.y0*sy,
@@ -7717,15 +8165,24 @@ function drawMinimap(){
       mmx.stroke();
     }
   }
-  /* town / city silhouettes through the fog; names once discovered */
+  /* continent + town silhouettes through the fog */
+  CONTINENTS.forEach(function(ct){
+    mmx.strokeStyle="rgba(255,243,214,0.55)"; mmx.lineWidth=1.4;
+    mmx.beginPath();
+    ct.pts.forEach(function(p,i){
+      if(i===0) mmx.moveTo(p[0]*sx,p[1]*sy); else mmx.lineTo(p[0]*sx,p[1]*sy);
+    });
+    mmx.closePath(); mmx.stroke();
+  });
   PLACES.forEach(function(pl){
     mmx.strokeStyle="rgba(255,243,214,0.55)"; mmx.lineWidth=1.4;
     mmx.beginPath();
     (pl.coastPts||[]).forEach(function(ring){
-      ring.forEach(function(p,i){
-        if(i===0) mmx.moveTo(p[0]*sx,p[1]*sy); else mmx.lineTo(p[0]*sx,p[1]*sy);
-      });
-      mmx.closePath();
+      for(var k=0;k<ring.length;k++){
+        var a=ring[k], b=ring[(k+1)%ring.length];
+        if(continentDist((a[0]+b[0])/2,(a[1]+b[1])/2)>170) continue;
+        mmx.moveTo(a[0]*sx,a[1]*sy); mmx.lineTo(b[0]*sx,b[1]*sy);
+      }
     });
     mmx.stroke();
     if(S.discovered[pl.id])
@@ -7783,7 +8240,7 @@ var landOutline=[];
     n=tileAt(t.i-1,t.j); if(!n||n.level<0) landOutline.push([x,y,x,y+TILE]);
     n=tileAt(t.i+1,t.j); if(!n||n.level<0) landOutline.push([x+TILE,y,x+TILE,y+TILE]);
   });
-  $("mapSize").textContent="地圖 "+MAP_COLS+" × "+MAP_ROWS+" 格 · 8 個城鎮";
+  $("mapSize").textContent="地圖 "+MAP_COLS+" × "+MAP_ROWS+" 格 · 4 塊陸地 · 8 個城鎮";
 })();
 /* dark-tinted copy of the fog, refreshed each time the map opens
    (the game is paused while it is open, so the fog cannot change) */
@@ -7973,6 +8430,11 @@ function drawBigMap(time){
   /* island terrain in the top-left corner, fog over the whole
      unexplored map, coastline over the fog */
   g.drawImage(terrainCanvas,SX(0),SY(0),ISLAND.w*sc,ISLAND.h*sc);
+  CONTINENTS.forEach(function(ct){
+    if(!ct.canvas||!ct.bbox) return;
+    g.drawImage(ct.canvas,SX(ct.bbox.x0),SY(ct.bbox.y0),
+      (ct.bbox.x1-ct.bbox.x0)*sc,(ct.bbox.y1-ct.bbox.y0)*sc);
+  });
   PLACES.forEach(function(pl){
     if(!pl.canvas||!pl.bbox) return;
     g.drawImage(pl.canvas,SX(pl.bbox.x0),SY(pl.bbox.y0),
@@ -7989,15 +8451,25 @@ function drawBigMap(time){
   g.beginPath(); g.moveTo(SX(BRIDGE.x0),SY(BRIDGE.y)); g.lineTo(SX(BRIDGE.x1),SY(BRIDGE.y)); g.stroke();
   g.drawImage(mapFogCanvas,SX(0),SY(0),WORLD.w*sc,WORLD.h*sc);
   /* silhouettes of the far shore through the fog */
+  CONTINENTS.forEach(function(ct){
+    g.strokeStyle="rgba(255,243,214,0.5)";
+    g.lineWidth=clampN(sc*7,1.2,3);
+    g.beginPath();
+    ct.pts.forEach(function(p,i){
+      if(i===0) g.moveTo(SX(p[0]),SY(p[1])); else g.lineTo(SX(p[0]),SY(p[1]));
+    });
+    g.closePath(); g.stroke();
+  });
   PLACES.forEach(function(pl){
     g.strokeStyle="rgba(255,243,214,0.5)";
     g.lineWidth=clampN(sc*7,1.2,3);
     g.beginPath();
     (pl.coastPts||[]).forEach(function(ring){
-      ring.forEach(function(p,i){
-        if(i===0) g.moveTo(SX(p[0]),SY(p[1])); else g.lineTo(SX(p[0]),SY(p[1]));
-      });
-      g.closePath();
+      for(var k=0;k<ring.length;k++){
+        var a=ring[k], b=ring[(k+1)%ring.length];
+        if(continentDist((a[0]+b[0])/2,(a[1]+b[1])/2)>170) continue;
+        g.moveTo(SX(a[0]),SY(a[1])); g.lineTo(SX(b[0]),SY(b[1]));
+      }
     });
     g.stroke();
   });
@@ -8066,6 +8538,15 @@ function drawBigMap(time){
     g.lineTo(bx3,by3); g.arcTo(bx3,by3+12,bx3+12,by3,12);
     g.closePath(); g.fill();
     g.fillStyle="#fff6e2"; g.fillText(pl.name,lx,ly+1);
+  });
+  CONTINENTS.forEach(function(ct){
+    var known=S.discovered["land_"+ct.id]||ct.towns.some(function(id){return S.discovered[id];});
+    if(!known) return;
+    var lx2=clampN(SX(ct.label[0]),40,mapW-40), ly2=clampN(SY(ct.label[1]),16,mapH-14);
+    g.font="900 15px 'Noto Sans TC',sans-serif"; g.textAlign="center"; g.textBaseline="middle";
+    g.fillStyle="rgba(16,38,52,.55)";
+    g.beginPath(); g.ellipse(lx2,ly2,34,14,0,0,Math.PI*2); g.fill();
+    g.fillStyle="rgba(255,246,226,.92)"; g.fillText(ct.name,lx2,ly2+1);
   });
   if(S.discovered.bridge){
     g.font="900 12.5px 'Noto Sans TC',sans-serif"; g.textAlign="center"; g.textBaseline="middle";
