@@ -115,7 +115,7 @@
   #topRight { margin-left: auto; display: flex; flex-direction: row; align-items: flex-start; gap: 8px; }
   #padStatus { margin-top: 4px; }
   #minimapWrap { padding: 6px; line-height: 0; }
-  #minimap { width: 148px; height: 94px; border-radius: 2px; }
+  #minimap { width: 186px; height: 62px; border-radius: 2px; }
   .iconBtn {
     width: 44px; height: 44px; border-radius: 4px; border: 3px solid rgba(62,44,20,.85);
     background: rgba(255,252,240,.94); display: grid; place-items: center; color: #5a4020;
@@ -388,7 +388,7 @@
     #panel.open { display: block; }
     #mobileTabs { display: flex; }
     #topRight { flex-direction: column; align-items: flex-end; }
-    #minimap { width: 104px; height: 66px; }
+    #minimap { width: 150px; height: 50px; }
     #playerCard { min-width: 158px; padding: 8px 11px; }
     #zoneName { font-size: 14px; }    .sheet { padding: 16px 16px 18px; }
     .sheet h1 { font-size: 31px; margin: 3px 0 2px; }
@@ -409,7 +409,7 @@
     .bar { height: 7px; margin-top: 2px; }
     #topRight { flex-direction: row; align-items: flex-start; gap: 8px; }
     #minimapWrap { padding: 5px; }
-    #minimap { width: 116px; height: 74px; }
+    #minimap { width: 156px; height: 52px; }
     .iconBtn { width: 38px; height: 38px; border-radius: 4px; }
     #padStatus { margin-top: 2px; font-size: 11.5px; padding: 5px 10px; }
     #mobileTabs { display: flex; top: 96px; right: max(10px, env(safe-area-inset-right)); }
@@ -488,7 +488,7 @@
     body.force-landscape .bar { height: 7px; margin-top: 2px; }
     body.force-landscape #topRight { flex-direction: row; align-items: flex-start; gap: 8px; }
     body.force-landscape #minimapWrap { padding: 5px; }
-    body.force-landscape #minimap { width: 116px; height: 74px; }
+    body.force-landscape #minimap { width: 156px; height: 52px; }
     body.force-landscape .iconBtn { width: 38px; height: 38px; border-radius: 4px; }
     body.force-landscape #padStatus { margin-top: 2px; font-size: 11.5px; padding: 5px 10px; }
     body.force-landscape #mobileTabs { display: flex; top: 96px; right: max(10px, env(safe-area-inset-right)); }
@@ -561,7 +561,7 @@
     #lvlBadge { font-size: 11px; padding: 1px 7px; }
     .barLabel { font-size: 9.5px; margin-top: 2px; }
     .bar { height: 6px; }
-    #minimap { width: 92px; height: 58px; }
+    #minimap { width: 120px; height: 40px; }
     .iconBtn { width: 38px; height: 38px; }
     #fsBtn { width: 44px; height: 44px; }
     #mobileTabs { top: 76px; }
@@ -1027,7 +1027,7 @@
     </div>
   </div>
   <div id="topRight">
-    <button class="card" id="minimapWrap" type="button" aria-label="打開地圖"><canvas id="minimap" width="296" height="188"></canvas></button>
+    <button class="card" id="minimapWrap" type="button" aria-label="打開地圖"><canvas id="minimap" width="372" height="124"></canvas></button>
     <div class="card" id="padStatus" role="status"></div>
     <button class="iconBtn" id="backpackBtn" type="button" aria-label="打開背包"></button>
     <button class="iconBtn" id="journalBtn" type="button" aria-label="打開旅程記錄"></button>
@@ -1247,10 +1247,11 @@ document.getElementById("craftTitle").innerHTML = icon("hammer",20) + "製造";
    Nothing is laid out in neat zones; where things are is discovered. */
 var TILE = 48, COLS = 96, ROWS = 64; /* the island itself, unchanged */
 var ISLAND = { w: COLS * TILE, h: ROWS * TILE };
-/* The map around it: 4.5x in each direction, so about 20x the area.
+/* The map around it: 9x the island's width and 4.5x its height.
    The island sits in the map's top-left corner; the rest is open
-   sea to sail across (and, later, to fill with new places). */
-var MAP_COLS = 432, MAP_ROWS = 288;
+   sea to sail across. The eastern half is mostly sea, crossed by
+   the long bridge from the city to the far shore town. */
+var MAP_COLS = 864, MAP_ROWS = 288;
 var WORLD = { w: MAP_COLS * TILE, h: MAP_ROWS * TILE };
 function mulberry(seed){ return function(){ seed|=0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed>>>15, 1|seed); t = t + Math.imul(t ^ t>>>7, 61|t) ^ t; return ((t ^ t>>>14)>>>0)/4294967296; }; }
 function hash2(x,y,seed){
@@ -1409,14 +1410,17 @@ var DOCK = { x: ISLAND.w/2, y0: ISLAND.h-200, y1: ISLAND.h-60, w: 56 };
 var PLACES=[
   { id:"port", name:"海風港", kind:"port", cx:8200, cy:4300, rx:1550, ry:980, seed:3.1 },
   { id:"city", name:"臨海市", kind:"city", cx:11800, cy:9200, rx:2150, ry:1500, seed:7.7 },
-  { id:"east", name:"橋頭鎮", kind:"town", cx:17200, cy:9200, rx:1550, ry:1080, seed:12.3 },
+  { id:"east", name:"橋頭鎮", kind:"town", cx:34000, cy:9200, rx:1550, ry:1080, seed:12.3 },
   { id:"northbay", name:"北灣漁村", kind:"port", cx:12800, cy:2600, rx:1400, ry:900, seed:5.9 },
   { id:"minetown", name:"礦山鎮", kind:"town", cx:5600, cy:8600, rx:1400, ry:1000, seed:9.4 },
   { id:"southport", name:"南港", kind:"port", cx:7600, cy:11800, rx:1500, ry:950, seed:15.2 },
   { id:"newcity", name:"東岸市", kind:"city", cx:18200, cy:4200, rx:1900, ry:1300, seed:18.6 },
   { id:"fogisle", name:"霧島村", kind:"town", cx:16800, cy:11800, rx:1500, ry:1000, seed:21.8 }
 ];
-var BRIDGE={ x0:13580, x1:15920, y:9200, w:236 };
+/* a proper sea crossing: ~19,000 units of deck, five suspension
+   towers, and two rest lay-bys a third and two thirds across */
+var BRIDGE={ x0:13580, x1:32720, y:9200, w:236 };
+var BRIDGE_RESTS=[18360,24750]; /* lay-by centres along the deck */
 var PIERS=[
   { x0:6400, x1:6920, y0:4212, y1:4388 },   /* port west pier */
   { x0:11708, x1:11892, y0:7420, y1:7960 }, /* city north harbour */
@@ -1539,7 +1543,10 @@ function coastPoint(pl,theta,scale){
   return [pl.cx+lx*pl.cosR-ly*pl.sinR, pl.cy+lx*pl.sinR+ly*pl.cosR];
 }
 function onBridge(x,y){
-  return x>=BRIDGE.x0 && x<=BRIDGE.x1 && Math.abs(y-BRIDGE.y)<=BRIDGE.w/2;
+  if(x>=BRIDGE.x0 && x<=BRIDGE.x1 && Math.abs(y-BRIDGE.y)<=BRIDGE.w/2) return true;
+  for(var i=0;i<BRIDGE_RESTS.length;i++)
+    if(Math.abs(x-BRIDGE_RESTS[i])<=340 && y>=BRIDGE.y+70 && y<=BRIDGE.y+286) return true;
+  return false;
 }
 function onPier(x,y){
   return PIERS.some(function(pr){ return x>=pr.x0&&x<=pr.x1&&y>=pr.y0&&y<=pr.y1; });
@@ -1551,10 +1558,10 @@ var ROADS=[
   [7420,4300,7420,4920,120,"dirt"],[8980,3760,8980,4300,120,"dirt"],
   [10400,7820,10400,10620,196,"asphalt"],[11800,7760,11800,10680,210,"asphalt"],
   [13200,7820,13200,10620,196,"asphalt"],
-  [9820,8300,13780,8300,196,"asphalt"],[9760,9200,15920,9200,216,"asphalt"],
+  [9820,8300,13780,8300,196,"asphalt"],[9760,9200,32720,9200,216,"asphalt"],
   [9820,10100,13780,10100,196,"asphalt"],
-  [15860,9200,18640,9200,176,"asphalt"],[17200,8360,17200,10080,150,"dirt"],
-  [16340,9200,16340,9920,118,"dirt"],[18060,8520,18060,9200,118,"dirt"]
+  [32660,9200,35440,9200,176,"asphalt"],[34000,8360,34000,10080,150,"dirt"],
+  [33140,9200,33140,9920,118,"dirt"],[34860,8520,34860,9200,118,"dirt"]
 ];
 function roadAt(x,y){
   for(var i=0;i<ROADS.length;i++){
@@ -1599,13 +1606,13 @@ addBuilding(13200,10360,300,390,"tower","","#cbbca4","#7a6248","");
 addBuilding(11100,7950,270,340,"tower","","#b8c8be","#4e7264","");
 addBuilding(12520,7950,270,370,"tower","","#c2b4c8","#66547a","");
 /* -- 橋頭鎮 -- */
-addBuilding(16600,8920,320,220,"shop","貿易行","#f2e3c2","#8c5a2e","貿易行");
-addBuilding(17840,8920,290,205,"inn","橋頭旅館","#f4e6cc","#6a7d4a","旅館");
-addBuilding(16620,9560,280,200,"house","","#eeddbe","#a85f3d","");
-addBuilding(17860,9560,300,210,"shop","雜貨舖","#f6e8c8","#3f7d8c","雜貨");
-addBuilding(17200,8620,270,195,"house","","#f6ecd4","#96683a","");
-addBuilding(16340,10020,260,185,"house","","#eee0c0","#7d8c5a","");
-addBuilding(18080,10000,270,190,"house","","#f4e6cc","#b0563a","");
+addBuilding(33400,8920,320,220,"shop","貿易行","#f2e3c2","#8c5a2e","貿易行");
+addBuilding(34640,8920,290,205,"inn","橋頭旅館","#f4e6cc","#6a7d4a","旅館");
+addBuilding(33420,9560,280,200,"house","","#eeddbe","#a85f3d","");
+addBuilding(34660,9560,300,210,"shop","雜貨舖","#f6e8c8","#3f7d8c","雜貨");
+addBuilding(34000,8620,270,195,"house","","#f6ecd4","#96683a","");
+addBuilding(33140,10020,260,185,"house","","#eee0c0","#7d8c5a","");
+addBuilding(34880,10000,270,190,"house","","#f4e6cc","#b0563a","");
 function buildingBlocked(x,y){
   for(var i=0;i<BUILDINGS.length;i++){
     var b=BUILDINGS[i];
@@ -1617,15 +1624,16 @@ function buildingBlocked(x,y){
 var STALLS=[
   {x:7960,y:4180,c:"#d65a4a"},{x:8200,y:4160,c:"#3f8c7a"},{x:8440,y:4180,c:"#e8a33d"},
   {x:8080,y:4460,c:"#5a7db8"},{x:8320,y:4460,c:"#c85a8c"},
-  {x:16960,y:9060,c:"#d65a4a"},{x:17440,y:9060,c:"#3f8c7a"}
+  {x:33760,y:9060,c:"#d65a4a"},{x:34240,y:9060,c:"#3f8c7a"},
+  {x:18560,y:9380,c:"#e8a33d"},{x:24950,y:9380,c:"#5a7db8"}
 ];
 var LAMPS=[];
 (function(){
   var spots=[[7000,4300],[7600,4300],[8200,4300],[8800,4300],[9400,4300],[8200,3900],[8200,4700]];
   [10400,11800,13200].forEach(function(x){ [8300,8750,9200,9650,10100].forEach(function(y){ spots.push([x+118,y]); }); });
   [8300,9200,10100].forEach(function(y){ [11100,12500].forEach(function(x){ spots.push([x,y+118]); }); });
-  for(var bx=14000;bx<=15600;bx+=400){ spots.push([bx,9200-104]); spots.push([bx,9200+104]); }
-  [[16400,9200],[17200,9200],[18000,9200],[17200,8700],[17200,9700]].forEach(function(p){ spots.push(p); });
+  for(var bx=BRIDGE.x0+420;bx<BRIDGE.x1;bx+=600){ spots.push([bx,9200-104]); spots.push([bx,9200+104]); }
+  [[33200,9200],[34000,9200],[34800,9200],[34000,8700],[34000,9700]].forEach(function(p){ spots.push(p); });
   spots.forEach(function(p){ LAMPS.push({x:p[0],y:p[1]}); });
 })();
 
@@ -1703,8 +1711,8 @@ var TOWN_TREES=[];
 var ORE_DEFS=[
   {kind:"copperOre",x:9320,y:3720},{kind:"copperOre",x:9520,y:3980},
   {kind:"copperOre",x:9180,y:3460},{kind:"ironOre",x:9560,y:3640},
-  {kind:"ironOre",x:17680,y:8380},{kind:"ironOre",x:18040,y:8620},
-  {kind:"copperOre",x:16880,y:8420},{kind:"ironOre",x:18420,y:8960},
+  {kind:"ironOre",x:34480,y:8380},{kind:"ironOre",x:34840,y:8620},
+  {kind:"copperOre",x:33680,y:8420},{kind:"ironOre",x:35220,y:8960},
   {kind:"copperOre",x:4920,y:7960},{kind:"ironOre",x:5160,y:7740},
   {kind:"ironOre",x:6120,y:7880},{kind:"silverOre",x:6460,y:8160},
   {kind:"silverOre",x:4720,y:8340},{kind:"goldOre",x:6280,y:7640},
@@ -1732,6 +1740,9 @@ var CACHE_DEFS=[];
       placed++;
     }
   });
+  BRIDGE_RESTS.forEach(function(rx){
+    CACHE_DEFS.push({x:rx+250,y:BRIDGE.y+238,place:"bridge",tier:2});
+  });
   beachTiles.forEach(function(t,i){
     if(CACHE_DEFS.length>=36||i%37!==0) return;
     CACHE_DEFS.push({x:(t.i+0.5)*TILE,y:(t.j+0.5)*TILE,place:"island",tier:1});
@@ -1746,8 +1757,8 @@ var NPC_DEFS=[
   {role:"trader",shop:"gun",name:"槍店老闆",x:12520,y:8740,place:"city",shirt:"#3c3c44",hat:"#22222a"},
   {role:"trader",shop:"dealer",name:"車行阿豪",x:12340,y:9910,place:"city",shirt:"#e8a33d",hat:"#f2e3c2"},
   {role:"trader",shop:"store",name:"便利店店員",x:11100,y:9900,place:"city",shirt:"#3f8c5a",hat:"#ffffff"},
-  {role:"trader",shop:"east",name:"貿易行老闆",x:16600,y:9040,place:"east",shirt:"#8c5a2e",hat:"#e8c87a"},
-  {role:"trader",shop:"store",name:"雜貨阿蘭",x:17860,y:9670,place:"east",shirt:"#5a7db8",hat:"#f2e3c2"},
+  {role:"trader",shop:"east",name:"貿易行老闆",x:33400,y:9040,place:"east",shirt:"#8c5a2e",hat:"#e8c87a"},
+  {role:"trader",shop:"store",name:"雜貨阿蘭",x:34660,y:9670,place:"east",shirt:"#5a7db8",hat:"#f2e3c2"},
   {role:"trader",shop:"fish2",name:"魚市場老闆",x:12380,y:2520,place:"northbay",shirt:"#3f7d8c",hat:"#e8c87a"},
   {role:"trader",shop:"store",name:"雜貨阿May",x:13260,y:3060,place:"northbay",shirt:"#c85a8c",hat:"#f2e3c2"},
   {role:"trader",shop:"mine",name:"礦務行老闆",x:5180,y:8420,place:"minetown",shirt:"#6a4a34",hat:"#4a3c30"},
@@ -1757,6 +1768,8 @@ var NPC_DEFS=[
   {role:"trader",shop:"luxury",name:"名車行老闆",x:17780,y:4020,place:"newcity",shirt:"#8c2e4a",hat:"#22222a"},
   {role:"trader",shop:"gun2",name:"槍械店老闆",x:17740,y:4560,place:"newcity",shirt:"#3c3c44",hat:"#22222a"},
   {role:"trader",shop:"store",name:"便利店店員",x:18660,y:4560,place:"newcity",shirt:"#3f8c5a",hat:"#ffffff"},
+  {role:"trader",shop:"store",name:"休息站店員",x:18400,y:9430,place:"bridge",shirt:"#e8a33d",hat:"#f2e3c2"},
+  {role:"trader",shop:"store",name:"休息站店員",x:24790,y:9430,place:"bridge",shirt:"#5a7db8",hat:"#f2e3c2"},
   {role:"trader",shop:"gem",name:"寶石行老闆",x:16380,y:11620,place:"fogisle",shirt:"#5a4a8c",hat:"#e8c87a"},
   {role:"trader",shop:"fog",name:"霧島貿易商",x:17260,y:12160,place:"fogisle",shirt:"#3f8c7a",hat:"#f2e3c2"}
 ];
@@ -1784,8 +1797,10 @@ var CAR_DEFS=[
   {x:12140,y:9910,ang:0,color:"#7d8a94",kind:"truck",place:"city",vehicle:"truck"},
   {x:11260,y:8760,ang:0,color:"#5a7db8",kind:"car",place:"city"},
   {x:11460,y:8760,ang:0,color:"#7d8a94",kind:"car",place:"city"},
-  {x:16900,y:9320,ang:0,color:"#7d5aa8",kind:"car",place:"east"},
-  {x:18100,y:9320,ang:Math.PI,color:"#4a8ca8",kind:"truck",place:"east"},
+  {x:33700,y:9320,ang:0,color:"#7d5aa8",kind:"car",place:"east"},
+  {x:34900,y:9320,ang:Math.PI,color:"#4a8ca8",kind:"truck",place:"east"},
+  {x:18140,y:9406,ang:0,color:"#c85a3d",kind:"car",place:"bridge"},
+  {x:24530,y:9406,ang:Math.PI,color:"#3f8c5a",kind:"car",place:"bridge"},
   {x:10400,y:8300,ang:0,color:"#c85a8c",kind:"car",place:"city",traffic:true,pathT:0},
   {x:13200,y:10100,ang:Math.PI,color:"#5a9a6a",kind:"car",place:"city",traffic:true,pathT:0.5},
   {x:11800,y:10100,ang:0,color:"#e0e4e8",kind:"car",place:"city",traffic:true,pathT:0.25},
@@ -4020,7 +4035,7 @@ $("journalClose").addEventListener("click",function(){ closeJournal(); $("journa
 $("journalOverlay").addEventListener("click",function(e){ if(e.target===$("journalOverlay")) closeJournal(); });
 /* ---- save code: carry a 60-hour journey between sessions ---- */
 function exportSave(){
-  var data={ v:2,
+  var data={ v:3,
     px:S.px,py:S.py,level:S.level,xp:S.xp,energy:S.energy,coins:S.coins,
     time:S.time,inv:S.inv,tools:S.tools,boatBuilt:S.boatBuilt,boatTier:S.boatTier,
     boatX:S.boatX,boatY:S.boatY,vehicles:S.vehicles,businesses:S.businesses,
@@ -4068,6 +4083,22 @@ function importSave(){
         cars[i].owned=!!cd.owned; cars[i].dead=!!cd.dead;
       }
     });
+    /* v2 saves predate the long bridge: anything that stood in the
+       old bridge town moves east with it, and anyone mid-crossing
+       keeps the same fraction of the way across */
+    if(!data.v||data.v<3){
+      var shiftEast=function(o){
+        if(!o||typeof o.x!=="number"||typeof o.y!=="number") return;
+        if(o.y>8950&&o.y<9450&&o.x>=13580&&o.x<=15920)
+          o.x=BRIDGE.x0+(o.x-13580)*(BRIDGE.x1-BRIDGE.x0)/(15920-13580);
+        else if(o.x>15920&&o.x<19800&&o.y>7500&&o.y<10500) o.x+=16800;
+      };
+      var me={x:S.px,y:S.py}; shiftEast(me); S.px=me.x; S.py=me.y;
+      var bt={x:S.boatX,y:S.boatY}; shiftEast(bt); S.boatX=bt.x; S.boatY=bt.y;
+      cars.forEach(shiftEast);
+      (S.placedBenches||[]).forEach(shiftEast);
+      (S.placedFires||[]).forEach(shiftEast);
+    }
     revealFog(S.px,S.py,700);
     closeJournal();
     toast("讀取成功，繼續旅程",3200);
@@ -5119,7 +5150,7 @@ function updateTownLife(dt){
   }
   if(onBridge(S.px,S.py) && !S.discovered.bridge){
     S.discovered.bridge=true;
-    toast("<b>跨海大橋</b>",3000); gainXP(30);
+    toast("<b>跨海大橋</b> — 橋頭鎮喺海嗰邊，中途有兩個休息站",4200); gainXP(30);
   }
   if(S.shootCd>0) S.shootCd-=dt;
   if(S.race){
@@ -6895,18 +6926,60 @@ function drawPlacesGround(camX,camY,time){
       }
     });
   });
-  /* the sea bridge: deck, rails, towers and cables */
-  if(BRIDGE.x1>camX-200 && BRIDGE.x0<camX+VW+200 && BRIDGE.y>camY-320 && BRIDGE.y<camY+VH+320){
-    softShadow((BRIDGE.x0+BRIDGE.x1)/2,BRIDGE.y+34,(BRIDGE.x1-BRIDGE.x0)/2,BRIDGE.w*0.62,0.3);
+  /* the sea bridge: a long deck over open water, rest lay-bys,
+     five suspension towers and cables running span to span */
+  if(BRIDGE.x1>camX-200 && BRIDGE.x0<camX+VW+200 && BRIDGE.y>camY-380 && BRIDGE.y<camY+VH+380){
+    var blen=BRIDGE.x1-BRIDGE.x0;
+    /* shadow on the water, clipped to the screen */
+    ctx.fillStyle="rgba(16,40,52,.24)";
+    rrect(Math.max(BRIDGE.x0,camX-60),BRIDGE.y-BRIDGE.w/2+30,
+      Math.min(BRIDGE.x1,camX+VW+60)-Math.max(BRIDGE.x0,camX-60),BRIDGE.w,18); ctx.fill();
     /* piers into the water */
     ctx.fillStyle="#7d8a94";
     for(var bx=BRIDGE.x0+260;bx<BRIDGE.x1-120;bx+=430){
+      if(bx<camX-140||bx>camX+VW+140) continue;
       rrect(bx-30,BRIDGE.y-40,60,150,14); ctx.fill();
       ctx.fillStyle="rgba(255,255,255,.35)"; ell(bx,BRIDGE.y+112,52,10);
       ctx.fillStyle="#7d8a94";
     }
+    /* rest lay-bys: a widened platform on the south side */
+    BRIDGE_RESTS.forEach(function(rx){
+      if(rx<camX-520||rx>camX+VW+520) return;
+      ctx.fillStyle="rgba(16,40,52,.24)";
+      rrect(rx-340,BRIDGE.y+96,680,216,20); ctx.fill();
+      ctx.fillStyle="#8d979f";
+      for(var px2=-300;px2<=300;px2+=150){
+        rrect(rx+px2-26,BRIDGE.y+150,52,150,12); ctx.fill();
+        ctx.fillStyle="rgba(255,255,255,.3)"; ell(rx+px2,BRIDGE.y+302,44,9);
+        ctx.fillStyle="#8d979f";
+      }
+      ctx.fillStyle=vgrad(BRIDGE.y+70,BRIDGE.y+286,[[0,"#666e76"],[1,"#484f56"]]);
+      rrect(rx-340,BRIDGE.y+70,680,216,20); ctx.fill();
+      /* parking bays */
+      ctx.strokeStyle="rgba(245,248,250,.75)"; ctx.lineWidth=4; ctx.lineCap="round";
+      ctx.beginPath();
+      for(var bay=-2;bay<=2;bay++){
+        ctx.moveTo(rx+bay*132-60,BRIDGE.y+150);
+        ctx.lineTo(rx+bay*132-60,BRIDGE.y+268);
+      }
+      ctx.moveTo(rx-324,BRIDGE.y+268); ctx.lineTo(rx+324,BRIDGE.y+268);
+      ctx.stroke();
+      /* sign */
+      ctx.strokeStyle="#6a4a26"; ctx.lineWidth=7;
+      ctx.beginPath();
+      ctx.moveTo(rx-292,BRIDGE.y+196); ctx.lineTo(rx-292,BRIDGE.y+96);
+      ctx.stroke();
+      ctx.fillStyle="#fff6e2";
+      rrect(rx-356,BRIDGE.y+52,128,48,9); ctx.fill();
+      ctx.strokeStyle="#b06a1e"; ctx.lineWidth=3.4;
+      rrect(rx-356,BRIDGE.y+52,128,48,9); ctx.stroke();
+      ctx.fillStyle="#7a4a16";
+      ctx.font="900 27px 'Noto Sans TC',sans-serif";
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText("休息站",rx-292,BRIDGE.y+77);
+    });
     ctx.fillStyle=vgrad(BRIDGE.y-BRIDGE.w/2,BRIDGE.y+BRIDGE.w/2,[[0,"#5c646c"],[0.5,"#4c5258"],[1,"#3e444a"]]);
-    rrect(BRIDGE.x0,BRIDGE.y-BRIDGE.w/2,BRIDGE.x1-BRIDGE.x0,BRIDGE.w,18); ctx.fill();
+    rrect(BRIDGE.x0,BRIDGE.y-BRIDGE.w/2,blen,BRIDGE.w,18); ctx.fill();
     ctx.strokeStyle="rgba(255,220,120,.95)"; ctx.lineWidth=6; ctx.lineCap="round";
     ctx.setLineDash([40,34]);
     ctx.beginPath(); ctx.moveTo(BRIDGE.x0+16,BRIDGE.y); ctx.lineTo(BRIDGE.x1-16,BRIDGE.y); ctx.stroke();
@@ -6915,7 +6988,7 @@ function drawPlacesGround(camX,camY,time){
     [-1,1].forEach(function(side){
       var ry=BRIDGE.y+side*(BRIDGE.w/2-24);
       ctx.fillStyle="#9aa6ae";
-      rrect(BRIDGE.x0,ry-19,BRIDGE.x1-BRIDGE.x0,38,10); ctx.fill();
+      rrect(BRIDGE.x0,ry-19,blen,38,10); ctx.fill();
       ctx.strokeStyle="#d7dee4"; ctx.lineWidth=5; ctx.lineCap="round";
       ctx.beginPath();
       ctx.moveTo(BRIDGE.x0+8,BRIDGE.y+side*(BRIDGE.w/2-6));
@@ -6923,14 +6996,27 @@ function drawPlacesGround(camX,camY,time){
       ctx.stroke();
       ctx.lineWidth=3.4;
       ctx.beginPath();
-      for(var rx=BRIDGE.x0+30;rx<BRIDGE.x1;rx+=64){
+      var rx0=Math.max(BRIDGE.x0+30,Math.floor((camX-80)/64)*64);
+      for(var rx=rx0;rx<BRIDGE.x1&&rx<camX+VW+80;rx+=64){
         ctx.moveTo(rx,BRIDGE.y+side*(BRIDGE.w/2-6));
         ctx.lineTo(rx,BRIDGE.y+side*(BRIDGE.w/2-38));
       }
       ctx.stroke();
     });
-    /* suspension towers + cables */
-    [14260,15340].forEach(function(tx){
+    /* five suspension towers, evenly spaced along the crossing */
+    var towers=[];
+    for(var ti2=1;ti2<=5;ti2++) towers.push(BRIDGE.x0+blen*ti2/6);
+    /* main cable: anchored at both shores, sagging between towers */
+    ctx.strokeStyle="rgba(230,238,244,.7)"; ctx.lineWidth=4.5; ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(BRIDGE.x0+40,BRIDGE.y-BRIDGE.w/2+8);
+    ctx.quadraticCurveTo((BRIDGE.x0+towers[0])/2,BRIDGE.y-330,towers[0],BRIDGE.y-252);
+    for(var si2=0;si2<towers.length-1;si2++)
+      ctx.quadraticCurveTo((towers[si2]+towers[si2+1])/2,BRIDGE.y-64,towers[si2+1],BRIDGE.y-252);
+    ctx.quadraticCurveTo((towers[4]+BRIDGE.x1)/2,BRIDGE.y-330,BRIDGE.x1-40,BRIDGE.y-BRIDGE.w/2+8);
+    ctx.stroke();
+    towers.forEach(function(tx){
+      if(tx<camX-1150||tx>camX+VW+1150) return;
       ctx.strokeStyle="rgba(230,238,244,.85)"; ctx.lineWidth=4; ctx.lineCap="round";
       ctx.beginPath();
       for(var ci=-5;ci<=5;ci++){
@@ -6944,12 +7030,6 @@ function drawPlacesGround(camX,camY,time){
       ctx.fillStyle="#c0392b"; circ(tx,BRIDGE.y-276,9);
       if(darkness()>0.2) glowHalo(tx,BRIDGE.y-276,44,"255,90,70",0.55);
     });
-    ctx.strokeStyle="rgba(230,238,244,.7)"; ctx.lineWidth=4.5; ctx.lineCap="round";
-    ctx.beginPath();
-    ctx.moveTo(BRIDGE.x0+40,BRIDGE.y-BRIDGE.w/2+8);
-    ctx.quadraticCurveTo(14260,BRIDGE.y-330,15340,BRIDGE.y-252);
-    ctx.quadraticCurveTo(15680,BRIDGE.y-190,BRIDGE.x1-40,BRIDGE.y-BRIDGE.w/2+8);
-    ctx.stroke();
   }
   /* market stalls */
   STALLS.forEach(function(st){
